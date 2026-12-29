@@ -95,39 +95,47 @@ jobs:
             echo "::error::Configure both Cloudflare repository secrets in LSCards-Mods."
             exit 1
           fi
-          # Restrict diagnostics to status, numeric API codes and exact
-          # matches for this project. Never dump a response or CLI log.
+          export CLOUDFLARE_ACCOUNT_ID="$(printf %s "$CLOUDFLARE_ACCOUNT_ID" | tr -d '[:space:]')"
+          export CLOUDFLARE_API_TOKEN="$(printf %s "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')"
+          # Some accounts only have a placeholder Worker. Bootstrap the
+          # requested Pages project on Cloudflare's specific not-found code.
+          # No ability to manage Workers or change existing DNS is required.
           python3 - <<'PY'
           import os, json, re
           from urllib.request import Request, urlopen
           from urllib.error import HTTPError
-          account = os.environ["CLOUDFLARE_ACCOUNT_ID"].strip()
-          token = os.environ["CLOUDFLARE_API_TOKEN"].strip()
+          account = os.environ["CLOUDFLARE_ACCOUNT_ID"]
           if not re.fullmatch(r'[a-fA-F0-9]{32}', account):
               raise SystemExit("Invalid account ID format")
-          def inspect(route):
+          def pages(path, body=None):
+              req = Request('https://api.cloudflare.com/client/v4/accounts/'+account+'/pages/projects'+path,
+                            data=None if body is None else json.dumps(body).encode(),
+                            headers={'Authorization': 'Bearer '+os.environ["CLOUDFLARE_API_TOKEN"],
+                                     'Content-Type': 'application/json'})
               try:
-                  req = Request('https://api.cloudflare.com/client/v4/accounts/'+account+route,
-                                headers={'Authorization': 'Bearer '+token})
-                  try:
-                      with urlopen(req, timeout=20) as r:
-                          return json.load(r)['result']
-                  except HTTPError as e:
-                      print('Cloudflare',route,'HTTP',e.code, [int(x['code']) for x in json.load(e)['errors']])
-              except Exception:
-                  print('Cannot read Cloudflare project configuration')
-              return None
-          p = inspect('/pages/projects/lscards-mods')
-          if p:
-              print('Pages project found. Production is main:',p.get('production_branch')=='main',
-                    'custom domain linked:', 'cards-mods.wd-fz.org' in p.get('domains', []))
+                  with urlopen(req, timeout=25) as r:
+                      return json.load(r)['result']
+              except HTTPError as e:
+                  codes = [int(x['code']) for x in json.load(e)['errors']]
+                  if path=='/lscards-mods' and body is None and e.code==404 and 8000007 in codes:
+                      return None
+                  raise SystemExit(f"Pages API {path} failed. HTTP {e.code}, codes {codes}")
+          p = pages('/lscards-mods')
+          if p is None:
+              p = pages('', {'name':'lscards-mods', 'production_branch':'main'})
+              print('Created lscards-mods Pages project')
+          if p.get('production_branch') != 'main':
+              raise SystemExit('Set the lscards-mods Pages production branch to main.')
+          sub = p.get('subdomain', '')
+          if re.fullmatch(r'lscards-mods(?:-[a-z0-9]+)?\.pages\.dev',sub):
+              print('Production Pages host:',sub)
+          hostname = 'cards-mods.wd-fz.org'
+          if hostname not in p.get('domains', []):
+              pages('/lscards-mods/domains', {'name':hostname})
+              print('Requested Pages domain verification')
           else:
-              domains = inspect('/workers/domains')
-              if isinstance(domains, list):
-                  print('Domain belongs to a Worker:',any(d.get('hostname')=='cards-mods.wd-fz.org' for d in domains))
+              print('Pages domain linked')
           PY
-          export CLOUDFLARE_ACCOUNT_ID="$(printf %s "$CLOUDFLARE_ACCOUNT_ID" | tr -d '[:space:]')"
-          export CLOUDFLARE_API_TOKEN="$(printf %s "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')"
           export NO_COLOR=1
           umask 077
           log="$RUNNER_TEMP/pages.log"
