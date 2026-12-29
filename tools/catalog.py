@@ -17,6 +17,11 @@ MODS = ROOT / "mods"
 ORIGIN = "https://cards-mods.wd-fz.org"
 MB = 1024 * 1024
 PUBLIC_KEY = "VR510orwBTEp5h2IeUefMGeXUqjqi0LssAnFqtnkbEQ="
+# A single reviewed transition, not a general switch for deleting releases.
+# This immutable Git snapshot retains all retired bytes for compatibility tests.
+LAST_FULL_CATALOG = "31f2043f5ae855ad0d4a446e5bdf89c6372cc3843de72b661bc7d1612ceeb7b1"
+RETIRED = {"china": "deepshawn.china", "japan": "deepshawn.japan",
+           "relay": "signalIsles", "buoy": "nightRoute"}
 CATEGORIES = ("阵营", "合集", "玩法", "卡牌", "美术", "其他")
 VERSION = r"(?:0|[1-9][0-9]{0,5})(?:\.(?:0|[1-9][0-9]{0,5})){2}"
 SLUG = r"[a-z][a-z0-9-]{1,39}"
@@ -141,6 +146,8 @@ def compile_catalog(client, out):
         require(set(mod) == META and mod["category"] in CATEGORIES, "Unexpected metadata")
         for key, limit in [("title", 48), ("summary", 600), ("author", 48), ("id", 80), ("license", 100)]:
             text(mod[key], limit)
+        require(slug not in RETIRED and mod["id"] not in RETIRED.values(),
+                "Retired names and pack IDs cannot be reused")
         require(mod["id"] not in ids, "Duplicate pack ID")
         ids.add(mod["id"])
         mod["slug"] = slug
@@ -216,7 +223,17 @@ def check_history(base):
             "Increment revision for a new publication")
     old = subprocess.check_output(
         ["git", "ls-tree", "-r", "--name-only", "-z", base, "mods"], cwd=ROOT)
-    for path in old.decode().split("\0"):
+    previous_paths = set(old.decode().split("\0")) - {""}
+    if base == LAST_FULL_CATALOG and int(regular(ROOT / "revision", 16)) == 4:
+        # Release 4 may remove exactly the four complete folders, with no
+        # additions or edits to any other package. Normal checks still apply
+        # to the two combined releases and to every subsequent revision.
+        retiring = {p for p in previous_paths if p.split("/")[1] in RETIRED}
+        require({p for p in changed if p.startswith("mods/")} == retiring
+                and all(not (ROOT / "mods" / slug).exists() for slug in RETIRED),
+                "Revision 4 must only retire the four reviewed listings")
+        previous_paths -= retiring
+    for path in previous_paths:
         if path.endswith(".kpack"):
             require(path not in changed, "Do not delete or replace a published version")
         if path.endswith("/mod.json"):

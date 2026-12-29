@@ -12,6 +12,42 @@ from tools.compact import compact
 
 
 class Checks(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # Keep exercising the real compact/stock-asset fixtures without
+        # keeping withdrawn packages in the working tree or on Pages.
+        files = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(files.cleanup)
+        cls.legacy = Path(files.name)
+        for slug in c.RETIRED:
+            (cls.legacy / slug).mkdir()
+            for ver in (["1.0.0", "1.0.1", "1.0.2"] if slug in ("relay", "buoy")
+                        else ["1.0.0", "1.0.1"]):
+                rel = f"{slug}/{ver}.kpack"
+                (cls.legacy / rel).write_bytes(subprocess.check_output(
+                    ["git", "show", f"{c.LAST_FULL_CATALOG}:mods/{rel}"], cwd=c.ROOT))
+
+    def test_retired_packages_are_not_published_or_reusable(self):
+        current = {p.name for p in c.MODS.iterdir()}
+        self.assertTrue(current.isdisjoint(c.RETIRED))
+        self.assertIn("deepshawn", current)
+        if int((c.ROOT / "revision").read_text()) == 4:
+            self.assertEqual(current, {"deepshawn"})
+        for version in ("1.0.0", "1.0.1"):
+            rel = f"mods/deepshawn/{version}.kpack"
+            old = subprocess.check_output(["git", "show", f"{c.LAST_FULL_CATALOG}:{rel}"], cwd=c.ROOT)
+            self.assertEqual(old, (c.ROOT / rel).read_bytes())
+
+    def test_reject_retired_identity_even_under_a_different_slug(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(c, "MODS", Path(tmp)):
+            slug = Path(tmp) / "renamed"
+            slug.mkdir()
+            profile = json.loads((c.ROOT / "mods/deepshawn/mod.json").read_text())
+            profile["id"] = c.RETIRED["china"]
+            (slug / "mod.json").write_text(json.dumps(profile))
+            with self.assertRaisesRegex(ValueError, "Retired"):
+                c.compile_catalog(Path(), Path(tmp))
+
     def test_canonical_json_and_versions(self):
         self.assertEqual(c.canonical({"b": 2, "a": "夜"}), '{"a":"夜","b":2}'.encode())
         self.assertGreater(c.version("1.10.0"), c.version("1.9.20"))
@@ -45,7 +81,7 @@ class Checks(unittest.TestCase):
 
     def test_submissions_use_real_packs_and_stock_references(self):
         for slug in ("relay", "buoy", "china", "japan", "deepshawn"):
-            folder = c.MODS / slug
+            folder = (self.legacy if slug in c.RETIRED else c.MODS) / slug
             old = c.preflight(folder / "1.0.0.kpack")
             new = c.preflight(folder / "1.0.1.kpack")
             self.assertLess(len(new), len(old))
@@ -124,13 +160,13 @@ class Checks(unittest.TestCase):
                 c.check_history(published)
 
     def test_optimizer_never_changes_rules(self):
-        sample = c.preflight(c.MODS / "relay/1.0.0.kpack")
+        sample = c.preflight(self.legacy / "relay/1.0.0.kpack")
         candidate = compact(sample, io.BytesIO(sample), "1.0.1")
-        self.assertEqual(candidate, c.preflight(c.MODS / "relay/1.0.1.kpack"))
+        self.assertEqual(candidate, c.preflight(self.legacy / "relay/1.0.1.kpack"))
 
     def test_inherited_audio_is_opt_in_and_reproducible(self):
         for slug in ("relay", "buoy"):
-            folder = c.MODS / slug
+            folder = (self.legacy if slug in c.RETIRED else c.MODS) / slug
             source = c.preflight(folder / "1.0.0.kpack")
             compacted = c.preflight(folder / "1.0.1.kpack")
             candidate = c.preflight(folder / "1.0.2.kpack")
