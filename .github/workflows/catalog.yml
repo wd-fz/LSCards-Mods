@@ -26,6 +26,8 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/validator
       - run: python3 -m unittest discover -s tests -v
+      - name: Reproduce the combined mod from its source
+        run: dart --packages=.validator/.dart_tool/package_config.json tools/check_deepshawn.dart
       - name: Check immutable history and compile unsigned catalog
         id: draft
         env:
