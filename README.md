@@ -38,7 +38,7 @@ python3 tools/catalog.py
 
 ## 减少包体积
 
-信号群岛和夜航信标的 1.0.2 版分别为 3,551 和 3,348 字节。两包使用本体的默认音效，目录无需为每个包重复记录 31 个相同的音效依赖。三个图集仍逐个验证 SHA-256。两个旧版本均可安装。此次发版只更新模组仓库。
+信号群岛和夜航信标的 1.0.2 版分别为 3,551 和 3,348 字节。两包使用本体的默认音效，包内的素材表省去了 31 条默认音效引用。三个图集仍逐个验证 SHA-256。两个旧版本均可安装。此次发版只更新模组仓库。
 
 
 可在发布前运行 `python3 tools/compact.py mods/relay/1.0.2.kpack 1.0.3`。它只处理本机文件，检查新版本号，去重本体图集和音效，压缩 JSON，调用游戏验证器核对转换前后规则。新文件写在原文件旁，不覆盖旧版本。请把新版本登记到 `mod.json`，复用本体文件的最低版本填写 1.18.0 或更高。工具不会降低图片质量。对于自带插图的模组，可在导出前另外压缩一次 WebP，保持分辨率、格数及裁剪区域不变。首次收录的中日图集使用 WebP 质量 82、method 6，并保留较小者。
@@ -52,6 +52,16 @@ python3 tools/catalog.py
 [GitHub Actions](.github/workflows/catalog.yml) 在 PR 和 main 验证 ZIP 限额、身份、规则、历史不可变性及签名。main 验签成功后只传递静态产物到独立部署作业。部署作业使用仓库 Secrets `CLOUDFLARE_API_TOKEN` 和 `CLOUDFLARE_ACCOUNT_ID`，令牌仅需目标账户的 Cloudflare Pages 编辑权限。配置 Pages 直传项目 `lscards-mods`，生产分支 main，自定义域名 `cards-mods.wd-fz.org`。手动重部署可运行同一工作流。无需更改游戏发版、WebSocket Worker、数据库或域名之外的服务。
 
 `_headers` 允许跨源只读访问。目录每次重验证，包按版本、截图按内容哈希缓存一年。上线检查分别比对 Pages 生产地址和自定义域名的目录、CORS、缓存、所有截图与下载文件。若项目不存在，流程会创建同名静态 Pages 项目并提交域名绑定。DNS 需要将 `cards-mods` 的 CNAME 指向 `lscards-mods.pages.dev`。已有 Worker 自定义域名需要先从旧项目解绑。失败时先检查 Pages 生产分支、自定义域名和令牌权限。不要绕过签名或在日志中打印凭据。
+
+### 域名和服务分工
+
+| 域名 | 入口 | 用途 |
+|---|---|---|
+| `cards-mods.wd-fz.org` | Cloudflare Pages 项目 `lscards-mods` | 网页、签名目录、截图和历史包 |
+| `cards.wd-fz.org` | GitHub Pages | 游戏客户端和浏览器离线资源 |
+| `lscards-api.wd-fz.org` | 原有 Cloudflare Worker 和 Durable Objects | 好友房间及 WSS 对局 |
+
+在 Cloudflare DNS 中保留 `cards-mods` 指向 `lscards-mods.pages.dev` 的 CNAME，可开启代理（橙云）。CNAME 让自定义域名找到 Pages 项目，Pages 负责证书和静态响应。模组发布不调用房间服务，不消耗其请求或存储配额。网页安装模组后，浏览器内的 Service Worker 负责离线启动，不需要在 Cloudflare 新建同名 Worker。
 
 ## 许可与来源
 
