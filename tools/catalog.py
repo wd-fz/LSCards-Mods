@@ -115,6 +115,19 @@ def validate_packs(client, inputs):
     return results
 
 
+def check_composition(info, seen):
+    # One save namespace must remain playable across cosmetic re-issues.
+    # Do not send a validator-computed network hash to the room service.
+    network = info.pop("networkRulesHash")
+    history = info.pop("restoresHistory")
+    require(isinstance(network, str) and re.fullmatch("[0-9a-f]{64}", network)
+            and isinstance(history, bool), "Missing composition proof")
+    key = (info["id"], info["rulesHash"])
+    observed = (network, history)
+    require(seen.setdefault(key, observed) == observed,
+            "Cosmetic update changed the combined rules or historic training")
+
+
 def compile_catalog(client, out):
     revision = int(regular(ROOT / "revision", 16))
     require(0 < revision < 2**31, "Invalid revision")
@@ -159,13 +172,23 @@ def compile_catalog(client, out):
             known.add(filename)
             archive = folder / filename
             data = preflight(archive)
+            with zipfile.ZipFile(archive) as entries:
+                if "assets/stock-files.json" in entries.namelist():
+                    require(version(release["minClient"]) >= (1, 18, 0),
+                            "Stock asset references require 1.18.0 or later")
             release.update(place(out, f"packs/{slug}/{number}/{slug}.kpack", data))
             inputs.append(archive)
             expected.append((mod, release))
         require(known == {x.name for x in folder.iterdir()}, "Unregistered file")
         mods.append(mod)
     results = validate_packs(client, inputs)
+    compositions = {}
     for (mod, release), info in zip(expected, results):
+        check_composition(info, compositions)
+        # Keep the optimizer's sound comparison local. An author can still
+        # deliberately publish new sounds in a normal cosmetic release.
+        require(re.fullmatch("[0-9a-f]{64}", info.pop("mixedSfxHash")),
+                "Missing sound verification")
         for key in ("id", "title", "version", "author"):
             require(info.pop(key) == (release if key == "version" else mod)[key],
                     f"{mod['slug']}: .kpack identity mismatch ({key})")
@@ -225,11 +248,9 @@ def review(payload, key=None):
         raw.write_bytes(signature)
         require(len(signature) == 64, "Bad signature length")
         subprocess.run(["openssl", "pkeyutl", "-verify", "-rawin", "-pubin", "-inkey",
-                        public, "-in", data, "-sigfile", raw], check=True)
-        encoded = base64.b64encode(signature).decode()
-        if key is not None:
-            signed.write_text(encoded + "\n")
-        return encoded
+                        public, "-in", data, "-sigfile", raw], check=True,
+                       stdout=subprocess.DEVNULL)
+        return base64.b64encode(signature).decode()
 
 
 HEADERS = """/*
@@ -264,6 +285,14 @@ def build(args):
         data = canonical(catalog) + b"\n"
         require(len(data) <= MB, "Catalog exceeds 1 MiB")
         (staging / "catalog.json").write_bytes(data)
+        if not args.draft:
+            config = args.client.resolve() / ".dart_tool/package_config.json"
+            subprocess.run(["dart", f"--packages={config}", ROOT / "tools/verify.dart",
+                            "--catalog", staging], check=True, timeout=900)
+            if args.sign:
+                # Publish the signature only after the shipping client accepts
+                # the exact directory and every payload.
+                (ROOT / "catalog.sig").write_text(catalog["signature"] + "\n")
         (staging / "_headers").write_text(HEADERS)
         (staging / "404.html").write_text("<!doctype html><title>404</title>404")
         from listing import render

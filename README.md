@@ -22,7 +22,7 @@
 4. 本地生成草稿并提交 PR。未签名草稿只做校验。维护者审核授权、截图、牌库、规则、联机和压缩前后差异，在可信检出中签发。把签名提交到同一 PR，待校验通过后合入 main。涉及构建脚本与工作流的更改应单独审核，不要用私钥执行投稿中的脚本。
 
 ```sh
-git clone --branch v1.17.2 --depth 1 https://github.com/wd-fz/LSCards.git .validator
+git clone --branch v1.18.0 --depth 1 https://github.com/wd-fz/LSCards.git .validator
 (cd .validator && flutter pub get --enforce-lockfile)
 python3 -m unittest discover -s tests -v
 python3 tools/catalog.py --draft
@@ -32,11 +32,18 @@ python3 tools/catalog.py --sign "$HOME/.config/lscards-mods/release.pem"
 python3 tools/catalog.py
 ```
 
-使用 Python 3.11+、OpenSSL 3 和 Flutter 3.50.4。已有客户端检出时用 `--client ../LSCards`。验证器复用客户端的 `KPack.decode`、`CardLinter`、`ModProfile` 与 `withMod`。更新验证器版本前需检查旧包。签发前备份 Ed25519 密钥，离线保管，禁止放进 Git、客户端或 Actions。公钥固定于 `review.pem` 和游戏中。更换信任根需要客户端配合升级。发布普通模组无需改客户端。
+使用 Python 3.11+、OpenSSL 3 和 Flutter 3.50.4。已有客户端检出时用 `--client ../LSCards`。验证器固定使用已发布的 v1.18.0，复用客户端的 `KPack.decode`、`CardLinter`、`ModProfile` 与 `withMod`。更新验证器版本前需检查旧包。签发前备份 Ed25519 密钥，离线保管，禁止放进 Git、客户端或 Actions。公钥固定于 `review.pem` 和游戏中。更换信任根需要客户端配合升级。发布普通模组无需改客户端。
+
+修改素材或重新打包时，验证器按模组 ID 与规则哈希对照新旧版本的组合联机哈希及历史训练可用性。签发后还会让客户端本身读取目录、验签并逐项核对下载文件。联机时双方仍使用本机实际组合的 `networkRulesHash`。普通投稿沿用固定版本的验证器即可。只有采用新引擎或格式时，才需要单独评估并更新验证器。
 
 ## 减少包体积
 
-可在发布前运行 `python3 tools/compact.py mods/relay/1.0.0.kpack 1.0.2`。它只处理本机文件，检查新版本号，去重本体图集和音效，压缩 JSON，调用游戏验证器核对转换前后规则。新文件写在原文件旁，不覆盖旧版本。请把新版本登记到 `mod.json`，复用本体文件的最低版本填写 1.18.0 或更高。工具不会降低图片质量。对于自带插图的模组，可在导出前另外压缩一次 WebP，保持分辨率、格数及裁剪区域不变。首次收录的中日图集使用 WebP 质量 82、method 6，并保留较小者。
+信号群岛和夜航信标的 1.0.2 版分别为 3,551 和 3,348 字节。两包使用本体的默认音效，包内的素材表省去了 31 条默认音效引用。三个图集仍逐个验证 SHA-256。两个旧版本均可安装。此次发版只更新模组仓库。
+
+
+可在发布前运行 `python3 tools/compact.py mods/relay/1.0.2.kpack 1.0.3`。它只处理本机文件，检查新版本号，去重本体图集和音效，压缩 JSON，调用游戏验证器核对转换前后规则。新文件写在原文件旁，不覆盖旧版本。请把新版本登记到 `mod.json`，复用本体文件的最低版本填写 1.18.0 或更高。工具不会降低图片质量。对于自带插图的模组，可在导出前另外压缩一次 WebP，保持分辨率、格数及裁剪区域不变。首次收录的中日图集使用 WebP 质量 82、method 6，并保留较小者。
+
+如果模组明确跟随客户端的默认音效，可在上述命令中追加 `--inherit-stock-sfx`。工具先核验所有既有引用，只对与本体逐字节相同的音效应用此选项。即使文件名相同，自定义音效也原样保留。工具通过客户端核对转换前后的组合规则、历史支持和合并后的全部音效。任一项不同就删除本次生成的文件。需要固定旧音效或继续在其他程序中单独编辑音频时，请保留原始文件。
 
 ## 目录与部署
 
@@ -45,6 +52,16 @@ python3 tools/catalog.py
 [GitHub Actions](.github/workflows/catalog.yml) 在 PR 和 main 验证 ZIP 限额、身份、规则、历史不可变性及签名。main 验签成功后只传递静态产物到独立部署作业。部署作业使用仓库 Secrets `CLOUDFLARE_API_TOKEN` 和 `CLOUDFLARE_ACCOUNT_ID`，令牌仅需目标账户的 Cloudflare Pages 编辑权限。配置 Pages 直传项目 `lscards-mods`，生产分支 main，自定义域名 `cards-mods.wd-fz.org`。手动重部署可运行同一工作流。无需更改游戏发版、WebSocket Worker、数据库或域名之外的服务。
 
 `_headers` 允许跨源只读访问。目录每次重验证，包按版本、截图按内容哈希缓存一年。上线检查分别比对 Pages 生产地址和自定义域名的目录、CORS、缓存、所有截图与下载文件。若项目不存在，流程会创建同名静态 Pages 项目并提交域名绑定。DNS 需要将 `cards-mods` 的 CNAME 指向 `lscards-mods.pages.dev`。已有 Worker 自定义域名需要先从旧项目解绑。失败时先检查 Pages 生产分支、自定义域名和令牌权限。不要绕过签名或在日志中打印凭据。
+
+### 域名和服务分工
+
+| 域名 | 入口 | 用途 |
+|---|---|---|
+| `cards-mods.wd-fz.org` | Cloudflare Pages 项目 `lscards-mods` | 网页、签名目录、截图和历史包 |
+| `cards.wd-fz.org` | GitHub Pages | 游戏客户端和浏览器离线资源 |
+| `lscards-api.wd-fz.org` | 原有 Cloudflare Worker 和 Durable Objects | 好友房间及 WSS 对局 |
+
+在 Cloudflare DNS 中保留 `cards-mods` 指向 `lscards-mods.pages.dev` 的 CNAME，可开启代理（橙云）。CNAME 让自定义域名找到 Pages 项目，Pages 负责证书和静态响应。模组发布不调用房间服务，不消耗其请求或存储配额。网页安装模组后，浏览器内的 Service Worker 负责离线启动，不需要在 Cloudflare 新建同名 Worker。
 
 ## 许可与来源
 

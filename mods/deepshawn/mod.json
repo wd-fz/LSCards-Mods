@@ -2,10 +2,11 @@
   "id": "deepshawn",
   "title": "中国与日本",
   "author": "DeepShawn",
-  "summary": "177 张可组牌 · 5 套预组 · 含中日对战训练",
+  "summary": "中日合包，收录南京、东京两个总部、177 张可组牌和五套预组。在「第一簇火」「刀锋开路」「空中补给」三关中练习抵抗、部署选择和调取指令。",
   "category": "合集",
   "license": "AGPL-3.0-only",
   "screenshots": [
+    "sabre.webp",
     "1.webp",
     "2.webp"
   ],
