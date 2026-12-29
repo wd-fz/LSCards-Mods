@@ -41,7 +41,7 @@ class Checks(unittest.TestCase):
 
     def test_signature_binds_contents(self):
         with self.assertRaises(subprocess.CalledProcessError):
-            c.review(b"unreviewed")
+            c.review(b"unreviewed", signature=(c.ROOT / "tests/fixtures/revision-2.sig").read_bytes())
 
     def test_submissions_use_real_packs_and_stock_references(self):
         for slug in ("relay", "buoy", "china", "japan", "deepshawn"):
