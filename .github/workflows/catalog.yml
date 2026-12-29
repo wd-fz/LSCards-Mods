@@ -130,18 +130,28 @@ jobs:
           if re.fullmatch(r'lscards-mods(?:-[a-z0-9]+)?\.pages\.dev',sub):
               print('Production Pages host:',sub)
           hostname = 'cards-mods.wd-fz.org'
-          if hostname not in p.get('domains', []):
-              pages('/lscards-mods/domains', {'name':hostname})
+          domains = pages('/lscards-mods/domains')
+          domain = next((d for d in domains if d.get('name') == hostname),None)
+          if not domain:
+              domain = pages('/lscards-mods/domains', {'name':hostname})
               print('Requested Pages domain verification')
           else:
               print('Pages domain linked')
-          domain = pages('/lscards-mods/domains/'+hostname)
           for field in ('status', 'verification_data', 'validation_data'):
               value = domain.get(field)
               if isinstance(value, dict):
                   value = value.get('status')
               if isinstance(value, str) and re.fullmatch('[a-z_]{2,24}',value):
                   print('Custom domain',field,value)
+          if domain.get('status')!='active':
+              try:
+                  req=Request('https://api.cloudflare.com/client/v4/zones?name=wd-fz.org',
+                              headers={'Authorization':'Bearer '+os.environ['CLOUDFLARE_API_TOKEN']})
+                  with urlopen(req,timeout=15) as r:
+                      zones=json.load(r)['result']
+                  print('Zone visible to token:',any(z.get('name')=='wd-fz.org' for z in zones))
+              except Exception:
+                  print('No access to zone settings. Verify the Pages CNAME in Cloudflare DNS.')
           PY
           export NO_COLOR=1
           umask 077
