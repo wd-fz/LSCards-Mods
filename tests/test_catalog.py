@@ -60,6 +60,69 @@ class Checks(unittest.TestCase):
                         self.assertNotIn(key, b.namelist())
                         self.assertEqual(sha, c.digest(a.read(key)))
 
+    def test_cosmetic_versions_preserve_actual_play_and_history(self):
+        seen = {}
+        proof = {"id": "sample", "rulesHash": "1" * 64,
+                 "networkRulesHash": "2" * 64, "restoresHistory": True}
+        public = proof.copy()
+        c.check_composition(public, seen)
+        self.assertEqual(set(public), {"id", "rulesHash"})
+        c.check_composition(proof.copy(), seen)
+        for change in [{"networkRulesHash": "3" * 64}, {"restoresHistory": False}]:
+            with self.assertRaises(ValueError):
+                c.check_composition({**proof, **change}, seen)
+        # A genuine gameplay update receives its own save namespace.
+        c.check_composition({**proof, "rulesHash": "4" * 64, "networkRulesHash": "5" * 64}, seen)
+        self.assertEqual(len(seen), 2)
+
+    def test_review_guards_published_files_and_release_notes(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(c, "ROOT", Path(tmp)):
+            root = c.ROOT
+            folder = root / "mods/demo"
+            folder.mkdir(parents=True)
+
+            def run(*args):
+                return subprocess.check_output(
+                    ["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid", *args],
+                    cwd=root).decode().strip()
+
+            def save():
+                run("add", ".")
+                run("commit", "-qm", "fixture")
+                return run("rev-parse", "HEAD")
+
+            run("init", "-q")
+            (root / "review.pem").write_text("test public key")
+            (root / "revision").write_text("1")
+            release = {"version": "1.0.0", "notes": "original"}
+            meta = {"id": "demo", "versions": [release]}
+            index = folder / "mod.json"
+            index.write_text(json.dumps(meta))
+            archive = folder / "1.0.0.kpack"
+            archive.write_bytes(b"original")
+            published = save()
+            meta["summary"] = "New screenshot"
+            index.write_text(json.dumps(meta))
+            save()
+            with self.assertRaisesRegex(ValueError, "revision"):
+                c.check_history(published)
+            (root / "revision").write_text("2")
+            save()
+            c.check_history(published)
+            index.write_text(json.dumps({**meta, "versions": [{"version": "1.0.0"}]}))
+            save()
+            with self.assertRaisesRegex(ValueError, "Preserve historic"):
+                c.check_history(published)
+            index.write_text(json.dumps(meta))
+            archive.write_bytes(b"replacement")
+            save()
+            with self.assertRaisesRegex(ValueError, "delete or replace"):
+                c.check_history(published)
+            archive.unlink()
+            save()
+            with self.assertRaisesRegex(ValueError, "delete or replace"):
+                c.check_history(published)
+
     def test_optimizer_never_changes_rules(self):
         sample = c.preflight(c.MODS / "relay/1.0.0.kpack")
         candidate = compact(sample, io.BytesIO(sample), "1.0.1")

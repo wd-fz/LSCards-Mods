@@ -2,10 +2,12 @@
 // inside a submission. The actual game parses the bounded archives and DSL.
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:lscards/core/core.dart';
 import 'package:lscards/pack/image_limits.dart';
 import 'package:lscards/pack/kpack.dart';
+import 'package:lscards/pack/official_catalog.dart';
 
 void check(bool ok, String why) {
   if (!ok) throw FormatException(why);
@@ -35,7 +37,7 @@ Map<String, Object> inspect(KPack base, String path) {
       check(allowsArtwork(e.value), 'Invalid art');
     }
   }
-  final overlay = base.withMod(mod);
+  final overlay = base.withMod(mod.restoreStockAssets(base));
   for (final entry in mod.appearances.entries) {
     final art = overlay.style(entry.key).art;
     check(
@@ -52,6 +54,9 @@ Map<String, Object> inspect(KPack base, String path) {
     'author': profile.author,
     'version': version,
     'rulesHash': mod.rulesHash,
+    // Used by the reviewer. Peers derive their own handshake hash locally.
+    'networkRulesHash': overlay.networkRulesHash,
+    'restoresHistory': overlay.restoredCatalog != null,
     'engine': mod.manifest['engine']! as int,
     'cards': mod.rules.cards.length,
     'collectible': mod.rules.cards.values.where((e) => e.collectible).length,
@@ -59,7 +64,32 @@ Map<String, Object> inspect(KPack base, String path) {
   };
 }
 
-void main(List<String> args) {
+Future<void> main(List<String> args) async {
+  if (args.first == '--catalog') {
+    final site = Directory(args[1]);
+    final catalog = await OfficialCatalog.verify(
+      File.fromUri(site.uri.resolve('catalog.json')).readAsBytesSync(),
+    );
+    Uint8List verified(OfficialFile file) {
+      final path = Uri.parse(file.url).path.substring(1);
+      final bytes = File.fromUri(site.uri.resolve(path)).readAsBytesSync();
+      file.verify(bytes);
+      return bytes;
+    }
+
+    for (final mod in catalog.mods) {
+      for (final image in mod.info.screenshots) {
+        verified(image);
+      }
+      for (final v in mod.versions) {
+        v.validate(KPack.decode(verified(v.file)));
+      }
+    }
+    stdout.writeln(
+      'Client accepted signed catalog revision ${catalog.revision}',
+    );
+    return;
+  }
   final base = KPack.decode(File(args.first).readAsBytesSync());
   stdout.writeln(
     jsonEncode([for (final file in args.skip(1)) inspect(base, file)]),

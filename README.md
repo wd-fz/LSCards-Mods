@@ -22,7 +22,7 @@
 4. 本地生成草稿并提交 PR。未签名草稿只做校验。维护者审核授权、截图、牌库、规则、联机和压缩前后差异，在可信检出中签发。把签名提交到同一 PR，待校验通过后合入 main。涉及构建脚本与工作流的更改应单独审核，不要用私钥执行投稿中的脚本。
 
 ```sh
-git clone --branch v1.17.2 --depth 1 https://github.com/wd-fz/LSCards.git .validator
+git clone --branch v1.18.0 --depth 1 https://github.com/wd-fz/LSCards.git .validator
 (cd .validator && flutter pub get --enforce-lockfile)
 python3 -m unittest discover -s tests -v
 python3 tools/catalog.py --draft
@@ -32,7 +32,9 @@ python3 tools/catalog.py --sign "$HOME/.config/lscards-mods/release.pem"
 python3 tools/catalog.py
 ```
 
-使用 Python 3.11+、OpenSSL 3 和 Flutter 3.50.4。已有客户端检出时用 `--client ../LSCards`。验证器复用客户端的 `KPack.decode`、`CardLinter`、`ModProfile` 与 `withMod`。更新验证器版本前需检查旧包。签发前备份 Ed25519 密钥，离线保管，禁止放进 Git、客户端或 Actions。公钥固定于 `review.pem` 和游戏中。更换信任根需要客户端配合升级。发布普通模组无需改客户端。
+使用 Python 3.11+、OpenSSL 3 和 Flutter 3.50.4。已有客户端检出时用 `--client ../LSCards`。验证器固定使用已发布的 v1.18.0，复用客户端的 `KPack.decode`、`CardLinter`、`ModProfile` 与 `withMod`。更新验证器版本前需检查旧包。签发前备份 Ed25519 密钥，离线保管，禁止放进 Git、客户端或 Actions。公钥固定于 `review.pem` 和游戏中。更换信任根需要客户端配合升级。发布普通模组无需改客户端。
+
+修改素材或重新打包时，验证器按模组 ID 与规则哈希对照新旧版本的组合联机哈希及历史训练可用性。签发后还会让客户端本身读取目录、验签并逐项核对下载文件。联机时双方仍使用本机实际组合的 `networkRulesHash`。普通投稿沿用固定版本的验证器即可。只有采用新引擎或格式时，才需要单独评估并更新验证器。
 
 ## 减少包体积
 
