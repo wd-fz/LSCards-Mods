@@ -227,12 +227,17 @@ def check_history(base):
                     "Preserve historic IDs, notes and minimum versions")
 
 
-def review(payload, key=None):
+def check_public_key():
     public = ROOT / "review.pem"
     der = subprocess.check_output(["openssl", "pkey", "-pubin", "-in", public, "-outform", "DER"])
     require(der == bytes.fromhex("302a300506032b6570032100") + base64.b64decode(PUBLIC_KEY),
             "Unexpected review key")
-    signed = ROOT / "catalog.sig"
+    return public
+
+
+def review(payload, key=None, signature=None):
+    public = check_public_key()
+    require(key is None or signature is None, "Specify only one signing mode")
     with tempfile.TemporaryDirectory() as temp:
         data = Path(temp) / "payload"
         data.write_bytes(payload)
@@ -243,13 +248,15 @@ def review(payload, key=None):
             signature = subprocess.check_output(
                 ["openssl", "pkeyutl", "-sign", "-rawin", "-inkey", key, "-in", data])
         else:
-            signature = base64.b64decode(regular(signed, 128).strip(), validate=True)
+            if signature is None:
+                signature = regular(ROOT / "catalog.sig", 128)
+            signature = base64.b64decode(signature.strip(), validate=True)
         raw = Path(temp) / "signature"
         raw.write_bytes(signature)
         require(len(signature) == 64, "Bad signature length")
         subprocess.run(["openssl", "pkeyutl", "-verify", "-rawin", "-pubin", "-inkey",
                         public, "-in", data, "-sigfile", raw], check=True,
-                       stdout=subprocess.DEVNULL)
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return base64.b64encode(signature).decode()
 
 
@@ -272,6 +279,7 @@ HEADERS = """/*
 
 
 def build(args):
+    check_public_key()
     if args.base:
         check_history(args.base)
     out = ROOT / ("draft" if args.draft else "dist")
@@ -281,9 +289,17 @@ def build(args):
         catalog = compile_catalog(args.client.resolve(), staging)
         payload = canonical(catalog)
         if not args.draft:
-            catalog["signature"] = review(payload, args.sign)
+            signature = regular(args.signature, 128) if args.signature else None
+            if args.verify_catalog:
+                published = json.loads(regular(args.verify_catalog, MB))
+                signature = published.pop("signature").encode("ascii")
+                require(canonical(published) == payload, "Published catalog differs from checkout")
+            catalog["signature"] = review(payload, args.sign, signature)
         data = canonical(catalog) + b"\n"
-        require(len(data) <= MB, "Catalog exceeds 1 MiB")
+        # Ensure a draft can still fit its Ed25519 signature before signing.
+        require(len(data) + (103 if args.draft else 0) <= MB, "Catalog exceeds 1 MiB")
+        if args.verify_catalog:
+            require(data == regular(args.verify_catalog, MB), "Expected canonical signed catalog")
         (staging / "catalog.json").write_bytes(data)
         if not args.draft:
             config = args.client.resolve() / ".dart_tool/package_config.json"
@@ -292,7 +308,9 @@ def build(args):
             if args.sign:
                 # Publish the signature only after the shipping client accepts
                 # the exact directory and every payload.
-                (ROOT / "catalog.sig").write_text(catalog["signature"] + "\n")
+                detached = staging / "catalog.sig"
+                detached.write_text(catalog["signature"] + "\n", encoding="ascii")
+                detached.replace(ROOT / "catalog.sig")
         (staging / "_headers").write_text(HEADERS)
         (staging / "404.html").write_text("<!doctype html><title>404</title>404")
         from listing import render
@@ -311,4 +329,6 @@ if __name__ == "__main__":
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--draft", action="store_true", help="Validate unsigned PR, never deploy")
     mode.add_argument("--sign", type=Path, metavar="PEM", help="Reviewer only, offline")
+    mode.add_argument("--signature", type=Path, help="Verify a detached public signature")
+    mode.add_argument("--verify-catalog", type=Path, help="Rebuild and compare a signed catalog.json")
     build(p.parse_args())

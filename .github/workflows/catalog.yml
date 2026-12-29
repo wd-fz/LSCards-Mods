@@ -16,63 +16,158 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      digest: ${{ steps.draft.outputs.digest }}
+      artifact: ${{ steps.input.outputs.artifact-id }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/checkout@v7
-        with:
-          repository: wd-fz/LSCards
-          ref: v1.18.0
-          path: .validator
-          persist-credentials: false
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: '3.50.4'
-          channel: stable
-          cache: true
-      - run: flutter pub get --enforce-lockfile
-        working-directory: .validator
+      - uses: ./.github/actions/validator
       - run: python3 -m unittest discover -s tests -v
-      - name: Validate PR data or verify a reviewed catalog
+      - name: Check immutable history and compile unsigned catalog
+        id: draft
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-          PR: ${{ github.event_name == 'pull_request' }}
         run: |
-          args=()
-          if [[ -n "$BASE" ]]; then args+=(--base "$BASE"); fi
-          if [[ "$PR" == true ]] && git diff --quiet "$BASE" HEAD -- catalog.sig; then
-            args+=(--draft)
-            echo '::notice::Unsigned preview only. Maintainer review and a fresh signature are required before publishing.'
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            BASE="$(git rev-parse HEAD^1)"
           fi
-          python3 tools/catalog.py "${args[@]}"
-      - uses: actions/upload-artifact@v7
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]] || ! git merge-base --is-ancestor "$BASE" HEAD; then
+            echo '::error::A valid ancestor is required to verify publication history.'
+            exit 1
+          fi
+          if git ls-files --error-unmatch catalog.sig >/dev/null 2>&1; then
+            echo '::error::Do not submit a detached signature. The production job signs merged catalogs.'
+            exit 1
+          fi
+          python3 tools/catalog.py --base "$BASE" --draft
+          echo "digest=$(sha256sum draft/catalog.json | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Pass only validated unsigned JSON to the signing runner
+        if: github.repository == 'wd-fz/LSCards-Mods' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        id: input
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: reviewed-site
+          name: unsigned-catalog-${{ github.run_attempt }}
+          path: draft/catalog.json
+          if-no-files-found: error
+          retention-days: 3
+
+  authorize:
+    if: github.repository == 'wd-fz/LSCards-Mods' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Require the current main commit from a merged PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          latest="$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)"
+          if [[ "$latest" != "$GITHUB_SHA" ]]; then
+            echo '::error::Only the current main commit can be released.'
+            exit 1
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" |
+            jq -e --arg sha "$GITHUB_SHA" --arg repo "$GITHUB_REPOSITORY" '
+              any(.[]; .base.repo.full_name == $repo and .base.ref == "main"
+                and .merged_at != null and .merge_commit_sha == $sha)' >/dev/null || {
+            echo '::error::Release through a merged PR. Direct pushes cannot sign.'
+            exit 1
+          }
+
+  sign:
+    needs: [validate, authorize]
+    if: github.repository == 'wd-fz/LSCards-Mods' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    environment: production
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      signature: ${{ steps.ed25519.outputs.signature }}
+    steps:
+      - name: Check out only the standalone signing program
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          sparse-checkout: tools/sign_catalog.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          artifact-ids: ${{ needs.validate.outputs.artifact }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/candidate
+          digest-mismatch: error
+      - name: Sign the canonical catalog and check the pinned public key
+        id: ed25519
+        env:
+          EXPECTED: ${{ needs.validate.outputs.digest }}
+          MOD_SIGNING_KEY_PEM: ${{ secrets.MOD_SIGNING_KEY_PEM }}
+          MOD_SIGNING_KEY_PASSWORD: ${{ secrets.MOD_SIGNING_KEY_PASSWORD }}
+        run: python3 -IS tools/sign_catalog.py "$RUNNER_TEMP/candidate/catalog.json" "$EXPECTED"
+
+  verify:
+    needs: sign
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      artifact: ${{ steps.site.outputs.artifact-id }}
+      digest: ${{ steps.check.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/validator
+      - name: Rebuild from source and verify with OpenSSL and the shipping client
+        id: check
+        env:
+          SIGNATURE: ${{ needs.sign.outputs.signature }}
+        run: |
+          set -euo pipefail
+          printf '%s\n' "$SIGNATURE" > "$RUNNER_TEMP/catalog.sig"
+          python3 tools/catalog.py --signature "$RUNNER_TEMP/catalog.sig"
+          echo "digest=$(sha256sum dist/catalog.json | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+      - id: site
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: reviewed-site-${{ github.run_attempt }}
           path: dist/
           if-no-files-found: error
           retention-days: 3
 
   publish:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: validate
+    if: github.repository == 'wd-fz/LSCards-Mods' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: verify
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
       WRANGLER_SEND_METRICS: 'false'
       WRANGLER_HIDE_BANNER: 'true'
     steps:
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24
       - name: Install pinned Pages CLI
         run: npm install --prefix "$RUNNER_TEMP/cli" --no-fund --no-audit wrangler@4.177.0
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
-          name: reviewed-site
+          artifact-ids: ${{ needs.verify.outputs.artifact }}
+          merge-multiple: true
           path: site
+          digest-mismatch: error
+      - name: Check signed artifact and reject obsolete releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ needs.verify.outputs.digest }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$GITHUB_SHA"
+          test "$(sha256sum site/catalog.json | cut -d ' ' -f1)" = "$EXPECTED"
       - name: Assert static-only payload
         run: |
           python3 - <<'PY'
@@ -165,7 +260,7 @@ jobs:
             exit 1
           fi
       - name: Get the matching verification script
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           path: verification
           persist-credentials: false

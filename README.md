@@ -19,20 +19,24 @@
 1. 在工坊测试并导出独立模组。在 `mods/<slug>/` 下放置 `X.Y.Z.kpack`、`mod.json` 和 `screenshots/`。slug 以小写字母开头，只用小写字母、数字及短横线。不要提交密钥、可执行文件或构建输出。
 2. 参照 [mod.json](mods/relay/mod.json) 填写包 ID、标题、作者、简介、分类、许可证、1 至 6 张静态 WebP 截图及版本说明。每张图不超过 1 MiB，最长边 2560。分类可用阵营、合集、玩法、卡牌、美术、其他。每个版本声明 `minClient`，须为正式三段版本。包上限 24 MiB，脚本引擎 2 最低 1.16.0。请确认素材授权并在 PR 说明来源。
 3. 新版本加在数组最前面，保留已发布的版本、元数据及文件。每次发布将根目录 `revision` 增一。已发布的下载路径长期缓存，禁止覆盖。回退请切换历史版本，或把修正作为新版本提交。
-4. 本地生成草稿并提交 PR。未签名草稿只做校验。维护者审核授权、截图、牌库、规则、联机和压缩前后差异，在可信检出中签发。把签名提交到同一 PR，待校验通过后合入 main。涉及构建脚本与工作流的更改应单独审核，不要用私钥执行投稿中的脚本。
+4. 提交 PR，等待 `validate` 通过。维护者检查授权、截图、牌库、规则、联机和压缩前后差异，确认后合入 `main`。不提交 `catalog.sig` 或任何密钥。合并后 Actions 会签名、验签并发布。涉及构建脚本、工作流和签名程序的更改应单独审核。
+
+使用 Python 3.11+、OpenSSL 3 和 Flutter 3.50.4。验证器固定使用已发布的 v1.18.0，复用客户端的 `KPack.decode`、`CardLinter`、`ModProfile` 与 `withMod`。本地检查无需密钥。
 
 ```sh
 git clone --branch v1.18.0 --depth 1 https://github.com/wd-fz/LSCards.git .validator
 (cd .validator && flutter pub get --enforce-lockfile)
 python3 -m unittest discover -s tests -v
 python3 tools/catalog.py --draft
-# 仅签发者在离线可信环境执行，私钥保存在仓库外，权限 0600
-python3 tools/catalog.py --sign "$HOME/.config/lscards-mods/release.pem"
-# 公开复核，无需私钥
-python3 tools/catalog.py
 ```
 
-使用 Python 3.11+、OpenSSL 3 和 Flutter 3.50.4。已有客户端检出时用 `--client ../LSCards`。验证器固定使用已发布的 v1.18.0，复用客户端的 `KPack.decode`、`CardLinter`、`ModProfile` 与 `withMod`。更新验证器版本前需检查旧包。签发前备份 Ed25519 密钥，离线保管，禁止放进 Git、客户端或 Actions。公钥固定于 `review.pem` 和游戏中。更换信任根需要客户端配合升级。发布普通模组无需改客户端。
+已有这一版客户端检出时可以指定 `--client ../LSCards`。更新验证器前需检查所有旧包。要公开复核已发布的版本，请在与该次发布相同的提交上执行以下命令。验证器会独立重建目录，用固定公钥核对签名，并通过正式客户端校验所有文件。
+
+```sh
+curl -fsS https://cards-mods.wd-fz.org/catalog.json -o .validator/published.json
+python3 tools/catalog.py --verify-catalog .validator/published.json
+python3 tools/check_site.py dist
+```
 
 修改素材或重新打包时，验证器按模组 ID 与规则哈希对照新旧版本的组合联机哈希及历史训练可用性。签发后还会让客户端本身读取目录、验签并逐项核对下载文件。联机时双方仍使用本机实际组合的 `networkRulesHash`。普通投稿沿用固定版本的验证器即可。只有采用新引擎或格式时，才需要单独评估并更新验证器。
 
@@ -49,7 +53,34 @@ python3 tools/catalog.py
 
 `catalog.json` 的 `format` 为 1。签名覆盖去掉 `signature` 后的全部对象，递归按键排序，数组保序，UTF-8、紧凑 JSON、整数、无 BOM 或尾部换行。签名为标准 Base64 的 Ed25519 原始 64 字节。每项带有稳定 ID、分类、截图、版本数组、最低客户端、引擎、大小、SHA-256、包规则哈希和固定域名下载 URL。独立包的 `rulesHash` 只用于安装校验。联机仍由游戏比较实际组合后的 `networkRulesHash`。
 
-[GitHub Actions](.github/workflows/catalog.yml) 在 PR 和 main 验证 ZIP 限额、身份、规则、历史不可变性及签名。main 验签成功后只传递静态产物到独立部署作业。部署作业使用仓库 Secrets `CLOUDFLARE_API_TOKEN` 和 `CLOUDFLARE_ACCOUNT_ID`，令牌仅需目标账户的 Cloudflare Pages 编辑权限。配置 Pages 直传项目 `lscards-mods`，生产分支 main，自定义域名 `cards-mods.wd-fz.org`。手动重部署可运行同一工作流。无需更改游戏发版、WebSocket Worker、数据库或域名之外的服务。
+### 自动签名与发布
+
+[GitHub Actions](.github/workflows/catalog.yml) 使用只读仓库权限。签名随 `catalog.json` 发布，工作流无需向分支回写，普通模组更新不需要重发 APK。
+
+| 任务 | 检查与权限 |
+|---|---|
+| `validate` | PR 仅执行这一项。验证 ZIP、元数据、版本历史、规则、资源、卡包与公钥。生成无签名草稿，无法使用生产签名密钥。 |
+| `authorize` | 核对当前提交仍位于 `main` 顶端，且与 GitHub 中已经合入本仓库 `main` 的 PR 相符。直接推送或重跑旧提交不会签发。 |
+| `sign` | 单独的 Linux 运行器使用 `production` 环境。只检出独立签名程序，按产物 ID 获取目录，检查 SHA-256、规范格式和体积。仅签名步骤收到加密 PEM 与密码。程序通过两个独立管道调用 OpenSSL，用固定公钥验签后只输出公开签名。 |
+| `verify` | 在无签名密钥的新运行器从同一提交重建目录。通过 OpenSSL 与正式客户端双重验签，校验所有包和截图，生成只含静态文件的产物。 |
+| `publish` | 校验产物、目录摘要及 `main` 的最新提交。仅部署步骤读取 Cloudflare 仓库 Secrets，发布后检查两个公网域名。 |
+
+在 GitHub **Settings → Environments → production** 的部署规则中只允许 `main` 分支。两个签名 Secret 都要放在这个环境中。不要把它们放入仓库级 Secrets、Variables、PR、构建产物或日志。
+
+| Environment Secret | 应填写的内容 |
+|---|---|
+| `MOD_SIGNING_KEY_PEM` | 已加密的 PKCS#8 PEM 全文，保留真实换行和首尾的 `ENCRYPTED PRIVATE KEY` 标记。无需再次编码。 |
+| `MOD_SIGNING_KEY_PASSWORD` | 这份 PEM 的解锁密码，保留大小写与空格。 |
+
+环境有权使用这两个值就能执行签名。应限制 `main` 的写入权限，保护工作流和签名程序的改动，建议开启分支保护并要求 CODEOWNERS 审核。如需人工确认每次发布，可再给 `production` 设置必要审核人。不要在未受信的代码中运行带私钥的命令。加密备份与密码仍应分开离线保管。信任根固定于 `review.pem`、签名程序及客户端，密钥轮换需要协调客户端升级。
+
+缺少 Secret、密码不符、密钥不匹配或验签失败时，部署步骤不会运行。修正设置后可在 Actions → Review and publish official mods → Run workflow 选择当前已合并的 `main` 重试。重跑不能绕过合并检查。无法从旧提交直接覆盖生产目录，回退内容请通过新 PR 发布新版本。
+
+离线应急签名仍可在可信检出中执行 `python3 tools/catalog.py --sign "$HOME/.config/lscards-mods/LSCards-Mods-backup.pem"`，文件需位于仓库外并设为 0600。OpenSSL 交互读取密码，成功后生成本地忽略的 `catalog.sig`。运行 `python3 tools/catalog.py` 可离线复核这份本地签名。历史修订 2 的签名单独保存在 `tests/fixtures/revision-2.sig` 用于回归测试，线上发布不采用该文件。
+
+### Cloudflare Pages
+
+部署作业使用仓库 Secrets `CLOUDFLARE_API_TOKEN` 和 `CLOUDFLARE_ACCOUNT_ID`，令牌仅需目标账户的 Cloudflare Pages 编辑权限。配置 Pages 直传项目 `lscards-mods`，生产分支 main，自定义域名 `cards-mods.wd-fz.org`。无需更改游戏发版、WebSocket Worker、数据库或域名之外的服务。
 
 `_headers` 允许跨源只读访问。目录每次重验证，包按版本、截图按内容哈希缓存一年。上线检查分别比对 Pages 生产地址和自定义域名的目录、CORS、缓存、所有截图与下载文件。若项目不存在，流程会创建同名静态 Pages 项目并提交域名绑定。DNS 需要将 `cards-mods` 的 CNAME 指向 `lscards-mods.pages.dev`。已有 Worker 自定义域名需要先从旧项目解绑。失败时先检查 Pages 生产分支、自定义域名和令牌权限。不要绕过签名或在日志中打印凭据。
 

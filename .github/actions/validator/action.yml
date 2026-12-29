@@ -1,0 +1,22 @@
+name: Install the official mod validator
+description: Use the same pinned game and Flutter dependencies for preflight and post-signing verification.
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      with:
+        repository: wd-fz/LSCards
+        ref: v1.18.0
+        path: .validator
+        persist-credentials: false
+    - name: Verify the published client revision
+      shell: bash
+      run: test "$(git -C .validator rev-parse HEAD)" = 85800d091cc246ec84f3e1bb2467f4cbdcdae57f33d7f48117a7dc053bf7a4b3
+    - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2
+      with:
+        flutter-version: '3.50.4'
+        channel: stable
+        cache: true
+    - shell: bash
+      run: flutter pub get --enforce-lockfile
+      working-directory: .validator
