@@ -57,6 +57,42 @@ def deployed(url, expected_catalog=None):
         time.sleep(delay)
 
 
+# These are the ten URLs from the last five-package release. Unlike the
+# catalog, a browser or an edge may have cached an archive for a full year.
+def retired_paths():
+    for slug, count in (("china", 2), ("japan", 2), ("relay", 3), ("buoy", 3)):
+        for patch in range(count):
+            yield f"/packs/{slug}/1.0.{patch}/{slug}.kpack"
+
+
+def absent(url):
+    req = Request(url, headers={"User-Agent": "LSCards-Pages-Release/1.1",
+                                "Origin": "https://cards.wd-fz.org"})
+    try:
+        with build_opener(NoRedirect).open(req, timeout=20) as response:
+            if response.status != 200 or response.geturl() != url:
+                raise ValueError("Unexpected retired file response at " + url)
+            return False
+    except HTTPError as error:
+        if error.code not in (404, 410):
+            raise
+        return True
+
+
+def verify_retirement(host):
+    cached = []
+    for path in retired_paths():
+        if not absent(host + path + "?catalog=4"):
+            raise ValueError("Withdrawn file still present on the current site: " + path)
+        if not absent(host + path):
+            cached.append(path)
+    print(host, "10 retired files absent on the current site,", len(cached),
+          "unchanged URLs still cached", flush=True)
+    if cached:
+        print("::warning::Earlier immutable copies still cached on", host, ", ".join(cached),
+              flush=True)
+
+
 def verify(site):
     raw = (site / "catalog.json").read_bytes()
     catalog = json.loads(raw)
@@ -77,6 +113,8 @@ def verify(site):
                 checked.add(identity)
             print(host, mod["slug"], "OK", flush=True)
         print(host, len(checked) + 1, "files verified", flush=True)
+        if catalog.get("revision") == 4:
+            verify_retirement(host)
 
 
 if __name__ == "__main__":
