@@ -34,13 +34,17 @@ python3 tools/catalog.py
 
 使用 Python 3.11+、OpenSSL 3 和 Flutter 3.50.4。已有客户端检出时用 `--client ../LSCards`。验证器复用客户端的 `KPack.decode`、`CardLinter`、`ModProfile` 与 `withMod`。更新验证器版本前需检查旧包。签发前备份 Ed25519 密钥，离线保管，禁止放进 Git、客户端或 Actions。公钥固定于 `review.pem` 和游戏中。更换信任根需要客户端配合升级。发布普通模组无需改客户端。
 
+## 减少包体积
+
+可在发布前运行 `python3 tools/compact.py mods/relay/1.0.0.kpack 1.0.2`。它只处理本机文件，检查新版本号，去重本体图集和音效，压缩 JSON，调用游戏验证器核对转换前后规则。新文件写在原文件旁，不覆盖旧版本。请把新版本登记到 `mod.json`，复用本体文件的最低版本填写 1.18.0 或更高。工具不会降低图片质量。对于自带插图的模组，可在导出前另外压缩一次 WebP，保持分辨率、格数及裁剪区域不变。首次收录的中日图集使用 WebP 质量 82、method 6，并保留较小者。
+
 ## 目录与部署
 
 `catalog.json` 的 `format` 为 1。签名覆盖去掉 `signature` 后的全部对象，递归按键排序，数组保序，UTF-8、紧凑 JSON、整数、无 BOM 或尾部换行。签名为标准 Base64 的 Ed25519 原始 64 字节。每项带有稳定 ID、分类、截图、版本数组、最低客户端、引擎、大小、SHA-256、包规则哈希和固定域名下载 URL。独立包的 `rulesHash` 只用于安装校验。联机仍由游戏比较实际组合后的 `networkRulesHash`。
 
 [GitHub Actions](.github/workflows/catalog.yml) 在 PR 和 main 验证 ZIP 限额、身份、规则、历史不可变性及签名。main 验签成功后只传递静态产物到独立部署作业。部署作业使用仓库 Secrets `CLOUDFLARE_API_TOKEN` 和 `CLOUDFLARE_ACCOUNT_ID`，令牌仅需目标账户的 Cloudflare Pages 编辑权限。配置 Pages 直传项目 `lscards-mods`，生产分支 main，自定义域名 `cards-mods.wd-fz.org`。手动重部署可运行同一工作流。无需更改游戏发版、WebSocket Worker、数据库或域名之外的服务。
 
-`_headers` 允许跨源只读访问。目录每次重验证，包按版本、截图按内容哈希缓存一年。上线检查比对自定义域名的目录、CORS、缓存、所有截图与下载文件。失败时先检查 Pages 生产分支、自定义域名和令牌权限。不要绕过签名或在日志中打印凭据。
+`_headers` 允许跨源只读访问。目录每次重验证，包按版本、截图按内容哈希缓存一年。上线检查分别比对 Pages 生产地址和自定义域名的目录、CORS、缓存、所有截图与下载文件。若项目不存在，流程会创建同名静态 Pages 项目并提交域名绑定。DNS 需要将 `cards-mods` 的 CNAME 指向 `lscards-mods.pages.dev`。已有 Worker 自定义域名需要先从旧项目解绑。失败时先检查 Pages 生产分支、自定义域名和令牌权限。不要绕过签名或在日志中打印凭据。
 
 ## 许可与来源
 

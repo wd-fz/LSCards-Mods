@@ -172,30 +172,31 @@ jobs:
           url = 'https://cards-mods.wd-fz.org/catalog.json'
           expected = pathlib.Path('site/catalog.json').read_bytes()
           def get(url, immutable):
-              with urlopen(Request(url, headers={'Origin':'https://cards.wd-fz.org'}), timeout=35) as r:
+              with urlopen(Request(url, headers={'Origin':'https://cards.wd-fz.org', 'User-Agent':'LSCards-Pages-Release/1.0'}), timeout=35) as r:
                   if r.geturl() != url or r.headers.get('Access-Control-Allow-Origin') != '*':
                       raise ValueError('Check the custom domain and CORS')
                   if ('immutable' if immutable else 'no-cache') not in r.headers.get('Cache-Control', ''):
                       raise ValueError('Check Pages caching')
                   return r.read(25*1024*1024)
-          if get('https://lscards-mods.pages.dev/catalog.json',False) != expected:
-              raise ValueError('Production Pages catalog does not match the signed build')
-          print('Pages production catalog and headers verified')
-          for attempt in range(18):
-              try:
-                  if get(url, False) == expected:
-                      break
-              except Exception:
-                  pass
-              time.sleep(5)
-          else:
-              raise SystemExit('Catalog or headers differ at cards-mods.wd-fz.org. Check the Pages custom domain and production branch.')
-          for m in json.loads(expected)['mods']:
-              for entry in m['versions'] + m['screenshots']:
-                  if not entry['url'].startswith('https://cards-mods.wd-fz.org/'):
-                      raise ValueError('Unexpected origin')
-                  data = get(entry['url'], True)
-                  if hashlib.sha256(data).hexdigest() != entry['sha256'] or len(data) != entry['size']:
-                      raise ValueError('Downloaded checksum mismatch')
-              print(m['slug'], 'OK')
+          origin = 'https://cards-mods.wd-fz.org'
+          def verify(host):
+              for attempt in range(18):
+                  try:
+                      if get(host+'/catalog.json', False) == expected:
+                          break
+                  except Exception:
+                      pass
+                  time.sleep(5)
+              else:
+                  raise SystemExit('Catalog or headers differ at '+host+'. Check the Pages domain, CNAME and production branch.')
+              for m in json.loads(expected)['mods']:
+                  for entry in m['versions'] + m['screenshots']:
+                      if not entry['url'].startswith(origin+'/'):
+                          raise ValueError('Unexpected origin')
+                      data = get(host+entry['url'][len(origin):], True)
+                      if hashlib.sha256(data).hexdigest() != entry['sha256'] or len(data) != entry['size']:
+                          raise ValueError('Downloaded checksum mismatch')
+                  print(host, m['slug'], 'OK', flush=True)
+          verify('https://lscards-mods.pages.dev')
+          verify(origin)
           PY

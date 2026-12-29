@@ -8,6 +8,7 @@ from unittest.mock import patch
 import zipfile
 
 from tools import catalog as c
+from tools.compact import compact
 
 
 class Checks(unittest.TestCase):
@@ -58,6 +59,11 @@ class Checks(unittest.TestCase):
                     for key, sha in refs.items():
                         self.assertNotIn(key, b.namelist())
                         self.assertEqual(sha, c.digest(a.read(key)))
+
+    def test_optimizer_never_changes_rules(self):
+        sample = c.preflight(c.MODS / "relay/1.0.0.kpack")
+        candidate = compact(sample, io.BytesIO(sample), "1.0.1")
+        self.assertEqual(candidate, c.preflight(c.MODS / "relay/1.0.1.kpack"))
 
     def test_bad_metadata_never_reaches_validator(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(c, "MODS", Path(tmp)):
