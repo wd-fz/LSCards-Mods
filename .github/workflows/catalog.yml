@@ -261,6 +261,44 @@ jobs:
             grep -Eo 'code: [0-9]{3,9}|Authentication error|Project not found|Authorization error|Invalid API Token' "$log" | head || true
             exit 1
           fi
+          # Revision 4 withdrew ten formerly immutable objects. Request only
+          # those exact keys if the existing Pages token already permits it.
+          # This runs in the same isolated deploy step, never in PR tests.
+          if [[ "$(sha256sum site/catalog.json | cut -d ' ' -f1)" == 2b20d993c3209ddc160b6a3b1af026d5010cdc866ae8bfe9c239dd141743ff44 ]]; then
+            python3 -IS - <<'PYTHON'
+          from http.client import HTTPSConnection, HTTPException
+          import json, os, re
+          host = "cards-mods.wd-fz.org"
+          account = os.environ["CLOUDFLARE_ACCOUNT_ID"]
+          def api(path, body=None):
+              conn = HTTPSConnection("api.cloudflare.com", timeout=20)
+              try:
+                  conn.request("GET" if body is None else "POST", "/client/v4/" + path,
+                      None if body is None else json.dumps(body),
+                      {"Authorization": "Bearer " + os.environ["CLOUDFLARE_API_TOKEN"],
+                       "Content-Type": "application/json"})
+                  res = conn.getresponse()
+                  if res.status != 200:
+                      return None
+                  data = json.loads(res.read(65536))
+                  return data.get("result") if data.get("success") is True else None
+              finally:
+                  conn.close()
+          try:
+              domain = api("accounts/" + account + "/pages/projects/lscards-mods/domains/" + host) or {}
+              zone = domain.get("zone_tag") or ""
+              if domain.get("name") != host or not re.fullmatch("[0-9a-fA-F]{32}", zone):
+                  raise ValueError()
+              urls = [f"https://{host}/packs/{slug}/1.0.{i}/{slug}.kpack"
+                      for slug, count in (("china",2),("japan",2),("buoy",3),("relay",3))
+                      for i in range(count)]
+              if api("zones/" + zone + "/purge_cache", {"files": urls}) is None:
+                  raise ValueError()
+              print("Requested eviction of the ten withdrawn files on the custom host")
+          except (OSError, HTTPException, ValueError, TypeError, AttributeError):
+              print("::warning::Targeted cache eviction unavailable. Checking the live URLs separately.")
+          PYTHON
+          fi
       - name: Get the matching verification script
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:

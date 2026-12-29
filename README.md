@@ -79,7 +79,9 @@ python3 tools/check_site.py dist
 
 部署作业使用仓库 Secrets `CLOUDFLARE_API_TOKEN` 和 `CLOUDFLARE_ACCOUNT_ID`，令牌仅需目标账户的 Cloudflare Pages 编辑权限。配置 Pages 直传项目 `lscards-mods`，生产分支 main，自定义域名 `cards-mods.wd-fz.org`。无需更改游戏发版、WebSocket Worker、数据库或域名之外的服务。
 
-`_headers` 允许跨源只读访问。目录每次重验证，包按版本、截图按内容哈希缓存一年。上线检查分别比对 Pages 生产地址和自定义域名的目录、CORS、缓存、所有截图与下载文件。若项目不存在，流程会创建同名静态 Pages 项目并提交域名绑定。DNS 需要将 `cards-mods` 的 CNAME 指向 `lscards-mods.pages.dev`。已有 Worker 自定义域名需要先从旧项目解绑。失败时先检查 Pages 生产分支、自定义域名和令牌权限。不要绕过签名或在日志中打印凭据。
+`_headers` 允许跨源只读访问。目录每次重验证，包按版本、截图按内容哈希缓存一年。上线检查分别比对 Pages 生产地址和自定义域名的目录、CORS、缓存、所有截图与下载文件。
+
+修订 4 同时核验四个下架条目的十个版本。检查会区分新部署仍在供应文件和旧直链命中历史缓存。只有签名目录与该次修订的完整摘要相符时，部署任务才会尝试用现有令牌定向清理自定义域名上的这十个地址。没有清理权限也能使用 Pages 部署，无需扩大令牌权限。合包、其他站点、浏览器已存副本和本地存档都不在清理范围内。若项目不存在，流程会创建同名静态 Pages 项目并提交域名绑定。DNS 需要将 `cards-mods` 的 CNAME 指向 `lscards-mods.pages.dev`。已有 Worker 自定义域名需要先从旧项目解绑。失败时先检查 Pages 生产分支、自定义域名和令牌权限。不要绕过签名或在日志中打印凭据。
 
 ### 域名和服务分工
 

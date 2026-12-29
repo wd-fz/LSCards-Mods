@@ -81,3 +81,28 @@ class SiteTests(unittest.TestCase):
                         site.verify(Path(folder))
                     self.assertEqual(get.call_count, 2)
         pause.assert_not_called()
+
+    def test_removed_archive_probe_rejects_redirects_and_access_denied(self):
+        for code in (404, 410, 301, 403, 429, 503):
+            with self.subTest(code=code), patch.object(site, "build_opener") as op:
+                op.return_value.open.side_effect = self.absent(code)
+                if code in (404, 410):
+                    self.assertTrue(site.absent(self.url))
+                else:
+                    with self.assertRaises(HTTPError):
+                        site.absent(self.url)
+
+    def test_check_all_retired_urls_and_never_target_a_combined_release(self):
+        paths = list(site.retired_paths())
+        self.assertEqual(len(set(paths)), 10)
+        self.assertFalse(any("deepshawn" in p for p in paths))
+        with patch.object(site, "absent", return_value=True) as probe:
+            site.verify_retirement(site.ORIGIN)
+            self.assertEqual({c.args[0] for c in probe.call_args_list},
+                             {site.ORIGIN + p + tail for p in paths for tail in ("", "?catalog=4")})
+        with patch.object(site, "absent", return_value=False):
+            with self.assertRaisesRegex(ValueError, "Withdrawn file"):
+                site.verify_retirement(site.ORIGIN)
+        with patch.object(site, "absent", side_effect=[True, False] * 10), patch("builtins.print") as log:
+            site.verify_retirement(site.ORIGIN)
+            self.assertIn("::warning::", str(log.call_args_list))
