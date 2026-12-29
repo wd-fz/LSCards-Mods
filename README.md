@@ -1,0 +1,47 @@
+# LSCards 官方模组仓库
+
+[浏览与下载](https://cards-mods.wd-fz.org/) · [签名目录](https://cards-mods.wd-fz.org/catalog.json) · [进入游戏](https://cards.wd-fz.org/) · [客户端源码](https://github.com/wd-fz/LSCards)
+
+在 LSCards 1.18.0 及以上版本打开「模组工坊 → 官方仓库」。安装后可以断网使用，切换到另一个已安装版本可以回退。官方文件只读。需要改牌时先创建个人副本。登录账号和额外付费服务均不需要。
+
+| 模组 | 作者 | 可组牌 | 内容 | 下载 |
+|---|---|---:|---|---|
+| 中国 | DeepShawn | 130 | 三套预组 | [版本与截图](https://cards-mods.wd-fz.org/#china) |
+| 日本 | DeepShawn | 47 | 两套预组 | [版本与截图](https://cards-mods.wd-fz.org/#japan) |
+| 中国与日本 | DeepShawn | 177 | 中日合包，附对战训练 | [版本与截图](https://cards-mods.wd-fz.org/#deepshawn) |
+| 信号群岛 | LSCards | 10 | 信号接力、脚本词条 | [版本与截图](https://cards-mods.wd-fz.org/#relay) |
+| 夜航信标 | LSCards | 10 | 航标、炮击、延迟救援 | [版本与截图](https://cards-mods.wd-fz.org/#buoy) |
+
+1.0.0 保留[客户端 v1.17.2](https://github.com/wd-fz/LSCards/tree/v1.17.2) 的 `mods/` 和 `docs/examples/` 原包。包内 `1.0` 在目录中规范为 `1.0.0`。1.0.1 保持规则文件逐字节不变，阵营图集按原分辨率重新压缩，示例包移除与本体完全相同的 34 份图集和音效。游戏校验 `assets/stock-files.json` 中的路径及 SHA-256 并从已安装的本体复用。无需额外的素材请求。原包和精简包都使用原有 ZIP 格式的 `.kpack`。
+
+## 提交新模组或新版本
+
+1. 在工坊测试并导出独立模组。在 `mods/<slug>/` 下放置 `X.Y.Z.kpack`、`mod.json` 和 `screenshots/`。slug 以小写字母开头，只用小写字母、数字及短横线。不要提交密钥、可执行文件或构建输出。
+2. 参照 [mod.json](mods/relay/mod.json) 填写包 ID、标题、作者、简介、分类、许可证、1 至 6 张静态 WebP 截图及版本说明。每张图不超过 1 MiB，最长边 2560。分类可用阵营、合集、玩法、卡牌、美术、其他。每个版本声明 `minClient`，须为正式三段版本。包上限 24 MiB，脚本引擎 2 最低 1.16.0。请确认素材授权并在 PR 说明来源。
+3. 新版本加在数组最前面，保留已发布的版本、元数据及文件。每次发布将根目录 `revision` 增一。已发布的下载路径长期缓存，禁止覆盖。回退请切换历史版本，或把修正作为新版本提交。
+4. 本地生成草稿并提交 PR。未签名草稿只做校验。维护者审核授权、截图、牌库、规则、联机和压缩前后差异，在可信检出中签发。把签名提交到同一 PR，待校验通过后合入 main。涉及构建脚本与工作流的更改应单独审核，不要用私钥执行投稿中的脚本。
+
+```sh
+git clone --branch v1.17.2 --depth 1 https://github.com/wd-fz/LSCards.git .validator
+(cd .validator && flutter pub get --enforce-lockfile)
+python3 -m unittest discover -s tests -v
+python3 tools/catalog.py --draft
+# 仅签发者在离线可信环境执行，私钥保存在仓库外，权限 0600
+python3 tools/catalog.py --sign "$HOME/.config/lscards-mods/release.pem"
+# 公开复核，无需私钥
+python3 tools/catalog.py
+```
+
+使用 Python 3.11+、OpenSSL 3 和 Flutter 3.50.4。已有客户端检出时用 `--client ../LSCards`。验证器复用客户端的 `KPack.decode`、`CardLinter`、`ModProfile` 与 `withMod`。更新验证器版本前需检查旧包。签发前备份 Ed25519 密钥，离线保管，禁止放进 Git、客户端或 Actions。公钥固定于 `review.pem` 和游戏中。更换信任根需要客户端配合升级。发布普通模组无需改客户端。
+
+## 目录与部署
+
+`catalog.json` 的 `format` 为 1。签名覆盖去掉 `signature` 后的全部对象，递归按键排序，数组保序，UTF-8、紧凑 JSON、整数、无 BOM 或尾部换行。签名为标准 Base64 的 Ed25519 原始 64 字节。每项带有稳定 ID、分类、截图、版本数组、最低客户端、引擎、大小、SHA-256、包规则哈希和固定域名下载 URL。独立包的 `rulesHash` 只用于安装校验。联机仍由游戏比较实际组合后的 `networkRulesHash`。
+
+[GitHub Actions](.github/workflows/catalog.yml) 在 PR 和 main 验证 ZIP 限额、身份、规则、历史不可变性及签名。main 验签成功后只传递静态产物到独立部署作业。部署作业使用仓库 Secrets `CLOUDFLARE_API_TOKEN` 和 `CLOUDFLARE_ACCOUNT_ID`，令牌仅需目标账户的 Cloudflare Pages 编辑权限。配置 Pages 直传项目 `lscards-mods`，生产分支 main，自定义域名 `cards-mods.wd-fz.org`。手动重部署可运行同一工作流。无需更改游戏发版、WebSocket Worker、数据库或域名之外的服务。
+
+`_headers` 允许跨源只读访问。目录每次重验证，包按版本、截图按内容哈希缓存一年。上线检查比对自定义域名的目录、CORS、缓存、所有截图与下载文件。失败时先检查 Pages 生产分支、自定义域名和令牌权限。不要绕过签名或在日志中打印凭据。
+
+## 许可与来源
+
+工具和首批模组代码沿用 [GNU AGPL v3](LICENSE)。卡牌作者信息来自每个原包。首批截图来自 LSCards 的公开文档和游戏实机运行。图像和音效的来源见[上游素材说明](https://github.com/wd-fz/LSCards#许可与素材)。独立字体、素材和第三方内容仍遵循各自授权。后续模组请逐个查看 `license` 及作者提供的许可说明。

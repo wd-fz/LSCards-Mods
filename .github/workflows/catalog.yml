@@ -1,0 +1,138 @@
+name: Review and publish official mods
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: catalog-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: wd-fz/LSCards
+          ref: v1.17.2
+          path: .validator
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+        working-directory: .validator
+      - run: python3 -m unittest discover -s tests -v
+      - name: Validate PR data or verify a reviewed catalog
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          PR: ${{ github.event_name == 'pull_request' }}
+        run: |
+          args=()
+          if [[ -n "$BASE" ]]; then args+=(--base "$BASE"); fi
+          if [[ "$PR" == true ]] && git diff --quiet "$BASE" HEAD -- catalog.sig; then
+            args+=(--draft)
+            echo '::notice::Unsigned preview only. Maintainer review and a fresh signature are required before publishing.'
+          fi
+          python3 tools/catalog.py "${args[@]}"
+      - uses: actions/upload-artifact@v7
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: reviewed-site
+          path: dist/
+          if-no-files-found: error
+          retention-days: 3
+
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+      WRANGLER_HIDE_BANNER: 'true'
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Install pinned Pages CLI
+        run: npm install --prefix "$RUNNER_TEMP/cli" --no-fund --no-audit wrangler@4.177.0
+      - uses: actions/download-artifact@v8
+        with:
+          name: reviewed-site
+          path: site
+      - name: Assert static-only payload
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, json
+          site = pathlib.Path("site")
+          for p in site.rglob("*"):
+              name = p.relative_to(site).as_posix()
+              if p.is_symlink() or (p.is_file() and not re.fullmatch(
+                  r'(_headers|index\.html|404\.html|style\.css|catalog\.json|images/[a-f0-9]{64}\.webp|packs/([a-z0-9-]+)/[0-9.]+/\2\.kpack)', name)):
+                  raise ValueError("Unexpected site file")
+          if not json.loads((site / "catalog.json").read_bytes())["signature"]:
+              raise ValueError("No signature")
+          PY
+      - name: Publish static assets to lscards-mods
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" ]]; then
+            echo "::error::Configure both Cloudflare repository secrets in LSCards-Mods."
+            exit 1
+          fi
+          umask 077
+          log="$RUNNER_TEMP/pages.log"
+          if ! "$RUNNER_TEMP/cli/node_modules/.bin/wrangler" pages deploy site \
+            --project-name lscards-mods --branch main --commit-hash "$GITHUB_SHA" \
+            --commit-message "Reviewed catalog" --commit-dirty=true >"$log" 2>&1; then
+            echo "::error::Pages deployment failed. Check project name, account and Pages Edit access."
+            grep -Eo 'code: [0-9]{3,9}|Authentication error|Project not found|Authorization error|Invalid API Token' "$log" | head || true
+            exit 1
+          fi
+      - name: Check production alias, response headers and archive bytes
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, time
+          from urllib.request import urlopen, Request
+          url = 'https://cards-mods.wd-fz.org/catalog.json'
+          expected = pathlib.Path('site/catalog.json').read_bytes()
+          def get(url, immutable):
+              with urlopen(Request(url, headers={'Origin':'https://cards.wd-fz.org'}), timeout=35) as r:
+                  if r.geturl() != url or r.headers.get('Access-Control-Allow-Origin') != '*':
+                      raise ValueError('Check the custom domain and CORS')
+                  if ('immutable' if immutable else 'no-cache') not in r.headers.get('Cache-Control', ''):
+                      raise ValueError('Check Pages caching')
+                  return r.read(25*1024*1024)
+          for attempt in range(18):
+              try:
+                  if get(url, False) == expected:
+                      break
+              except Exception:
+                  pass
+              time.sleep(5)
+          else:
+              raise SystemExit('Catalog or headers differ at cards-mods.wd-fz.org. Check the Pages custom domain and production branch.')
+          for m in json.loads(expected)['mods']:
+              for entry in m['versions'] + m['screenshots']:
+                  if not entry['url'].startswith('https://cards-mods.wd-fz.org/'):
+                      raise ValueError('Unexpected origin')
+                  data = get(entry['url'], True)
+                  if hashlib.sha256(data).hexdigest() != entry['sha256'] or len(data) != entry['size']:
+                      raise ValueError('Downloaded checksum mismatch')
+              print(m['slug'], 'OK')
+          PY

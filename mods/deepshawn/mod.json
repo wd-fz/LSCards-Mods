@@ -1,0 +1,24 @@
+{
+  "id": "deepshawn",
+  "title": "中国与日本",
+  "author": "DeepShawn",
+  "summary": "177 张可组牌 · 5 套预组 · 含中日对战训练",
+  "category": "合集",
+  "license": "AGPL-3.0-only",
+  "screenshots": [
+    "1.webp",
+    "2.webp"
+  ],
+  "versions": [
+    {
+      "version": "1.0.1",
+      "minClient": "1.18.0",
+      "notes": "按原分辨率压缩图集。保留全部规则、卡牌与训练。"
+    },
+    {
+      "version": "1.0.0",
+      "minClient": "1.17.2",
+      "notes": "首发原包，保留完整素材。"
+    }
+  ]
+}

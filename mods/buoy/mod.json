@@ -1,0 +1,24 @@
+{
+  "id": "nightRoute",
+  "title": "夜航信标",
+  "author": "LSCards",
+  "summary": "部署和推进积累航标，消耗航标引导炮击。包含动态数值、共享限次、延迟救援与附加亡计示例。",
+  "category": "玩法",
+  "license": "AGPL-3.0-only",
+  "screenshots": [
+    "1.webp",
+    "2.webp"
+  ],
+  "versions": [
+    {
+      "version": "1.0.1",
+      "minClient": "1.18.0",
+      "notes": "复用本体的图集和音效，保留全部规则、卡牌与预组。"
+    },
+    {
+      "version": "1.0.0",
+      "minClient": "1.15.0",
+      "notes": "首发原包，保留完整素材。"
+    }
+  ]
+}

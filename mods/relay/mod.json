@@ -1,0 +1,23 @@
+{
+  "id": "signalIsles",
+  "title": "信号群岛",
+  "author": "LSCards",
+  "summary": "灯塔接力赛。通过部署和进入前线收集信号，先集齐 6 点向敌方总部发起一次 20 点打击。可直接查看并改写总部、卡牌与三个共享词条的代码。",
+  "category": "玩法",
+  "license": "AGPL-3.0-only",
+  "screenshots": [
+    "1.webp"
+  ],
+  "versions": [
+    {
+      "version": "1.0.1",
+      "minClient": "1.18.0",
+      "notes": "复用本体的图集和音效，保留全部规则、卡牌与预组。"
+    },
+    {
+      "version": "1.0.0",
+      "minClient": "1.16.0",
+      "notes": "首发原包，保留完整素材。"
+    }
+  ]
+}
