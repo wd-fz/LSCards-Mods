@@ -164,39 +164,12 @@ jobs:
             grep -Eo 'code: [0-9]{3,9}|Authentication error|Project not found|Authorization error|Invalid API Token' "$log" | head || true
             exit 1
           fi
+      - name: Get the matching verification script
+        uses: actions/checkout@v7
+        with:
+          path: verification
+          persist-credentials: false
+          sparse-checkout: tools/check_site.py
+          sparse-checkout-cone-mode: false
       - name: Check production alias, response headers and archive bytes
-        run: |
-          python3 - <<'PY'
-          import hashlib, json, pathlib, time
-          from urllib.request import urlopen, Request
-          url = 'https://cards-mods.wd-fz.org/catalog.json'
-          expected = pathlib.Path('site/catalog.json').read_bytes()
-          def get(url, immutable):
-              with urlopen(Request(url, headers={'Origin':'https://cards.wd-fz.org', 'User-Agent':'LSCards-Pages-Release/1.0'}), timeout=35) as r:
-                  if r.geturl() != url or r.headers.get('Access-Control-Allow-Origin') != '*':
-                      raise ValueError('Check the custom domain and CORS')
-                  if ('immutable' if immutable else 'no-cache') not in r.headers.get('Cache-Control', ''):
-                      raise ValueError('Check Pages caching')
-                  return r.read(25*1024*1024)
-          origin = 'https://cards-mods.wd-fz.org'
-          def verify(host):
-              for attempt in range(18):
-                  try:
-                      if get(host+'/catalog.json', False) == expected:
-                          break
-                  except Exception:
-                      pass
-                  time.sleep(5)
-              else:
-                  raise SystemExit('Catalog or headers differ at '+host+'. Check the Pages domain, CNAME and production branch.')
-              for m in json.loads(expected)['mods']:
-                  for entry in m['versions'] + m['screenshots']:
-                      if not entry['url'].startswith(origin+'/'):
-                          raise ValueError('Unexpected origin')
-                      data = get(host+entry['url'][len(origin):], True)
-                      if hashlib.sha256(data).hexdigest() != entry['sha256'] or len(data) != entry['size']:
-                          raise ValueError('Downloaded checksum mismatch')
-                  print(host, m['slug'], 'OK', flush=True)
-          verify('https://lscards-mods.pages.dev')
-          verify(origin)
-          PY
+        run: python3 verification/tools/check_site.py site

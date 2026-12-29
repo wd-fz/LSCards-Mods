@@ -63,6 +63,10 @@ python3 tools/catalog.py
 
 在 Cloudflare DNS 中保留 `cards-mods` 指向 `lscards-mods.pages.dev` 的 CNAME，可开启代理（橙云）。CNAME 让自定义域名找到 Pages 项目，Pages 负责证书和静态响应。模组发布不调用房间服务，不消耗其请求或存储配额。网页安装模组后，浏览器内的 Service Worker 负责离线启动，不需要在 Cloudflare 新建同名 Worker。
 
+### 复核上线结果
+
+签名目录生成后，使用 `python3 tools/check_site.py dist` 可复查两个公网域名。脚本要求目录与本地验签产物完全相同，检查每份图片和历史包的字节数、SHA-256、跨域和缓存响应头。边缘节点同步时，旧目录、短暂的 404、限流或网络中断允许有限重试。重定向、校验值不符或错误的响应头会立即终止检查。
+
 ## 许可与来源
 
 工具和首批模组代码沿用 [GNU AGPL v3](LICENSE)。卡牌作者信息来自每个原包。首批截图来自 LSCards 的公开文档和游戏实机运行。图像和音效的来源见[上游素材说明](https://github.com/wd-fz/LSCards#许可与素材)。独立字体、素材和第三方内容仍遵循各自授权。后续模组请逐个查看 `license` 及作者提供的许可说明。
