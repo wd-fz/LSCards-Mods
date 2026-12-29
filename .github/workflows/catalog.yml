@@ -135,6 +135,13 @@ jobs:
               print('Requested Pages domain verification')
           else:
               print('Pages domain linked')
+          domain = pages('/lscards-mods/domains/'+hostname)
+          for field in ('status', 'verification_data', 'validation_data'):
+              value = domain.get(field)
+              if isinstance(value, dict):
+                  value = value.get('status')
+              if isinstance(value, str) and re.fullmatch('[a-z_]{2,24}',value):
+                  print('Custom domain',field,value)
           PY
           export NO_COLOR=1
           umask 077
@@ -161,6 +168,9 @@ jobs:
                   if ('immutable' if immutable else 'no-cache') not in r.headers.get('Cache-Control', ''):
                       raise ValueError('Check Pages caching')
                   return r.read(25*1024*1024)
+          if get('https://lscards-mods.pages.dev/catalog.json',False) != expected:
+              raise ValueError('Production Pages catalog does not match the signed build')
+          print('Pages production catalog and headers verified')
           for attempt in range(18):
               try:
                   if get(url, False) == expected:
