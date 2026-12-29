@@ -185,6 +185,10 @@ def compile_catalog(client, out):
     compositions = {}
     for (mod, release), info in zip(expected, results):
         check_composition(info, compositions)
+        # Keep the optimizer's sound comparison local. An author can still
+        # deliberately publish new sounds in a normal cosmetic release.
+        require(re.fullmatch("[0-9a-f]{64}", info.pop("mixedSfxHash")),
+                "Missing sound verification")
         for key in ("id", "title", "version", "author"):
             require(info.pop(key) == (release if key == "version" else mod)[key],
                     f"{mod['slug']}: .kpack identity mismatch ({key})")

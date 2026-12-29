@@ -128,6 +128,43 @@ class Checks(unittest.TestCase):
         candidate = compact(sample, io.BytesIO(sample), "1.0.1")
         self.assertEqual(candidate, c.preflight(c.MODS / "relay/1.0.1.kpack"))
 
+    def test_inherited_audio_is_opt_in_and_reproducible(self):
+        for slug in ("relay", "buoy"):
+            folder = c.MODS / slug
+            source = c.preflight(folder / "1.0.0.kpack")
+            compacted = c.preflight(folder / "1.0.1.kpack")
+            candidate = c.preflight(folder / "1.0.2.kpack")
+            self.assertLess(len(candidate), len(compacted))
+            for prior in (source, compacted):
+                self.assertEqual(candidate, compact(
+                    prior, io.BytesIO(source), "1.0.2", inherit_sfx=True))
+            with zipfile.ZipFile(io.BytesIO(source)) as a, zipfile.ZipFile(io.BytesIO(candidate)) as b:
+                refs = json.loads(b.read("assets/stock-files.json"))
+                self.assertEqual(refs, {k: c.digest(a.read(k)) for k in a.namelist()
+                                        if k.startswith("assets/art/")})
+                for key in a.namelist():
+                    if key.startswith("rules/") or key in ("assets/presets.json", "assets/appearance.json"):
+                        self.assertEqual(a.read(key), b.read(key))
+
+    def test_custom_sounds_are_kept_and_stale_references_are_rejected(self):
+        def archive(files):
+            result = io.BytesIO()
+            with zipfile.ZipFile(result, "w") as z:
+                for name, data in files.items():
+                    z.writestr(name, data)
+            return result.getvalue()
+
+        data = {"locale/zh_CN.json": "{}", "manifest.json": "{}"}
+        path = "assets/sfx/play.wav"
+        stored = archive({path: b"stock"})
+        candidate = compact(archive({**data, path: b"custom"}), io.BytesIO(stored),
+                            "1.0.2", inherit_sfx=True)
+        with zipfile.ZipFile(io.BytesIO(candidate)) as z:
+            self.assertEqual(z.read(path), b"custom")
+        bad = archive({**data, "assets/stock-files.json": c.canonical({path: "f" * 64})})
+        with self.assertRaisesRegex(ValueError, "Invalid stock reference"):
+            compact(bad, io.BytesIO(stored), "1.0.2", inherit_sfx=True)
+
     def test_bad_metadata_never_reaches_validator(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(c, "MODS", Path(tmp)):
             directory = Path(tmp) / "bad"

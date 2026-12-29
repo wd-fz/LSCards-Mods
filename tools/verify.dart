@@ -56,6 +56,12 @@ Map<String, Object> inspect(KPack base, String path) {
     'rulesHash': mod.rulesHash,
     // Used by the reviewer. Peers derive their own handshake hash locally.
     'networkRulesHash': overlay.networkRulesHash,
+    // The optimizer may omit matching stock audio only if the *played*
+    // library still has exactly the same paths and byte content.
+    'mixedSfxHash': hashJson({
+      for (final e in overlay.files.entries)
+        if (e.key.startsWith('assets/sfx/')) e.key: hashBytes(e.value),
+    }),
     'restoresHistory': overlay.restoredCatalog != null,
     'engine': mod.manifest['engine']! as int,
     'cards': mod.rules.cards.length,
