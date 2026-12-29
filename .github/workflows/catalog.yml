@@ -95,12 +95,47 @@ jobs:
             echo "::error::Configure both Cloudflare repository secrets in LSCards-Mods."
             exit 1
           fi
+          # Restrict diagnostics to status, numeric API codes and exact
+          # matches for this project. Never dump a response or CLI log.
+          python3 - <<'PY'
+          import os, json, re
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError
+          account = os.environ["CLOUDFLARE_ACCOUNT_ID"].strip()
+          token = os.environ["CLOUDFLARE_API_TOKEN"].strip()
+          if not re.fullmatch(r'[a-fA-F0-9]{32}', account):
+              raise SystemExit("Invalid account ID format")
+          def inspect(route):
+              try:
+                  req = Request('https://api.cloudflare.com/client/v4/accounts/'+account+route,
+                                headers={'Authorization': 'Bearer '+token})
+                  try:
+                      with urlopen(req, timeout=20) as r:
+                          return json.load(r)['result']
+                  except HTTPError as e:
+                      print('Cloudflare',route,'HTTP',e.code, [int(x['code']) for x in json.load(e)['errors']])
+              except Exception:
+                  print('Cannot read Cloudflare project configuration')
+              return None
+          p = inspect('/pages/projects/lscards-mods')
+          if p:
+              print('Pages project found. Production is main:',p.get('production_branch')=='main',
+                    'custom domain linked:', 'cards-mods.wd-fz.org' in p.get('domains', []))
+          else:
+              domains = inspect('/workers/domains')
+              if isinstance(domains, list):
+                  print('Domain belongs to a Worker:',any(d.get('hostname')=='cards-mods.wd-fz.org' for d in domains))
+          PY
+          export CLOUDFLARE_ACCOUNT_ID="$(printf %s "$CLOUDFLARE_ACCOUNT_ID" | tr -d '[:space:]')"
+          export CLOUDFLARE_API_TOKEN="$(printf %s "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')"
+          export NO_COLOR=1
           umask 077
           log="$RUNNER_TEMP/pages.log"
           if ! "$RUNNER_TEMP/cli/node_modules/.bin/wrangler" pages deploy site \
             --project-name lscards-mods --branch main --commit-hash "$GITHUB_SHA" \
             --commit-message "Reviewed catalog" --commit-dirty=true >"$log" 2>&1; then
             echo "::error::Pages deployment failed. Check project name, account and Pages Edit access."
+            sed -E 's/\x1b\[[0-9;]*m//g' "$log" | grep -Eoi 'code[^0-9]{0,6}[0-9]{3,9}|[A-Z_]{3,}_ERROR|Bad Request|Forbidden|not authorized|project does not exist|commit hash|invalid argument|invalid branch|invalid header|invalid project|failed to fetch|no such file|does not have access|not found|API token|permission denied' | head || true
             grep -Eo 'code: [0-9]{3,9}|Authentication error|Project not found|Authorization error|Invalid API Token' "$log" | head || true
             exit 1
           fi
