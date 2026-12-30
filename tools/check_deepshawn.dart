@@ -3,6 +3,9 @@ import 'dart:io';
 import 'package:lscards/core/core.dart';
 import 'package:lscards/pack/kpack.dart';
 
+import 'build_japan.dart' as japan;
+import 'check_japan.dart' as checks;
+
 /// Reproduce the original combined pack from its authoring files. Use the
 /// immutable 1.0.0 package for the atlases and never overwrite a release.
 void main() {
@@ -72,4 +75,7 @@ void main() {
     throw StateError('Combined pack no longer matches the original release');
   }
   stdout.writeln('Combined source and 1.0.0 match byte for byte.');
+
+  japan.main(const []);
+  checks.main(const []);
 }

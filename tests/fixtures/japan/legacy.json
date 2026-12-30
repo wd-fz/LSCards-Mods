@@ -1,0 +1,48 @@
+[
+  {
+    "name": "旧海空",
+    "faction": "japan",
+    "copies": {
+      "china.yamamoto": 1,
+      "japan.dawn": 2,
+      "japan.dive": 4,
+      "japan.escort": 2,
+      "japan.express": 2,
+      "japan.falcon": 4,
+      "japan.gale": 1,
+      "japan.intercept": 1,
+      "japan.ki27": 4,
+      "japan.land": 2,
+      "japan.naval": 2,
+      "japan.radio": 1,
+      "japan.raiden": 2,
+      "japan.refuel": 3,
+      "japan.sortie": 2,
+      "japan.torpedo": 3,
+      "japan.zero": 3
+    }
+  },
+  {
+    "name": "旧山道",
+    "faction": "japan",
+    "copies": {
+      "japan.alpine": 4,
+      "japan.ambush": 1,
+      "japan.ammo": 2,
+      "japan.chiHa": 2,
+      "japan.chiNu": 1,
+      "japan.concealed": 1,
+      "japan.express": 1,
+      "japan.gun92": 3,
+      "japan.haGo": 4,
+      "japan.howitzer": 1,
+      "japan.leader": 2,
+      "japan.liaison": 3,
+      "japan.naval": 2,
+      "japan.pack": 3,
+      "japan.rail": 3,
+      "japan.scout": 3,
+      "japan.tunnel": 3
+    }
+  }
+]

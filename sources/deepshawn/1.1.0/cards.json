@@ -1,0 +1,5641 @@
+[
+  {
+    "name": "竹林斥候",
+    "text": "伏击。部署，获得情报 1。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-7.html",
+    "history": "侦察分队在主力行动前查明敌情，薄弱的防御使它很难单独守住阵地。",
+    "rule": {
+      "id": "japan.scout",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "attack": 1,
+      "health": 2,
+      "operation": 0,
+      "traits": [
+        "ambush"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "intel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "铁路工兵",
+    "text": "部署，补充 1 点指挥点。若敌方控制前线，再补充 1 点。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-8.html",
+    "history": "铁路运输需工兵维护线路。即时补给只能支付本回合的后续行动。",
+    "art": "reserve/13",
+    "rule": {
+      "id": "japan.rail",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 2,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "credits",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "credits",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ],
+          "condition": {
+            "test": "frontline",
+            "side": "enemy"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "山岳支队",
+    "text": "山地。进入前线时抽 1 张牌，获得情报 1。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-7.html",
+    "history": "山地分队利用小路迂回，通过前进取得情报和补给。",
+    "rule": {
+      "id": "japan.alpine",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "standard",
+      "attack": 3,
+      "health": 3,
+      "operation": 1,
+      "traits": [
+        "mountain"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "enterFront"
+          },
+          "effects": [
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            },
+            {
+              "type": "intel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "海岸步兵",
+    "text": "守护。亡计，己方总部 +2 防御。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-5.html",
+    "history": "海军警备部队担负基地与海岸防御，失守也能为后方争取时间。",
+    "rule": {
+      "id": "japan.coast",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 1,
+      "health": 3,
+      "operation": 1,
+      "traits": [
+        "guard"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "death"
+          },
+          "effects": [
+            {
+              "type": "heal",
+              "selector": {
+                "target": "ownHq"
+              },
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "前线通信兵",
+    "text": "部署，从舰艇烟幕、参谋地图、弹药补充中选 1 张加入手牌。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-10.html",
+    "history": "前线通信借助无线电或有线设备维持联络。保留旧版的三项调取选择。",
+    "rule": {
+      "id": "japan.liaison",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "limited",
+      "attack": 1,
+      "health": 3,
+      "operation": 1,
+      "maneuver": "liaison"
+    }
+  },
+  {
+    "name": "九六式机枪组",
+    "text": "伏击。部署，抑制 1 个敌方单位，获得情报 1。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-9.html#II",
+    "history": "九六式轻机枪采用顶置弹匣与两脚架，给步兵提供近距离火力支援。",
+    "art": "reserve/3",
+    "rule": {
+      "id": "japan.mg",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "attack": 2,
+      "health": 3,
+      "operation": 1,
+      "traits": [
+        "ambush"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "suppress",
+              "selector": {
+                "target": "manual",
+                "side": "enemy",
+                "allowEmpty": true
+              },
+              "amount": 1
+            },
+            {
+              "type": "intel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "随军医护队",
+    "text": "部署，己方总部 +2 防御，其他友军各 +1 防御。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-8.html",
+    "history": "野战救护依靠分层收治与后送体系。这里把救护抽象成提升全队防御。",
+    "rule": {
+      "id": "japan.medic",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 3,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "heal",
+              "selector": {
+                "target": "allAllies",
+                "where": {
+                  "other": true
+                }
+              },
+              "amount": 1
+            },
+            {
+              "type": "heal",
+              "selector": {
+                "target": "ownHq"
+              },
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "隧道守备队",
+    "text": "守护 · 山地。亡计，己方总部 +1 防御。",
+    "ref": "https://www.ibiblio.org/hyperwar/USMC/IV/USMC-IV-VI-1.html",
+    "history": "硫黄岛地下通道连接分散阵地。失守后仍有部分掩护可用。",
+    "rule": {
+      "id": "japan.tunnel",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "attack": 2,
+      "health": 5,
+      "operation": 1,
+      "traits": [
+        "guard",
+        "mountain"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "death"
+          },
+          "effects": [
+            {
+              "type": "heal",
+              "selector": {
+                "target": "ownHq"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "先遣陆战队",
+    "text": "闪击 · 冲击。进入前线时补充 1 点指挥点。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-5.html",
+    "history": "海军特别陆战队承担初期登陆任务，抢先进入前线后可以接应第二梯队。",
+    "rule": {
+      "id": "japan.landing",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "attack": 4,
+      "health": 4,
+      "operation": 1,
+      "traits": [
+        "blitz",
+        "shock"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "enterFront"
+          },
+          "effects": [
+            {
+              "type": "credits",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "步兵小队长",
+    "text": "部署，相邻友军 +1/+1。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-3.html",
+    "history": "小队长组织步枪、轻机枪与掷弹筒分队协同行动，站位决定支援对象。",
+    "rule": {
+      "id": "japan.leader",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "special",
+      "attack": 3,
+      "health": 4,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "buff",
+              "selector": {
+                "target": "adjacent"
+              },
+              "amount": 1,
+              "defense": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "九四式轻装甲车",
+    "text": "进入前线时获得情报 1，抽 1 张牌。",
+    "ref": "https://www.lonesentry.com/manuals/japanese-tanks/tankettes.html",
+    "history": "九四式轻装甲车最初承担牵引、联络等任务，也被用于侦察。",
+    "rule": {
+      "id": "japan.tk94",
+      "faction": "japan",
+      "kind": "tank",
+      "cost": 1,
+      "rarity": "standard",
+      "attack": 1,
+      "health": 2,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "enterFront"
+          },
+          "effects": [
+            {
+              "type": "intel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            },
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "九五式轻战车",
+    "text": "闪击。进入前线时获得情报 1。",
+    "ref": "https://www.lonesentry.com/manuals/japanese-tanks/japanese-light-tanks.html",
+    "history": "九五式轻战车重视机动，适合前出侦察。推进和攻击仍要分别支付行动费。",
+    "rule": {
+      "id": "japan.haGo",
+      "faction": "japan",
+      "kind": "tank",
+      "cost": 3,
+      "rarity": "standard",
+      "attack": 3,
+      "health": 3,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "enterFront"
+          },
+          "effects": [
+            {
+              "type": "intel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "八九式中战车",
+    "text": "重甲 1。部署，召唤 1 个 1/2 工兵分队。",
+    "ref": "https://www.lonesentry.com/manuals/japanese-tanks/medium-tanks.html",
+    "history": "八九式中战车偏重步兵支援，用随车分队表现步坦配合。",
+    "rule": {
+      "id": "japan.iGo",
+      "faction": "japan",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "limited",
+      "attack": 3,
+      "health": 5,
+      "operation": 1,
+      "armor": 1,
+      "traits": [
+        "armor"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "summon",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "token": "japan.sapper"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "九七式中战车",
+    "text": "闪击。进入前线时对随机敌军造成 3 点伤害。",
+    "ref": "https://www.lonesentry.com/manuals/japanese-tanks/medium-tanks.html",
+    "history": "早期九七式中战车搭载短身管 57 毫米炮，适合支援步兵破坏火力点。",
+    "rule": {
+      "id": "japan.chiHa",
+      "faction": "japan",
+      "kind": "tank",
+      "cost": 5,
+      "rarity": "special",
+      "attack": 4,
+      "health": 4,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "enterFront"
+          },
+          "effects": [
+            {
+              "type": "damage",
+              "selector": {
+                "target": "randomEnemy"
+              },
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "三式中战车",
+    "text": "重甲 2。部署，消灭 1 个攻击不超过 3 的敌军。击毁时抽 1 张牌。",
+    "ref": "https://en.wikipedia.org/wiki/Type_3_Chi-Nu_medium_tank",
+    "history": "三式中战车装备 75 毫米炮，主要留在本土防御。牌面根据设计用途推演。",
+    "rule": {
+      "id": "japan.chiNu",
+      "faction": "japan",
+      "kind": "tank",
+      "cost": 7,
+      "rarity": "elite",
+      "attack": 6,
+      "health": 6,
+      "operation": 1,
+      "armor": 2,
+      "traits": [
+        "armor"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "destroy",
+              "selector": {
+                "target": "manual",
+                "side": "enemy",
+                "maxAttack": 3,
+                "allowEmpty": true
+              },
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "kill"
+          },
+          "effects": [
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "九二式步兵炮",
+    "text": "山地。部署，获得情报 1。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-9.html#II",
+    "history": "九二式步兵炮可随步兵转移。支援后续山地部队的同时提供一次侦察机会。",
+    "art": "reserve/14",
+    "rule": {
+      "id": "japan.gun92",
+      "faction": "japan",
+      "kind": "artillery",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 1,
+      "operation": 1,
+      "traits": [
+        "mountain"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "intel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "九零式野炮",
+    "text": "部署，若目标防御至少为 6，先抑制它。对该敌军造成 2 点伤害。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-9.html#III",
+    "history": "九〇式野炮也可直接瞄准射击。优先破坏防御较高或经多次加固的目标。",
+    "rule": {
+      "id": "japan.gun90",
+      "faction": "japan",
+      "kind": "artillery",
+      "cost": 4,
+      "rarity": "limited",
+      "attack": 3,
+      "health": 2,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "suppress",
+              "selector": {
+                "target": "manual",
+                "side": "enemy",
+                "allowEmpty": true
+              },
+              "amount": 1
+            }
+          ],
+          "condition": {
+            "test": "health",
+            "side": "ally",
+            "compare": "atLeast",
+            "value": 6
+          }
+        },
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "damage",
+              "selector": {
+                "target": "manual",
+                "side": "enemy",
+                "allowEmpty": true
+              },
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "十五厘米榴弹炮",
+    "text": "部署，对所有敌方地面单位造成 2 点伤害。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-9.html#III",
+    "history": "以九六式十五厘米榴弹炮为原型。较重的炮弹适合覆盖阵地。",
+    "rule": {
+      "id": "japan.howitzer",
+      "faction": "japan",
+      "kind": "artillery",
+      "cost": 6,
+      "rarity": "special",
+      "attack": 4,
+      "health": 4,
+      "operation": 2,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "barrage",
+              "selector": {
+                "target": "allEnemies",
+                "where": {
+                  "family": "land"
+                }
+              },
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "九七式战斗机",
+    "text": "部署，获得情报 1。若敌方控制前线，再抽 1 张牌。",
+    "ref": "https://pwencycl.kgbudge.com/K/i/Ki-27_Nate.htm",
+    "history": "九七式战斗机采用固定起落架，以转弯机动见长。侦知敌情后留在同线提供掩护。",
+    "art": "reserve/15",
+    "rule": {
+      "id": "japan.ki27",
+      "faction": "japan",
+      "kind": "fighter",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 2,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "intel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ],
+          "condition": {
+            "test": "frontline",
+            "side": "enemy"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "一式隼",
+    "text": "闪击",
+    "ref": "https://pwencycl.kgbudge.com/K/i/Ki-43_Oscar.htm",
+    "history": "一式战斗机「隼」强调航程和盘旋性能，适合快速加入空战。",
+    "rule": {
+      "id": "japan.falcon",
+      "faction": "japan",
+      "kind": "fighter",
+      "cost": 3,
+      "rarity": "standard",
+      "attack": 3,
+      "health": 2,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "零式舰战",
+    "text": "伏击。击毁时抽 1 张牌，获得情报 1。",
+    "ref": "https://airandspace.si.edu/collection-objects/mitsubishi-a6m5-type-0-model-52-zeke/nasm_A19600335000",
+    "history": "零式舰战的航程和机动性使其早期能承担远程护航。这里用伏击表现第一次拦截。",
+    "rule": {
+      "id": "japan.zero",
+      "faction": "japan",
+      "kind": "fighter",
+      "cost": 4,
+      "rarity": "limited",
+      "attack": 3,
+      "health": 4,
+      "operation": 1,
+      "traits": [
+        "ambush"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "kill"
+          },
+          "effects": [
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            },
+            {
+              "type": "intel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "雷电截击机",
+    "text": "闪击。部署，对所有敌方轰炸机造成 4 点伤害。",
+    "ref": "https://pwencycl.kgbudge.com/J/2/J2M_Jack.htm",
+    "history": "局地战斗机「雷电」注重爬升和火力，用于本土截击重型轰炸机。",
+    "rule": {
+      "id": "japan.raiden",
+      "faction": "japan",
+      "kind": "fighter",
+      "cost": 5,
+      "rarity": "special",
+      "attack": 5,
+      "health": 4,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "barrage",
+              "selector": {
+                "target": "allEnemies",
+                "kind": "bomber"
+              },
+              "amount": 4
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "四式疾风",
+    "text": "奋战。部署，抽 1 张牌，获得情报 2。",
+    "ref": "https://pwencycl.kgbudge.com/K/i/Ki-84_Frank.htm",
+    "history": "四式战斗机「疾风」兼顾速度、火力和机动性。奋战体现连续出击，仍须支付行动费。",
+    "rule": {
+      "id": "japan.gale",
+      "faction": "japan",
+      "kind": "fighter",
+      "cost": 7,
+      "rarity": "elite",
+      "attack": 4,
+      "health": 6,
+      "operation": 1,
+      "traits": [
+        "doubleStrike"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            },
+            {
+              "type": "intel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "九九式舰爆",
+    "text": "亡计，抽 1 张牌。",
+    "ref": "https://pwencycl.kgbudge.com/D/3/D3A_Val.htm",
+    "history": "九九式舰爆是早期航母对舰攻击的主力之一。亡计保留出击后的手牌周转。",
+    "rule": {
+      "id": "japan.dive",
+      "faction": "japan",
+      "kind": "bomber",
+      "cost": 3,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 3,
+      "operation": 0,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "death"
+          },
+          "effects": [
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "九七式舰攻",
+    "text": "部署，对敌方总部造成 2 点伤害，压制 1 个随机前线敌军。",
+    "ref": "https://pwencycl.kgbudge.com/B/5/B5N_Kate.htm",
+    "history": "九七式舰攻可挂鱼雷或炸弹。直接攻击总部代表突入舰队内层。",
+    "rule": {
+      "id": "japan.torpedo",
+      "faction": "japan",
+      "kind": "bomber",
+      "cost": 5,
+      "rarity": "limited",
+      "attack": 4,
+      "health": 3,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "damage",
+              "selector": {
+                "target": "enemyHq"
+              },
+              "amount": 2
+            },
+            {
+              "type": "pin",
+              "selector": {
+                "target": "randomEnemy",
+                "lane": "front"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "一式陆攻",
+    "text": "攻击前对随机敌军造成 3 点伤害。",
+    "ref": "https://pwencycl.kgbudge.com/G/4/G4M_Betty.htm",
+    "history": "一式陆攻航程很长，可从岸基机场出动进行海上攻击。出击前先打击一个外围目标。",
+    "rule": {
+      "id": "japan.land",
+      "faction": "japan",
+      "kind": "bomber",
+      "cost": 7,
+      "rarity": "special",
+      "attack": 5,
+      "health": 5,
+      "operation": 2,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "beforeAttack"
+          },
+          "effects": [
+            {
+              "type": "damage",
+              "selector": {
+                "target": "randomEnemy"
+              },
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "山本五十六",
+    "text": "所有友方空军 +2/+2。抽 1 张牌。",
+    "ref": "https://www.ibiblio.org/hyperwar/USA/USA-P-Guadalcanal/USA-P-Guadalcanal-7.html",
+    "history": "山本五十六时任联合舰队司令长官。保留与中国牌「碧蓝航线」的原有关联编号。",
+    "rule": {
+      "id": "china.yamamoto",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "elite",
+      "maneuver": "yamamoto"
+    }
+  },
+  {
+    "name": "甲板加油",
+    "text": "1 架友方战斗机 +2/+2，获得闪击。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-4.html",
+    "history": "飞行队依赖地勤完成补油和出动准备。单架强化不会使整支编队立即出击。",
+    "rule": {
+      "id": "japan.refuel",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "buff",
+              "selector": {
+                "target": "manual",
+                "side": "ally",
+                "kind": "fighter"
+              },
+              "amount": 2,
+              "defense": 2
+            },
+            {
+              "type": "grant",
+              "selector": {
+                "target": "manual",
+                "side": "ally",
+                "kind": "fighter"
+              },
+              "amount": 1,
+              "trait": "blitz"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "舰载机出击",
+    "text": "所有友方轰炸机 +1 攻击并获得闪击。抽 1 张牌。",
+    "ref": "https://www.combinedfleet.com/hiryu.htm",
+    "history": "航母按波次组织舰爆与舰攻出击。需要先部署机群才能把握窗口。",
+    "rule": {
+      "id": "japan.sortie",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "limited",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "buff",
+              "selector": {
+                "target": "allAllies",
+                "kind": "bomber"
+              },
+              "amount": 1,
+              "defense": 0
+            },
+            {
+              "type": "grant",
+              "selector": {
+                "target": "allAllies",
+                "kind": "bomber"
+              },
+              "amount": 1,
+              "trait": "blitz"
+            },
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "拂晓空袭",
+    "text": "先抑制所有攻击不超过 2 的敌军，再对所有敌军造成 2 点伤害。",
+    "ref": "https://www.ibiblio.org/hyperwar/USN/USN-CN-Midway/index.html",
+    "history": "中途岛战役中的首波舰载机拂晓出动。先扰乱轻型支援阵地，再集中投弹。",
+    "rule": {
+      "id": "japan.dawn",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "suppress",
+              "selector": {
+                "target": "allEnemies",
+                "maxAttack": 2
+              },
+              "amount": 1
+            },
+            {
+              "type": "barrage",
+              "selector": {
+                "target": "allEnemies"
+              },
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "护航编队",
+    "text": "所有友方战斗机 +1/+1，己方总部 +3 防御。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-4.html",
+    "history": "战斗机为编队或基地提供掩护。保留机群能获得更大的收益。",
+    "rule": {
+      "id": "japan.escort",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "limited",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "buff",
+              "selector": {
+                "target": "allAllies",
+                "kind": "fighter"
+              },
+              "amount": 1,
+              "defense": 1
+            },
+            {
+              "type": "heal",
+              "selector": {
+                "target": "ownHq"
+              },
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "夜行军列",
+    "text": "抽 2 张牌，获得情报 1。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-8.html",
+    "history": "干线集中运输依赖军用列车调度。该牌补充手牌并更新前线情报。",
+    "rule": {
+      "id": "japan.express",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "standard",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 2
+            },
+            {
+              "type": "intel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "汽车补给队",
+    "text": "增加 1 个已填满的指挥点槽，抽 1 张牌。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-8.html",
+    "history": "汽车运输把铁路终点与补给站连接起来。新增点槽当回合就可使用。",
+    "rule": {
+      "id": "japan.motor",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "filledCapacity",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            },
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "舰艇烟幕",
+    "text": "1 个友军 +1 防御并获得烟幕。若为火炮，抽 1 张牌。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-9.html",
+    "history": "发烟装置可用于掩护行动。游戏中前线、守护等原有烟幕限制照常生效。",
+    "rule": {
+      "id": "japan.smoke",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "buff",
+              "selector": {
+                "target": "manual",
+                "side": "ally"
+              },
+              "amount": 0,
+              "defense": 1
+            },
+            {
+              "type": "grant",
+              "selector": {
+                "target": "manual",
+                "side": "ally"
+              },
+              "amount": 1,
+              "trait": "smoke"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ],
+          "condition": {
+            "test": "kind",
+            "kind": "artillery"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "舰炮齐射",
+    "text": "若敌方控制前线，补充 1 点指挥点。对 1 个敌军造成 4 点伤害。",
+    "ref": "https://www.ibiblio.org/hyperwar/USA/USA-P-Guadalcanal/USA-P-Guadalcanal-6.html",
+    "history": "瓜岛战斗中舰艇曾炮击岸上机场。失去前线时，舰炮支援可降低反击的实际费用。",
+    "rule": {
+      "id": "japan.naval",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "standard",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "credits",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ],
+          "condition": {
+            "test": "frontline",
+            "side": "enemy"
+          }
+        },
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "damage",
+              "selector": {
+                "target": "manual",
+                "side": "enemy"
+              },
+              "amount": 4
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "参谋地图",
+    "text": "获得情报 3，抽 1 张牌。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-7.html",
+    "history": "战前侦察结果汇入参谋作业。情报上限遵循游戏的原有规则。",
+    "rule": {
+      "id": "japan.map",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "intel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 3
+            },
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "炸断铁路桥",
+    "text": "摧毁敌方 1 个指挥点槽，对所有敌方坦克造成 3 点伤害。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-10.html",
+    "history": "桥梁关系车辆通行和后勤周转。阻断通路只减点槽，不倒扣现有指挥点。",
+    "rule": {
+      "id": "japan.bridge",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "destroyCapacity",
+              "selector": {
+                "target": "enemyHq"
+              },
+              "amount": 1
+            },
+            {
+              "type": "barrage",
+              "selector": {
+                "target": "allEnemies",
+                "kind": "tank"
+              },
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "船坞抢修",
+    "text": "己方总部 +3 防御，所有友军 +1 防御。有友方守护单位时抽 1 张牌。",
+    "ref": "https://www.ibiblio.org/hyperwar/AAF/USSBS/PTO-Summary.html",
+    "history": "修理设施关系船队的持续运转。把进坞修理抽象为恢复本方防御。",
+    "rule": {
+      "id": "japan.dock",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "heal",
+              "selector": {
+                "target": "ownHq"
+              },
+              "amount": 3
+            },
+            {
+              "type": "heal",
+              "selector": {
+                "target": "allAllies"
+              },
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ],
+          "condition": {
+            "test": "measure",
+            "measure": {
+              "metric": "units",
+              "where": {
+                "trait": "guard"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "山道驮运",
+    "text": "所有友方山地单位 +1/+1。抽 1 张牌，获得情报 1。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-8.html",
+    "history": "驮马为道路不足的地区运输物资，优先支援山地部队。",
+    "rule": {
+      "id": "japan.pack",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "buff",
+              "selector": {
+                "target": "allAllies",
+                "trait": "mountain"
+              },
+              "amount": 1,
+              "defense": 1
+            },
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            },
+            {
+              "type": "intel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "月下潜入",
+    "text": "抑制 1 个敌军及其相邻敌军，压制所选单位。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-7.html",
+    "history": "夜间渗透重视接近与突然性。可同时干扰并排的单位，分散部署能减轻影响。",
+    "rule": {
+      "id": "japan.moon",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "limited",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "suppress",
+              "selector": {
+                "target": "manual",
+                "side": "enemy",
+                "radius": 1
+              },
+              "amount": 1
+            },
+            {
+              "type": "pin",
+              "selector": {
+                "target": "manual",
+                "side": "enemy"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "弹药补充",
+    "text": "1 个友军 +2 攻击。若为火炮，再获得 +2 防御。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-8.html",
+    "history": "向步兵和炮兵输送弹药，补充火炮弹药时同时加固阵地。沿用前线通信兵的补给选择。",
+    "rule": {
+      "id": "japan.ammo",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "buff",
+              "selector": {
+                "target": "manual",
+                "side": "ally"
+              },
+              "amount": 2,
+              "defense": 0
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "heal",
+              "selector": {
+                "target": "manual",
+                "side": "ally"
+              },
+              "amount": 2
+            }
+          ],
+          "condition": {
+            "test": "kind",
+            "kind": "artillery"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "港口探照灯",
+    "text": "敌方攻击时，取消攻击并抽 1 张牌。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-10.html",
+    "history": "岸上探照灯用于发现接近目标。取消一次攻击使守军有机会调整防御。",
+    "rule": {
+      "id": "japan.lights",
+      "faction": "japan",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "standard",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "enemyAttack"
+          },
+          "effects": [
+            {
+              "type": "cancel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            },
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "高地观察哨",
+    "text": "敌方打出步兵时，取消该牌并获得情报 2。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-7.html",
+    "history": "高地警戒可提前发现步兵接近。此反制不影响车辆与飞机。",
+    "rule": {
+      "id": "japan.watch",
+      "faction": "japan",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "limited",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "enemyPlay"
+          },
+          "effects": [
+            {
+              "type": "cancel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            },
+            {
+              "type": "intel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 2
+            }
+          ],
+          "condition": {
+            "test": "kind",
+            "kind": "infantry"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "隐蔽炮位",
+    "text": "敌方攻击时，对攻击者造成 4 点伤害。",
+    "ref": "https://www.ibiblio.org/hyperwar/USA/USA-P-Okinawa/USA-P-Okinawa-10.html",
+    "history": "隐蔽射孔可以等目标靠近再开火。幸存的攻击者仍可继续攻击。",
+    "rule": {
+      "id": "japan.concealed",
+      "faction": "japan",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "limited",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "enemyAttack"
+          },
+          "effects": [
+            {
+              "type": "damage",
+              "selector": {
+                "target": "source"
+              },
+              "amount": 4
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "无线电截获",
+    "text": "敌方打出指令时，取消该指令，获得情报 1，抽 1 张牌。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-10.html",
+    "history": "通信侦听设备可以提供预警。获得情报和拦下指令是游戏对侦听效果的抽象。",
+    "rule": {
+      "id": "japan.radio",
+      "faction": "japan",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "enemyPlay"
+          },
+          "effects": [
+            {
+              "type": "cancel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            },
+            {
+              "type": "intel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            },
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ],
+          "condition": {
+            "test": "kind",
+            "kind": "order"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "山口伏兵",
+    "text": "敌方坦克攻击时，取消攻击并对其造成 4 点伤害。",
+    "ref": "https://www.lonesentry.com/manuals/japanese-tanks/tank-tactics.html",
+    "history": "山口限制装甲车辆的迂回空间，可借地形构筑反坦克阵地。",
+    "rule": {
+      "id": "japan.ambush",
+      "faction": "japan",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "enemyAttack"
+          },
+          "effects": [
+            {
+              "type": "cancel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            },
+            {
+              "type": "damage",
+              "selector": {
+                "target": "source"
+              },
+              "amount": 4
+            }
+          ],
+          "condition": {
+            "test": "kind",
+            "kind": "tank"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "夜航截击",
+    "text": "敌方轰炸机攻击时，取消攻击，对其造成 3 点伤害并抽 1 张牌。",
+    "ref": "https://pwencycl.kgbudge.com/J/1/J1N_Irving.htm",
+    "history": "夜间战斗机专门搜寻侵入的轰炸机。目标限制与原牌一致。",
+    "rule": {
+      "id": "japan.intercept",
+      "faction": "japan",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "limited",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "enemyAttack"
+          },
+          "effects": [
+            {
+              "type": "cancel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            },
+            {
+              "type": "damage",
+              "selector": {
+                "target": "source"
+              },
+              "amount": 3
+            },
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ],
+          "condition": {
+            "test": "kind",
+            "kind": "bomber"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "三八式步枪班",
+    "text": "进入前线时 +1/+1。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-9.html#II",
+    "history": "三八式步枪长期装备步兵。普通步枪班需要先推进，才能建立火力线。",
+    "art": "troops/0",
+    "rule": {
+      "id": "japan.rifle38",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "attack": 1,
+      "health": 2,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "enterFront"
+          },
+          "effects": [
+            {
+              "type": "buff",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "defense": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "九九式轻机枪班",
+    "text": "伏击。击毁时成为 4/4 老兵。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-9.html#II",
+    "history": "九九式轻机枪使用 7.7 毫米弹。成功拦击有机会使机枪班成为防守支点。",
+    "art": "troops/1",
+    "rule": {
+      "id": "japan.mg99",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "limited",
+      "attack": 3,
+      "health": 2,
+      "operation": 1,
+      "traits": [
+        "ambush"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "kill"
+          },
+          "effects": [
+            {
+              "type": "promote",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 4,
+              "defense": 4
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "八九式掷弹筒组",
+    "text": "部署，对 1 个敌方步兵造成 2 点伤害。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-9.html#II",
+    "history": "掷弹筒为步兵小队提供近距离曲射火力。低费干预敌方步兵铺场。",
+    "art": "troops/2",
+    "rule": {
+      "id": "japan.knee89",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 1,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "damage",
+              "selector": {
+                "target": "manual",
+                "side": "enemy",
+                "kind": "infantry",
+                "allowEmpty": true
+              },
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "九七式狙击班",
+    "text": "隐蔽 · 冲击。击毁时获得情报 2。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-9.html#II",
+    "history": "九七式狙击步枪可配瞄准镜。游戏中利用隐蔽阵地接近，交火时必须暴露位置。",
+    "art": "troops/3",
+    "rule": {
+      "id": "japan.scope97",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "special",
+      "attack": 3,
+      "health": 2,
+      "operation": 1,
+      "traits": [
+        "covert",
+        "shock"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "kill"
+          },
+          "effects": [
+            {
+              "type": "intel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "南海支队",
+    "text": "山地。部署，召唤 1 个 1/1 山地辎重班。进入前线时抽 1 张牌。",
+    "ref": "https://en.wikipedia.org/wiki/South_Seas_Detachment",
+    "history": "南海支队曾在巴布亚沿科科达小径行动。前出兵力和后勤分队分别入场。",
+    "art": "troops/4",
+    "rule": {
+      "id": "japan.nankai",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 6,
+      "rarity": "elite",
+      "attack": 4,
+      "health": 4,
+      "operation": 1,
+      "traits": [
+        "mountain"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "summon",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "token": "japan.bearers"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "enterFront"
+          },
+          "effects": [
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "科科达搬运队",
+    "text": "山地。亡计，从牌库抽取 1 张山地牌。",
+    "ref": "https://www.awm.gov.au/articles/encyclopedia/kokoda",
+    "history": "欧文斯坦利山脉的陡坡和小径使车辆难以通行。以山地检索表现接力搬运。",
+    "art": "troops/5",
+    "rule": {
+      "id": "japan.kokoda",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "limited",
+      "attack": 1,
+      "health": 2,
+      "operation": 1,
+      "traits": [
+        "mountain"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "death"
+          },
+          "effects": [
+            {
+              "type": "seek",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "match": {
+                "trait": "mountain"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "自行车步兵",
+    "text": "闪击",
+    "ref": "https://en.wikipedia.org/wiki/Battle_of_Malaya",
+    "history": "马来亚战役中，自行车曾用于沿道路快速推进。零行动费体现机动性。",
+    "art": "troops/6",
+    "rule": {
+      "id": "japan.bicycle",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 1,
+      "operation": 0,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "挺进第二联队",
+    "text": "闪击。部署，召唤 1 个 2/1 闪击挺进小队。",
+    "ref": "https://ja.wikipedia.org/wiki/パレンバン空挺作戦",
+    "history": "1942 年 2 月巨港空降的主力来自第一挺进团的第二联队。落地的两支单位各自支付行动费。",
+    "art": "troops/7",
+    "rule": {
+      "id": "japan.teishin",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 5,
+      "rarity": "elite",
+      "attack": 3,
+      "health": 3,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "summon",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "token": "japan.drop"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "大队辎重队",
+    "text": "山地。部署，增加 1 个空指挥点槽。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-3.html",
+    "history": "大队的辎重组织输送粮秣与弹药，收益要等下一次补满。",
+    "art": "troops/8",
+    "rule": {
+      "id": "japan.train",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "standard",
+      "attack": 1,
+      "health": 3,
+      "operation": 1,
+      "traits": [
+        "mountain"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "capacity",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "舟桥工兵",
+    "text": "部署，1 个友方地面单位获得闪击。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-10.html",
+    "history": "舟桥器材帮助部队开辟通路。通过给先部署的陆上单位闪击来表现。",
+    "art": "troops/9",
+    "rule": {
+      "id": "japan.pontoon",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "limited",
+      "attack": 2,
+      "health": 3,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "grant",
+              "selector": {
+                "target": "manual",
+                "side": "ally",
+                "where": {
+                  "family": "land"
+                },
+                "allowEmpty": true
+              },
+              "amount": 1,
+              "trait": "blitz"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "野战电话班",
+    "text": "部署，从牌库抽取 1 张反制。己方打出指令后，本单位 +1 攻击。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-10.html",
+    "history": "电话线把观察哨、炮兵和指挥所接在一起。预取反制并随指令积累火力。",
+    "art": "troops/10",
+    "rule": {
+      "id": "japan.signal",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "special",
+      "attack": 1,
+      "health": 4,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "seek",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "match": {
+                "kind": "counter"
+              }
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "allyOrder"
+          },
+          "effects": [
+            {
+              "type": "buff",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "defense": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "高射观测班",
+    "text": "部署，获得情报 2，所有友方火炮 +1 攻击。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-10.html",
+    "history": "测距器和观测器材用于提供射击诸元，奖励事先布置的火炮。",
+    "art": "troops/11",
+    "rule": {
+      "id": "japan.spotter",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "limited",
+      "attack": 1,
+      "health": 3,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "intel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 2
+            },
+            {
+              "type": "buff",
+              "selector": {
+                "target": "allAllies",
+                "kind": "artillery"
+              },
+              "amount": 1,
+              "defense": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "横须贺第一特陆队",
+    "text": "闪击 · 冲击。进入前线时压制随机敌军。",
+    "ref": "https://pwencycl.kgbudge.com/M/e/Menado.htm",
+    "history": "横须贺第一特别陆战队曾在万鸦老附近空降。与巨港的陆军伞兵区分。",
+    "art": "troops/12",
+    "rule": {
+      "id": "japan.yokosuka",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "special",
+      "attack": 3,
+      "health": 2,
+      "operation": 1,
+      "traits": [
+        "blitz",
+        "shock"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "enterFront"
+          },
+          "effects": [
+            {
+              "type": "pin",
+              "selector": {
+                "target": "randomEnemy"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "独立步兵第十二大队",
+    "text": "守护 · 伏击。亡计，召唤 1 个 2/2 速射炮班。",
+    "ref": "https://www.ibiblio.org/hyperwar/USA/USA-P-Okinawa/USA-P-Okinawa-B.html",
+    "history": "冲绳战役编制中，第六十二师团辖独立步兵第十二大队。第二道火力点是玩法抽象。",
+    "art": "troops/13",
+    "rule": {
+      "id": "japan.battalion12",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 6,
+      "rarity": "elite",
+      "attack": 3,
+      "health": 6,
+      "operation": 2,
+      "traits": [
+        "guard",
+        "ambush"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "death"
+          },
+          "effects": [
+            {
+              "type": "summon",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "token": "japan.gunCrew"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "海军设营队",
+    "text": "部署，抽取 1 张空军。每回合首次部署友方轰炸机时，使它 +1 防御。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-5.html",
+    "history": "海军设营队修建航空基地等设施。部署时从牌库调来一架飞机，在场期间还可为轰炸机提供支援。",
+    "art": "troops/14",
+    "rule": {
+      "id": "japan.airfield",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "limited",
+      "attack": 1,
+      "health": 2,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "seek",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "match": {
+                "family": "air"
+              }
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "allyDeploy",
+            "limit": "perUnit"
+          },
+          "effects": [
+            {
+              "type": "heal",
+              "selector": {
+                "target": "source"
+              },
+              "amount": 1
+            }
+          ],
+          "condition": {
+            "test": "kind",
+            "kind": "bomber"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "战车联队整备班",
+    "text": "部署，所有友方坦克 +2 防御。亡计，从牌库抽取 1 张坦克。",
+    "ref": "https://www.lonesentry.com/manuals/japanese-tanks/tank-tactics.html",
+    "history": "战车部队依靠整备与补充维持运转。先加强在场车辆防御，再补充后续车辆。",
+    "art": "troops/15",
+    "rule": {
+      "id": "japan.fitters",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "limited",
+      "attack": 1,
+      "health": 3,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "heal",
+              "selector": {
+                "target": "allAllies",
+                "kind": "tank"
+              },
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "death"
+          },
+          "effects": [
+            {
+              "type": "seek",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "match": {
+                "kind": "tank"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "九七式轻装甲车",
+    "text": "部署，获得情报 1。进入前线时 +1 攻击。",
+    "ref": "https://www.lonesentry.com/manuals/japanese-tanks/tankettes.html",
+    "history": "九七式轻装甲车用于侦察和步兵支援。与同年的九七式中战车是不同车型。",
+    "art": "armor/0",
+    "rule": {
+      "id": "japan.teKe",
+      "faction": "japan",
+      "kind": "tank",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 2,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "intel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "enterFront"
+          },
+          "effects": [
+            {
+              "type": "buff",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "defense": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "九七式中战车改",
+    "text": "冲击。部署，对 1 辆敌方坦克造成 4 点伤害。",
+    "ref": "https://www.lonesentry.com/manuals/japanese-tanks/medium-tanks.html",
+    "history": "新炮塔换装长身管 47 毫米炮，改善对装甲目标的火力，仍保留轻薄防护。",
+    "art": "armor/1",
+    "rule": {
+      "id": "japan.shinhoto",
+      "faction": "japan",
+      "kind": "tank",
+      "cost": 5,
+      "rarity": "special",
+      "attack": 5,
+      "health": 4,
+      "operation": 1,
+      "traits": [
+        "shock"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "damage",
+              "selector": {
+                "target": "manual",
+                "side": "enemy",
+                "kind": "tank",
+                "allowEmpty": true
+              },
+              "amount": 4
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "一式中战车",
+    "text": "守护 · 重甲 1。击毁时成为 6/7 老兵。",
+    "ref": "https://en.wikipedia.org/wiki/Type_1_Chi-He_medium_tank",
+    "history": "一式中战车采用焊接装甲并改善防护，主要配备本土部队。守护用于表现预备防御。",
+    "art": "armor/2",
+    "rule": {
+      "id": "japan.chiHe",
+      "faction": "japan",
+      "kind": "tank",
+      "cost": 5,
+      "rarity": "special",
+      "attack": 4,
+      "health": 6,
+      "operation": 1,
+      "traits": [
+        "guard",
+        "armor"
+      ],
+      "armor": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "kill"
+          },
+          "effects": [
+            {
+              "type": "promote",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 6,
+              "defense": 7
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "二式内火艇",
+    "text": "闪击。进入前线时 +2 攻击。",
+    "ref": "https://en.wikipedia.org/wiki/Type_2_Ka-Mi",
+    "history": "二式内火艇依靠可卸式浮箱渡水，上陆后抛掉浮箱。前线加攻代表从渡运转入作战。",
+    "art": "armor/3",
+    "rule": {
+      "id": "japan.kaMi",
+      "faction": "japan",
+      "kind": "tank",
+      "cost": 3,
+      "rarity": "limited",
+      "attack": 2,
+      "health": 4,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "enterFront"
+          },
+          "effects": [
+            {
+              "type": "buff",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 2,
+              "defense": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "一式炮战车",
+    "text": "伏击。部署，对 1 个敌军造成 2 点伤害。",
+    "ref": "https://en.wikipedia.org/wiki/Type_1_Ho-Ni_I",
+    "history": "一式炮战车以九七式底盘搭载 75 毫米野炮。按履带战车归类，开放式战斗室使其耐久较低。",
+    "art": "armor/4",
+    "rule": {
+      "id": "japan.hoNi",
+      "faction": "japan",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "special",
+      "attack": 3,
+      "health": 3,
+      "operation": 1,
+      "traits": [
+        "ambush"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "damage",
+              "selector": {
+                "target": "manual",
+                "side": "enemy",
+                "allowEmpty": true
+              },
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "一式装甲兵车",
+    "text": "重甲 1。进入前线时在支援线召唤 1 个 2/3 守护警备分队。",
+    "ref": "https://en.wikipedia.org/wiki/Type_1_Ho-Ki",
+    "history": "一式装甲兵车用于输送人员和物资，卡面把运兵与下车分成两个动作。",
+    "art": "armor/5",
+    "rule": {
+      "id": "japan.hoKi",
+      "faction": "japan",
+      "kind": "tank",
+      "cost": 3,
+      "rarity": "limited",
+      "attack": 1,
+      "health": 4,
+      "operation": 1,
+      "armor": 1,
+      "traits": [
+        "armor"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "enterFront"
+          },
+          "effects": [
+            {
+              "type": "summon",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "token": "japan.garrison"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "三式炮战车",
+    "text": "伏击 · 重甲 1。部署，对所有敌方地面单位造成 2 点伤害。",
+    "ref": "https://en.wikipedia.org/wiki/Type_3_Ho-Ni_III",
+    "history": "三式炮战车采用封闭战斗室，主要用于本土防御准备。对地压制按预期用途设计。",
+    "art": "armor/6",
+    "rule": {
+      "id": "japan.hoNi3",
+      "faction": "japan",
+      "kind": "tank",
+      "cost": 7,
+      "rarity": "elite",
+      "attack": 5,
+      "health": 6,
+      "operation": 1,
+      "traits": [
+        "ambush",
+        "armor"
+      ],
+      "armor": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "barrage",
+              "selector": {
+                "target": "allEnemies",
+                "where": {
+                  "family": "land"
+                }
+              },
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "九八式轻战车",
+    "text": "进入前线时从牌库抽取 1 张坦克。",
+    "ref": "https://en.wikipedia.org/wiki/Type_98_Ke-Ni_light_tank",
+    "history": "九八式轻战车为改善九五式的机动与防御而研制，实际产量有限。",
+    "art": "armor/7",
+    "rule": {
+      "id": "japan.keNi",
+      "faction": "japan",
+      "kind": "tank",
+      "cost": 3,
+      "rarity": "special",
+      "attack": 3,
+      "health": 3,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "enterFront"
+          },
+          "effects": [
+            {
+              "type": "seek",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "match": {
+                "kind": "tank"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "四一式山炮",
+    "text": "山地",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-9.html",
+    "history": "四一式山炮后来下放步兵联队作联队炮。低部署费，容易跟上分队。",
+    "art": "armor/8",
+    "rule": {
+      "id": "japan.regiment41",
+      "faction": "japan",
+      "kind": "artillery",
+      "cost": 3,
+      "rarity": "standard",
+      "attack": 3,
+      "health": 2,
+      "operation": 1,
+      "traits": [
+        "mountain"
+      ]
+    }
+  },
+  {
+    "name": "九四式山炮",
+    "text": "山地。部署，对随机敌军造成 2 点伤害。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-9.html#III",
+    "history": "九四式山炮可分解驮运、再组装开火。山地加成让它受益于先行部队。",
+    "art": "armor/9",
+    "rule": {
+      "id": "japan.pack94",
+      "faction": "japan",
+      "kind": "artillery",
+      "cost": 4,
+      "rarity": "special",
+      "attack": 2,
+      "health": 3,
+      "operation": 1,
+      "traits": [
+        "mountain"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "damage",
+              "selector": {
+                "target": "randomEnemy"
+              },
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "一式四七速射炮",
+    "text": "部署，抑制 1 辆敌方坦克并对其造成 3 点伤害。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-9.html#II",
+    "history": "一式 47 毫米速射炮是专用反坦克炮。抑制先结算，再处理定点伤害。",
+    "art": "armor/10",
+    "rule": {
+      "id": "japan.at47",
+      "faction": "japan",
+      "kind": "artillery",
+      "cost": 3,
+      "rarity": "limited",
+      "attack": 3,
+      "health": 3,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "suppress",
+              "selector": {
+                "target": "manual",
+                "side": "enemy",
+                "kind": "tank",
+                "allowEmpty": true
+              },
+              "amount": 1
+            },
+            {
+              "type": "damage",
+              "selector": {
+                "target": "manual",
+                "side": "enemy",
+                "kind": "tank",
+                "allowEmpty": true
+              },
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "八八式高射炮",
+    "text": "部署，对所有敌方空军造成 3 点伤害。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-9.html#III",
+    "history": "八八式 75 毫米高射炮用于要地防空，不能用部署效果扫射地面单位。",
+    "art": "armor/11",
+    "rule": {
+      "id": "japan.aa88",
+      "faction": "japan",
+      "kind": "artillery",
+      "cost": 4,
+      "rarity": "special",
+      "attack": 3,
+      "health": 3,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "barrage",
+              "selector": {
+                "target": "allEnemies",
+                "where": {
+                  "family": "air"
+                }
+              },
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "四年式十五榴",
+    "text": "部署，抑制所有敌军，再对其造成 3 点伤害。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-9.html",
+    "history": "大正四年式十五厘米榴弹炮属于较早的重炮。高额出牌费换取一次对多处阵地的压制射击。",
+    "art": "armor/12",
+    "rule": {
+      "id": "japan.how4",
+      "faction": "japan",
+      "kind": "artillery",
+      "cost": 8,
+      "rarity": "elite",
+      "attack": 4,
+      "health": 4,
+      "operation": 2,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "suppress",
+              "selector": {
+                "target": "allEnemies"
+              },
+              "amount": 1
+            },
+            {
+              "type": "barrage",
+              "selector": {
+                "target": "allEnemies"
+              },
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "九八式高射机关炮",
+    "text": "部署，压制 1 架敌机。亡计，抽 1 张牌。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-9.html#II",
+    "history": "九八式 20 毫米高射机关炮担任近程防空。面对没有飞机的牌组，仍能在阵亡时补牌。",
+    "art": "armor/13",
+    "rule": {
+      "id": "japan.aa98",
+      "faction": "japan",
+      "kind": "artillery",
+      "cost": 2,
+      "rarity": "limited",
+      "attack": 2,
+      "health": 1,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "pin",
+              "selector": {
+                "target": "manual",
+                "side": "enemy",
+                "where": {
+                  "family": "air"
+                },
+                "allowEmpty": true
+              },
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "death"
+          },
+          "effects": [
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "九七式曲射步兵炮",
+    "text": "烟幕。己方回合结束时，对随机敌方步兵造成 1 点伤害。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-9.html#II",
+    "history": "九七式 81 毫米迫击炮利用曲射掩蔽炮位，烟幕不能带到前线。",
+    "art": "armor/14",
+    "rule": {
+      "id": "japan.mortar97",
+      "faction": "japan",
+      "kind": "artillery",
+      "cost": 3,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 3,
+      "operation": 1,
+      "traits": [
+        "smoke"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "turnEnd"
+          },
+          "effects": [
+            {
+              "type": "damage",
+              "selector": {
+                "target": "randomEnemy",
+                "kind": "infantry"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "九六式三联装机炮",
+    "text": "奋战。敌方部署战斗机时，对其造成 2 点伤害。",
+    "ref": "https://pwencycl.kgbudge.com/J/a/Japanese_25mm_60_AA_gun.htm",
+    "history": "九六式 25 毫米机炮广泛用作舰载近程防空。多炮管的火力密度转化为奋战。",
+    "art": "armor/15",
+    "rule": {
+      "id": "japan.flak96",
+      "faction": "japan",
+      "kind": "artillery",
+      "cost": 4,
+      "rarity": "special",
+      "attack": 2,
+      "health": 4,
+      "operation": 1,
+      "traits": [
+        "doubleStrike"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "enemyDeploy"
+          },
+          "effects": [
+            {
+              "type": "damage",
+              "selector": {
+                "target": "source"
+              },
+              "amount": 2
+            }
+          ],
+          "condition": {
+            "test": "kind",
+            "kind": "fighter"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "二式钟馗",
+    "text": "伏击。部署，对 1 架敌方轰炸机造成 3 点伤害。",
+    "ref": "https://pwencycl.kgbudge.com/K/i/Ki-44_Tojo.htm",
+    "history": "二式单座战斗机「钟馗」偏重速度和爬升，以截击入侵机群为设计方向。",
+    "art": "air/0",
+    "rule": {
+      "id": "japan.shoki",
+      "faction": "japan",
+      "kind": "fighter",
+      "cost": 3,
+      "rarity": "limited",
+      "attack": 3,
+      "health": 2,
+      "operation": 1,
+      "traits": [
+        "ambush"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "damage",
+              "selector": {
+                "target": "manual",
+                "side": "enemy",
+                "kind": "bomber",
+                "allowEmpty": true
+              },
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "三式飞燕",
+    "text": "冲击。击毁时成为 5/5 老兵。",
+    "ref": "https://pwencycl.kgbudge.com/K/i/Ki-61_Tony.htm",
+    "history": "三式战斗机「飞燕」采用液冷发动机，外形细长。老兵允许一次成功交战后延续作战。",
+    "art": "air/1",
+    "rule": {
+      "id": "japan.hien",
+      "faction": "japan",
+      "kind": "fighter",
+      "cost": 4,
+      "rarity": "limited",
+      "attack": 3,
+      "health": 4,
+      "operation": 1,
+      "traits": [
+        "shock"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "kill"
+          },
+          "effects": [
+            {
+              "type": "promote",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 5,
+              "defense": 5
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "二式屠龙",
+    "text": "部署，对 1 架敌机造成 4 点伤害。亡计，若有至少 3 个敌军，抽 1 张牌。",
+    "ref": "https://pwencycl.kgbudge.com/K/i/Ki-45_Nick.htm",
+    "history": "二式复座战斗机「屠龙」是双发重型战斗机，曾用于夜间防空和截击重轰炸机。",
+    "art": "air/2",
+    "rule": {
+      "id": "japan.toryu",
+      "faction": "japan",
+      "kind": "fighter",
+      "cost": 4,
+      "rarity": "special",
+      "attack": 4,
+      "health": 4,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "damage",
+              "selector": {
+                "target": "manual",
+                "side": "enemy",
+                "where": {
+                  "family": "air"
+                },
+                "allowEmpty": true
+              },
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "death"
+          },
+          "effects": [
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ],
+          "condition": {
+            "test": "unitCount",
+            "side": "enemy",
+            "value": 3
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "五式战斗机",
+    "text": "闪击。击毁时己方总部 +3 防御。",
+    "ref": "https://pwencycl.kgbudge.com/K/i/Ki-100_Tony.htm",
+    "history": "五式战斗机用星形发动机解决飞燕机体缺少液冷发动机的问题，投入本土防空。",
+    "art": "air/3",
+    "rule": {
+      "id": "japan.ki100",
+      "faction": "japan",
+      "kind": "fighter",
+      "cost": 5,
+      "rarity": "elite",
+      "attack": 5,
+      "health": 5,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "kill"
+          },
+          "effects": [
+            {
+              "type": "heal",
+              "selector": {
+                "target": "ownHq"
+              },
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "紫电改",
+    "text": "伏击 · 冲击。部署，压制所有敌方空军，抽 1 张牌。",
+    "ref": "https://pwencycl.kgbudge.com/N/1/N1K1_George.htm",
+    "history": "「紫电改」是海军岸基战斗机。把抢占有利空域表现成对现有敌机的短暂压制。",
+    "art": "air/4",
+    "rule": {
+      "id": "japan.shiden",
+      "faction": "japan",
+      "kind": "fighter",
+      "cost": 6,
+      "rarity": "elite",
+      "attack": 5,
+      "health": 6,
+      "operation": 1,
+      "traits": [
+        "ambush",
+        "shock"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "pin",
+              "selector": {
+                "target": "allEnemies",
+                "where": {
+                  "family": "air"
+                }
+              },
+              "amount": 1
+            },
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "二式水上战斗机",
+    "text": "部署，获得情报 1。亡计，己方总部 +2 防御。",
+    "ref": "https://pwencycl.kgbudge.com/A/6/A6M2-N_Rufe.htm",
+    "history": "该型在零战基础上加装浮筒，能在缺少跑道的岛屿附近巡逻。",
+    "art": "air/5",
+    "rule": {
+      "id": "japan.ruFe",
+      "faction": "japan",
+      "kind": "fighter",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 2,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "intel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "death"
+          },
+          "effects": [
+            {
+              "type": "heal",
+              "selector": {
+                "target": "ownHq"
+              },
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "月光夜间战斗机",
+    "text": "伏击。部署，抑制 1 架敌机，获得情报 2。",
+    "ref": "https://pwencycl.kgbudge.com/J/1/J1N_Irving.htm",
+    "history": "「月光」夜战型以斜射机炮攻击轰炸机，重点是发现并截住对方机群。",
+    "art": "air/6",
+    "rule": {
+      "id": "japan.gekko",
+      "faction": "japan",
+      "kind": "fighter",
+      "cost": 4,
+      "rarity": "special",
+      "attack": 4,
+      "health": 4,
+      "operation": 1,
+      "traits": [
+        "ambush"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "suppress",
+              "selector": {
+                "target": "manual",
+                "side": "enemy",
+                "where": {
+                  "family": "air"
+                },
+                "allowEmpty": true
+              },
+              "amount": 1
+            },
+            {
+              "type": "intel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "彗星舰爆",
+    "text": "闪击。部署，对 1 个敌军造成 2 点伤害。",
+    "ref": "https://pwencycl.kgbudge.com/D/4/D4Y_Judy.htm",
+    "history": "「彗星」是高速舰载俯冲轰炸机，部署效果以精确打击为主。",
+    "art": "air/8",
+    "rule": {
+      "id": "japan.suisei",
+      "faction": "japan",
+      "kind": "bomber",
+      "cost": 5,
+      "rarity": "special",
+      "attack": 3,
+      "health": 2,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "damage",
+              "selector": {
+                "target": "manual",
+                "side": "enemy",
+                "allowEmpty": true
+              },
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "天山舰攻",
+    "text": "部署，对敌方总部造成 3 点伤害。亡计，获得情报 2。",
+    "ref": "https://pwencycl.kgbudge.com/B/6/B6N_Jill.htm",
+    "history": "「天山」用于接替九七式舰攻，承担鱼雷和水平轰炸任务。",
+    "art": "air/9",
+    "rule": {
+      "id": "japan.tenzan",
+      "faction": "japan",
+      "kind": "bomber",
+      "cost": 5,
+      "rarity": "limited",
+      "attack": 4,
+      "health": 4,
+      "operation": 2,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "damage",
+              "selector": {
+                "target": "enemyHq"
+              },
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "death"
+          },
+          "effects": [
+            {
+              "type": "intel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "银河陆爆",
+    "text": "闪击。攻击前压制随机敌军。",
+    "ref": "https://pwencycl.kgbudge.com/P/1/P1Y_Frances.htm",
+    "history": "「银河」是高速双发岸基攻击机，可执行多种对海、对地攻击任务。",
+    "art": "air/10",
+    "rule": {
+      "id": "japan.ginga",
+      "faction": "japan",
+      "kind": "bomber",
+      "cost": 6,
+      "rarity": "special",
+      "attack": 5,
+      "health": 4,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "beforeAttack"
+          },
+          "effects": [
+            {
+              "type": "pin",
+              "selector": {
+                "target": "randomEnemy"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "九七式重爆",
+    "text": "部署，对所有敌方步兵造成 1 点伤害，抑制 1 门敌方火炮。",
+    "ref": "https://pwencycl.kgbudge.com/K/i/Ki-21_Sally.htm",
+    "history": "陆军九七式重轰炸机与海军九七式舰攻用途不同，此处用于压制地面步兵。",
+    "art": "air/11",
+    "rule": {
+      "id": "japan.ki21",
+      "faction": "japan",
+      "kind": "bomber",
+      "cost": 4,
+      "rarity": "standard",
+      "attack": 3,
+      "health": 3,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "barrage",
+              "selector": {
+                "target": "allEnemies",
+                "kind": "infantry"
+              },
+              "amount": 1
+            },
+            {
+              "type": "suppress",
+              "selector": {
+                "target": "manual",
+                "side": "enemy",
+                "kind": "artillery",
+                "allowEmpty": true
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "九九式双轻爆",
+    "text": "部署，压制 1 个敌方地面单位并对其造成 1 点伤害。",
+    "ref": "https://pwencycl.kgbudge.com/K/i/Ki-48_Lily.htm",
+    "history": "陆军九九式双发轻轰炸机偏向战术轰炸。暂时牵制一个地面火力点。",
+    "art": "air/12",
+    "rule": {
+      "id": "japan.ki48",
+      "faction": "japan",
+      "kind": "bomber",
+      "cost": 3,
+      "rarity": "limited",
+      "attack": 2,
+      "health": 3,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "pin",
+              "selector": {
+                "target": "manual",
+                "side": "enemy",
+                "where": {
+                  "family": "land"
+                },
+                "allowEmpty": true
+              },
+              "amount": 1
+            },
+            {
+              "type": "damage",
+              "selector": {
+                "target": "manual",
+                "side": "enemy",
+                "where": {
+                  "family": "land"
+                },
+                "allowEmpty": true
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "四式重爆飞龙",
+    "text": "部署，对所有敌军造成 2 点伤害，抽 1 张牌。",
+    "ref": "https://pwencycl.kgbudge.com/K/i/Ki-67_Peggy.htm",
+    "history": "陆军四式重轰炸机「飞龙」拥有较好的防护和机动性，和同名航母分列两张牌。",
+    "art": "air/13",
+    "rule": {
+      "id": "japan.ki67",
+      "faction": "japan",
+      "kind": "bomber",
+      "cost": 7,
+      "rarity": "elite",
+      "attack": 5,
+      "health": 6,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "barrage",
+              "selector": {
+                "target": "allEnemies"
+              },
+              "amount": 2
+            },
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "九六式陆攻",
+    "text": "部署，获得情报 1。攻击后对敌方总部造成 1 点伤害。",
+    "ref": "https://pwencycl.kgbudge.com/G/3/G3M_Nell.htm",
+    "history": "九六式陆攻是远程海军陆基攻击机。持续压力需要它存活并完成攻击。",
+    "art": "air/14",
+    "rule": {
+      "id": "japan.g3m",
+      "faction": "japan",
+      "kind": "bomber",
+      "cost": 4,
+      "rarity": "limited",
+      "attack": 3,
+      "health": 3,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "intel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "afterAttack"
+          },
+          "effects": [
+            {
+              "type": "damage",
+              "selector": {
+                "target": "enemyHq"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "二式大艇",
+    "text": "部署，获得情报 3，抽 2 张牌。",
+    "ref": "https://pwencycl.kgbudge.com/H/8/H8K_Emily.htm",
+    "history": "二式大型飞行艇可远程巡逻侦察，也有攻击能力。采用轰炸机类别，主要收益来自搜索。",
+    "art": "air/15",
+    "rule": {
+      "id": "japan.h8k",
+      "faction": "japan",
+      "kind": "bomber",
+      "cost": 6,
+      "rarity": "elite",
+      "attack": 3,
+      "health": 7,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "intel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 3
+            },
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "百式司侦",
+    "text": "获得情报 2，从牌库抽取 1 张空军。",
+    "ref": "https://pwencycl.kgbudge.com/K/i/Ki-46_Dinah.htm",
+    "history": "百式司令部侦察机利用速度和航程获取情报，用指令表现一次侦察飞行。",
+    "art": "air/7",
+    "rule": {
+      "id": "japan.dinah",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "limited",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "intel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 2
+            },
+            {
+              "type": "seek",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "match": {
+                "family": "air"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "东京快车",
+    "text": "二选一。补充 4 点指挥点，或将 2/3 警备分队和弹药补充加入手牌。",
+    "ref": "https://www.ibiblio.org/hyperwar/USA/USA-P-Guadalcanal/USA-P-Guadalcanal-6.html",
+    "history": "盟军把往返瓜岛的夜间高速输送称为「东京快车」。即时点数可超过槽数，回合结束后不保留。",
+    "art": "fleet/0",
+    "rule": {
+      "id": "japan.tokyo",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "skill": "高速输送",
+            "branch": "choice"
+          },
+          "effects": [
+            {
+              "type": "credits",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "skill": "增援梯队",
+            "branch": "choice"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "token": "japan.garrison"
+            },
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "token": "japan.ammo"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "浮桶补给",
+    "text": "下回合额外补充 2 点指挥点，抽 1 张牌。",
+    "ref": "https://www.ibiblio.org/hyperwar/USA/USA-P-Guadalcanal/USA-P-Guadalcanal-9.html",
+    "history": "瓜岛补给曾将装米的空油桶串联后投入海中等候岸上接收，实际散失严重。这里把时间差做成延迟收益。",
+    "art": "fleet/1",
+    "rule": {
+      "id": "japan.drums",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "nextCredits",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 2
+            },
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "潜艇输送",
+    "text": "己方总部 +3 防御。手牌至多 2 张时抽 2 张，否则增加 1 个空指挥点槽。",
+    "ref": "https://www.ibiblio.org/hyperwar/USA/USA-P-Guadalcanal/USA-P-Guadalcanal-9.html",
+    "history": "水面运输受阻后潜艇也被用来运送补给。为下回合积累资源并支撑防线。",
+    "art": "fleet/2",
+    "rule": {
+      "id": "japan.subRun",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "heal",
+              "selector": {
+                "target": "ownHq"
+              },
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 2
+            }
+          ],
+          "condition": {
+            "test": "handSize",
+            "side": "ally",
+            "compare": "atMost",
+            "value": 2
+          }
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "fallback"
+          },
+          "effects": [
+            {
+              "type": "capacity",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "瓜岛撤收",
+    "text": "将 1 个友军收回手牌，己方总部 +4 防御，抽 1 张牌。",
+    "ref": "https://www.ibiblio.org/hyperwar/USA/USA-P-Guadalcanal/USA-P-Guadalcanal-15.html",
+    "history": "1943 年初日军分批撤出瓜达尔卡纳尔岛，回手可保存受伤单位，并允许日后重新部署。",
+    "art": "fleet/3",
+    "rule": {
+      "id": "japan.ke",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "elite",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "recall",
+              "selector": {
+                "target": "manual",
+                "side": "ally"
+              },
+              "amount": 1
+            },
+            {
+              "type": "heal",
+              "selector": {
+                "target": "ownHq"
+              },
+              "amount": 4
+            },
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "第一航空舰队",
+    "text": "依次召唤 2/3 舰上掩护队和 3/2 舰爆小队。抽 1 张牌。",
+    "ref": "https://www.combinedfleet.com/hiryu.htm",
+    "history": "第一航空舰队集中运用航母兵力。掩护队先入场，只有一个空位时舰爆无法跟进。",
+    "art": "fleet/4",
+    "rule": {
+      "id": "japan.dawnDeck",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "elite",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "summon",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "token": "japan.cover"
+            },
+            {
+              "type": "summon",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "token": "japan.strike"
+            },
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "着舰指挥",
+    "text": "1 架友方空军 +2 防御，抽 1 张牌。",
+    "ref": "https://www.combinedfleet.com/shokaku.htm",
+    "history": "航母需要有序回收和整备飞机。该牌用防御和周转换取下一次出动机会。",
+    "art": "fleet/5",
+    "rule": {
+      "id": "japan.deckCrew",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "heal",
+              "selector": {
+                "target": "manual",
+                "side": "ally",
+                "where": {
+                  "family": "air"
+                }
+              },
+              "amount": 2
+            },
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "珊瑚海搜索",
+    "text": "从牌库抽取战斗机、轰炸机各 1 张。已知至少 2 张敌方手牌时补充 2 点指挥点。",
+    "ref": "https://www.ibiblio.org/hyperwar/USN/USN-CN-Coral/index.html",
+    "history": "珊瑚海海战中远程搜索与识别影响航空兵出击方向。已有情报时可降低此次调度的实际支出。",
+    "art": "fleet/6",
+    "rule": {
+      "id": "japan.coral",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "seek",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "match": {
+                "kind": "fighter"
+              }
+            },
+            {
+              "type": "seek",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "match": {
+                "kind": "bomber"
+              }
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "credits",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 2
+            }
+          ],
+          "condition": {
+            "test": "knownCards",
+            "value": 2
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "飞龙号反击",
+    "text": "召唤 2 架 3/2 舰爆小队，使所有友方轰炸机获得闪击。",
+    "ref": "https://www.combinedfleet.com/hiryu.htm",
+    "history": "中途岛海战中飞龙号先后放飞两个攻击波次，先舰爆后舰攻。两架同型衍生单位是玩法简化。",
+    "art": "fleet/7",
+    "rule": {
+      "id": "japan.hiryu",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "elite",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "summon",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 2,
+              "token": "japan.strike"
+            },
+            {
+              "type": "grant",
+              "selector": {
+                "target": "allAllies",
+                "kind": "bomber"
+              },
+              "amount": 1,
+              "trait": "blitz"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "萨沃岛夜战",
+    "text": "随机抑制至多 2 个不同的敌军，再对它们各造成 4 点伤害。",
+    "ref": "https://www.ibiblio.org/hyperwar/USN/USN-CN-Savo/index.html",
+    "history": "1942 年 8 月萨沃岛附近发生夜间水面交战。抑制和伤害始终作用于同一批目标。",
+    "art": "fleet/8",
+    "rule": {
+      "id": "japan.savo",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "elite",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "suppress",
+              "selector": {
+                "target": "allEnemies",
+                "take": 2,
+                "shuffled": true
+              },
+              "amount": 1
+            },
+            {
+              "type": "barrage",
+              "selector": {
+                "target": "previous"
+              },
+              "amount": 4
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "金刚与榛名",
+    "text": "对所有敌军造成 4 点伤害，对敌方总部造成 2 点伤害。",
+    "ref": "https://www.combinedfleet.com/kongo.htm",
+    "history": "1942 年 10 月两艘战列舰夜间炮击亨德森机场。集中火力需要高额费用。",
+    "art": "fleet/9",
+    "rule": {
+      "id": "japan.kongo",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 8,
+      "rarity": "elite",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "barrage",
+              "selector": {
+                "target": "allEnemies"
+              },
+              "amount": 4
+            },
+            {
+              "type": "damage",
+              "selector": {
+                "target": "enemyHq"
+              },
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "机场遮断",
+    "text": "随机将 1 门敌方火炮转换为 0/1 废弃炮位，再对敌方支援线单位造成 2 点伤害。",
+    "ref": "https://www.ibiblio.org/hyperwar/USA/USA-P-Guadalcanal/USA-P-Guadalcanal-6.html",
+    "history": "亨德森机场曾受舰炮轰击。游戏把后方器材损失抽象为伤害和一处火炮阵地停用。",
+    "art": "fleet/10",
+    "rule": {
+      "id": "japan.henderson",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "convert",
+              "selector": {
+                "target": "randomEnemy",
+                "kind": "artillery"
+              },
+              "amount": 1,
+              "token": "japan.abandoned"
+            },
+            {
+              "type": "barrage",
+              "selector": {
+                "target": "allEnemies",
+                "lane": "support"
+              },
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "千岁号水机母舰",
+    "text": "二选一。召唤 1/3 零式水侦并抽 1 张牌，或获得情报 2 并从牌库抽 1 张轰炸机。",
+    "ref": "https://www.combinedfleet.com/ChitoseCV_t.htm",
+    "history": "千岁号在改装航母前曾作为水上飞机母舰使用，卡牌取其早期形态。",
+    "art": "fleet/11",
+    "rule": {
+      "id": "japan.tender",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "skill": "放飞水侦",
+            "branch": "choice"
+          },
+          "effects": [
+            {
+              "type": "summon",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "token": "japan.float"
+            },
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "skill": "引导航空队",
+            "branch": "choice"
+          },
+          "effects": [
+            {
+              "type": "intel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 2
+            },
+            {
+              "type": "seek",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "match": {
+                "kind": "bomber"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "大发动艇",
+    "text": "二选一。召唤 2/3 守护警备分队并补充 1 点指挥点，或召唤 2 个 1/2 工兵分队。",
+    "ref": "https://pwencycl.kgbudge.com/D/a/Daihatsu_class.htm",
+    "history": "大发动艇的艏门便于人员、器材直接上岸，适于小规模增援。",
+    "art": "fleet/12",
+    "rule": {
+      "id": "japan.daihatsu",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "skill": "舟艇输送",
+            "branch": "choice"
+          },
+          "effects": [
+            {
+              "type": "summon",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "token": "japan.garrison"
+            },
+            {
+              "type": "credits",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "skill": "抢修登陆场",
+            "branch": "choice"
+          },
+          "effects": [
+            {
+              "type": "summon",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 2,
+              "token": "japan.sapper"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "海上护送总队",
+    "text": "增加 2 个空指挥点槽，抽 1 张牌，己方总部 +2 防御。",
+    "ref": "https://ja.wikipedia.org/wiki/海上護衛総司令部",
+    "history": "海上护卫总司令部于 1943 年成立，负责护航和海上交通线安全。新点槽都要到下次补充才可用。",
+    "art": "fleet/13",
+    "rule": {
+      "id": "japan.convoy",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "elite",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "capacity",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 2
+            },
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            },
+            {
+              "type": "heal",
+              "selector": {
+                "target": "ownHq"
+              },
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "九三式鱼雷",
+    "text": "若目标防御至少为 6，抽 1 张牌。消灭该敌军。",
+    "ref": "https://www.navweaps.com/Weapons/WTJAP_WWII.php",
+    "history": "九三式氧气鱼雷主要装备水面舰艇。高防御目标的额外收益代表对大型目标的威胁。",
+    "art": "fleet/14",
+    "rule": {
+      "id": "japan.longLance",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ],
+          "condition": {
+            "test": "health",
+            "side": "ally",
+            "compare": "atLeast",
+            "value": 6
+          }
+        },
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "destroy",
+              "selector": {
+                "target": "manual",
+                "side": "enemy"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "航迹推算",
+    "text": "获得情报 2，抽 1 张牌。若对方至少有 3 个单位，再抽 1 张。",
+    "ref": "https://www.ibiblio.org/hyperwar/USN/USN-CN-Coral/index.html",
+    "history": "侦察报告与航图帮助判断舰队可能位置，敌军越多越容易取得有用情报。",
+    "art": "fleet/15",
+    "rule": {
+      "id": "japan.plot",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "intel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 2
+            },
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ],
+          "condition": {
+            "test": "unitCount",
+            "side": "enemy",
+            "value": 3
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "分解驮运",
+    "text": "召唤 1/1 山地辎重班，从牌库抽取 1 张火炮。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-9.html",
+    "history": "九四式山炮可分解为多个驮载单元。先建立山地支援，再从牌库运来火炮。",
+    "art": "field/0",
+    "rule": {
+      "id": "japan.packTrain",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "summon",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "token": "japan.bearers"
+            },
+            {
+              "type": "seek",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "match": {
+                "kind": "artillery"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "丛林迂回",
+    "text": "1 个友方步兵 +2 攻击，获得闪击和冲击。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-7.html",
+    "history": "丛林作战中正面牵制配合侧翼绕行，短时间内集中兵力突破。",
+    "art": "field/1",
+    "rule": {
+      "id": "japan.flank",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "limited",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "buff",
+              "selector": {
+                "target": "manual",
+                "side": "ally",
+                "kind": "infantry"
+              },
+              "amount": 2,
+              "defense": 0
+            },
+            {
+              "type": "grant",
+              "selector": {
+                "target": "manual",
+                "side": "ally",
+                "kind": "infantry"
+              },
+              "amount": 1,
+              "trait": "blitz"
+            },
+            {
+              "type": "grant",
+              "selector": {
+                "target": "manual",
+                "side": "ally",
+                "kind": "infantry"
+              },
+              "amount": 1,
+              "trait": "shock"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "新炮塔换装",
+    "text": "有友方九七式中战车时补充 2 点指挥点。将 1 辆友方坦克转换为九七式中战车改，抽 1 张牌。",
+    "ref": "https://www.lonesentry.com/manuals/japanese-tanks/medium-tanks.html",
+    "history": "新炮塔型换装长身管 47 毫米炮。场上有旧型时返还部分费用，转换不会触发新车的部署效果。",
+    "art": "field/2",
+    "rule": {
+      "id": "japan.turret",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "credits",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 2
+            }
+          ],
+          "condition": {
+            "test": "measure",
+            "measure": {
+              "metric": "units",
+              "where": {
+                "id": "japan.chiHa"
+              }
+            },
+            "value": 1
+          }
+        },
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "convert",
+              "selector": {
+                "target": "manual",
+                "side": "ally",
+                "kind": "tank"
+              },
+              "amount": 1,
+              "token": "japan.shinhoto"
+            },
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "星形发动机换装",
+    "text": "有友方三式飞燕时抽 2 张牌。将 1 架友方战斗机转换为 5/5 五式战斗机。",
+    "ref": "https://pwencycl.kgbudge.com/K/i/Ki-100_Tony.htm",
+    "history": "五式战斗机由飞燕机体改配星形发动机而来。换装保留已用行动次数。",
+    "art": "field/3",
+    "rule": {
+      "id": "japan.radial",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 2
+            }
+          ],
+          "condition": {
+            "test": "measure",
+            "measure": {
+              "metric": "units",
+              "where": {
+                "id": "japan.hien"
+              }
+            },
+            "value": 1
+          }
+        },
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "convert",
+              "selector": {
+                "target": "manual",
+                "side": "ally",
+                "kind": "fighter"
+              },
+              "amount": 1,
+              "token": "japan.ki100"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "战车纵队",
+    "text": "所有友方坦克 +1/+1。从牌库抽取 1 张坦克。",
+    "ref": "https://www.lonesentry.com/manuals/japanese-tanks/tank-tactics.html",
+    "history": "装甲部队在行军与展开时采用不同队形。集中车辆才有明显的整体收益。",
+    "art": "field/4",
+    "rule": {
+      "id": "japan.column",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "buff",
+              "selector": {
+                "target": "allAllies",
+                "kind": "tank"
+              },
+              "amount": 1,
+              "defense": 1
+            },
+            {
+              "type": "seek",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "match": {
+                "kind": "tank"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "第五炮兵司令部",
+    "text": "二选一。召唤 2 个 2/2 速射炮班并使友方火炮 +1 攻击，或对敌方地面单位各造成 3 点伤害。",
+    "ref": "https://www.ibiblio.org/hyperwar/USA/USA-P-Okinawa/USA-P-Okinawa-B.html",
+    "history": "冲绳守军编制中设第五炮兵司令部。炮兵统一指挥被抽象为依次增援、加强。",
+    "art": "field/5",
+    "rule": {
+      "id": "japan.command5",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 7,
+      "rarity": "elite",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "skill": "加强炮群",
+            "branch": "choice"
+          },
+          "effects": [
+            {
+              "type": "summon",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 2,
+              "token": "japan.gunCrew"
+            },
+            {
+              "type": "buff",
+              "selector": {
+                "target": "allAllies",
+                "kind": "artillery"
+              },
+              "amount": 1,
+              "defense": 0
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "skill": "集中射击",
+            "branch": "choice"
+          },
+          "effects": [
+            {
+              "type": "barrage",
+              "selector": {
+                "target": "allEnemies",
+                "where": {
+                  "family": "land"
+                }
+              },
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "徐进弹幕",
+    "text": "抑制所有敌方步兵。对敌方前线单位造成 3 点伤害，对其支援线单位造成 1 点伤害。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-7.html",
+    "history": "炮火按步兵推进节奏向纵深转移。分两次结算，第一波亡计召来的支援也可能挨打。",
+    "art": "field/6",
+    "rule": {
+      "id": "japan.creep",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "suppress",
+              "selector": {
+                "target": "allEnemies",
+                "kind": "infantry"
+              },
+              "amount": 1
+            },
+            {
+              "type": "barrage",
+              "selector": {
+                "target": "allEnemies",
+                "lane": "front"
+              },
+              "amount": 3
+            },
+            {
+              "type": "barrage",
+              "selector": {
+                "target": "allEnemies",
+                "lane": "support"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "硫黄岛坑道网",
+    "text": "召唤 2 个 2/3 守护警备分队。若敌方控制前线，己方总部 +3 防御。",
+    "ref": "https://www.ibiblio.org/hyperwar/USMC/IV/USMC-IV-VI-1.html",
+    "history": "守军将地下工事相互连接，形成多处支撑点。不会让单位永久免疫伤害。",
+    "art": "field/7",
+    "rule": {
+      "id": "japan.iwo",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "elite",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "summon",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 2,
+              "token": "japan.garrison"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "heal",
+              "selector": {
+                "target": "ownHq"
+              },
+              "amount": 3
+            }
+          ],
+          "condition": {
+            "test": "frontline",
+            "side": "enemy"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "纵深设防",
+    "text": "友方守护单位 +1/+2，己方总部 +2 防御。若敌方控制前线，抽 1 张牌。",
+    "ref": "https://www.ibiblio.org/hyperwar/USA/USA-P-Okinawa/USA-P-Okinawa-10.html",
+    "history": "冲绳防御利用多道阵地和反斜面，提前部署守护单位能提高工事收益。",
+    "art": "field/8",
+    "rule": {
+      "id": "japan.depth",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "buff",
+              "selector": {
+                "target": "allAllies",
+                "trait": "guard"
+              },
+              "amount": 1,
+              "defense": 2
+            },
+            {
+              "type": "heal",
+              "selector": {
+                "target": "ownHq"
+              },
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ],
+          "condition": {
+            "test": "frontline",
+            "side": "enemy"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "反坦克壕",
+    "text": "敌方坦克进入前线时，压制它并对其造成 3 点伤害。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-7.html",
+    "history": "反坦克障碍配合火力迟滞车辆。仅在坦克推进时触发。",
+    "art": "field/9",
+    "rule": {
+      "id": "japan.ditch",
+      "faction": "japan",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "limited",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "enemyMarch"
+          },
+          "effects": [
+            {
+              "type": "pin",
+              "selector": {
+                "target": "source"
+              },
+              "amount": 1
+            },
+            {
+              "type": "damage",
+              "selector": {
+                "target": "source"
+              },
+              "amount": 3
+            }
+          ],
+          "condition": {
+            "test": "kind",
+            "kind": "tank"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "伪装炮位",
+    "text": "敌方打出指令时，召唤 1 个 2/2 速射炮班，抽 1 张牌。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-7.html",
+    "history": "假阵地用来迷惑观察。反制提供后备火力，敌方指令仍会正常结算。",
+    "art": "field/10",
+    "rule": {
+      "id": "japan.dummy",
+      "faction": "japan",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "enemyPlay"
+          },
+          "effects": [
+            {
+              "type": "summon",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "token": "japan.gunCrew"
+            },
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ],
+          "condition": {
+            "test": "kind",
+            "kind": "order"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "小径伏击",
+    "text": "敌方步兵进入前线时，对其造成 3 点伤害，抽 1 张牌。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-7.html",
+    "history": "狭窄道路限制步兵的展开，适合近距离伏击。",
+    "art": "field/11",
+    "rule": {
+      "id": "japan.trail",
+      "faction": "japan",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "standard",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "enemyMarch"
+          },
+          "effects": [
+            {
+              "type": "damage",
+              "selector": {
+                "target": "source"
+              },
+              "amount": 3
+            },
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ],
+          "condition": {
+            "test": "kind",
+            "kind": "infantry"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "照明弹",
+    "text": "敌方攻击时，抑制攻击者并取消攻击。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-9.html",
+    "history": "照明弹揭示接近目标。第一次攻击被取消，抑制还会清除其特殊能力。",
+    "art": "field/12",
+    "rule": {
+      "id": "japan.flare",
+      "faction": "japan",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "limited",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "enemyAttack"
+          },
+          "effects": [
+            {
+              "type": "suppress",
+              "selector": {
+                "target": "source"
+              },
+              "amount": 1
+            },
+            {
+              "type": "cancel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "反炮兵射击",
+    "text": "敌方火炮攻击时，消灭攻击者并抽 1 张牌。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-7.html",
+    "history": "通过观测发现对方炮位后集中火力，触发前必须等对方开火。",
+    "art": "field/13",
+    "rule": {
+      "id": "japan.battery",
+      "faction": "japan",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "enemyAttack"
+          },
+          "effects": [
+            {
+              "type": "destroy",
+              "selector": {
+                "target": "source"
+              },
+              "amount": 1
+            },
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ],
+          "condition": {
+            "test": "kind",
+            "kind": "artillery"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "舰队对空警戒",
+    "text": "敌方打出战斗机时，取消该牌并获得情报 2。",
+    "ref": "https://pwencycl.kgbudge.com/R/a/Radar.htm",
+    "history": "海空警戒与雷达用于争取拦截时间。拦下整张牌是游戏化处理。",
+    "art": "field/14",
+    "rule": {
+      "id": "japan.radar",
+      "faction": "japan",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "limited",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "enemyPlay"
+          },
+          "effects": [
+            {
+              "type": "cancel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            },
+            {
+              "type": "intel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 2
+            }
+          ],
+          "condition": {
+            "test": "kind",
+            "kind": "fighter"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "紧急起飞",
+    "text": "敌方打出轰炸机时，取消该牌并召唤 1 架 2/3 舰上掩护队。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-4.html",
+    "history": "警戒状态下的战斗机接到空袭警报升空，和拦截已在场轰炸机的夜航截击形成区别。",
+    "art": "field/15",
+    "rule": {
+      "id": "japan.scramble",
+      "faction": "japan",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "enemyPlay"
+          },
+          "effects": [
+            {
+              "type": "cancel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            },
+            {
+              "type": "summon",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1,
+              "token": "japan.cover"
+            }
+          ],
+          "condition": {
+            "test": "kind",
+            "kind": "bomber"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "反斜面射击",
+    "text": "敌军进入前线时，对所有敌方前线单位造成 3 点伤害。",
+    "ref": "https://www.ibiblio.org/hyperwar/USA/USA-P-Okinawa/USA-P-Okinawa-10.html",
+    "history": "反斜面防御利用山脊遮挡观察，敌军进入前线时形成集中射击机会。",
+    "art": "reserve/0",
+    "rule": {
+      "id": "japan.reverse",
+      "faction": "japan",
+      "kind": "counter",
+      "cost": 4,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "enemyMarch"
+          },
+          "effects": [
+            {
+              "type": "barrage",
+              "selector": {
+                "target": "allEnemies",
+                "lane": "front"
+              },
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "补给线截断",
+    "text": "敌方增加指挥点槽时，摧毁其 1 个指挥点槽，抽 1 张牌。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-8.html",
+    "history": "运输依赖道路和中转站。自然增长和卡牌加槽均可触发，对方已经获得的指挥点不会被扣除。",
+    "art": "reserve/1",
+    "rule": {
+      "id": "japan.interdict",
+      "faction": "japan",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "enemyGrowth"
+          },
+          "effects": [
+            {
+              "type": "destroyCapacity",
+              "selector": {
+                "target": "enemyHq"
+              },
+              "amount": 1
+            },
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "港湾防护网",
+    "text": "己方总部将受到伤害时，改由敌方总部承受本次伤害。",
+    "ref": "https://www.combinedfleet.com/Shirataka_t.htm",
+    "history": "白鹰号等舰艇可以布设防潜网。把一次威胁转向对方总部是为对局设计的反制效果。",
+    "art": "reserve/2",
+    "rule": {
+      "id": "japan.boom",
+      "faction": "japan",
+      "kind": "counter",
+      "cost": 4,
+      "rarity": "elite",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "beforeHqHurt"
+          },
+          "effects": [
+            {
+              "type": "redirect",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "警备分队",
+    "text": "守护",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-5.html",
+    "history": "基地和设施的警备任务，用独立小分队表现。",
+    "art": "reserve/4",
+    "rule": {
+      "id": "japan.garrison",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 2,
+      "token": true,
+      "attack": 2,
+      "health": 3,
+      "operation": 1,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "山地辎重班",
+    "text": "山地",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-8.html",
+    "history": "驮载与人力接力运输适用于不通车辆的地段。",
+    "art": "reserve/5",
+    "rule": {
+      "id": "japan.bearers",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 1,
+      "token": true,
+      "attack": 1,
+      "health": 1,
+      "operation": 1,
+      "traits": [
+        "mountain"
+      ]
+    }
+  },
+  {
+    "name": "挺进小队",
+    "text": "闪击",
+    "ref": "https://en.wikipedia.org/wiki/Battle_of_Palembang",
+    "history": "伞兵以小群体着陆和整队，便于快速行动。",
+    "art": "reserve/6",
+    "rule": {
+      "id": "japan.drop",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 2,
+      "token": true,
+      "attack": 2,
+      "health": 1,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "工兵分队",
+    "text": "亡计，己方总部 +1 防御。",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-10.html",
+    "history": "随队工兵修建临时设施，撤出后仍留下掩体。",
+    "art": "reserve/7",
+    "rule": {
+      "id": "japan.sapper",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 1,
+      "token": true,
+      "attack": 1,
+      "health": 2,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "death"
+          },
+          "effects": [
+            {
+              "type": "heal",
+              "selector": {
+                "target": "ownHq"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "零式水侦",
+    "text": "攻击后获得情报 1。",
+    "ref": "https://pwencycl.kgbudge.com/E/1/E13A_Jake.htm",
+    "history": "爱知 E13A 用于海上侦察和观测，存在有限的挂弹能力。以轰炸机类别容纳这类飞机。",
+    "art": "reserve/8",
+    "rule": {
+      "id": "japan.float",
+      "faction": "japan",
+      "kind": "bomber",
+      "cost": 2,
+      "token": true,
+      "attack": 1,
+      "health": 3,
+      "operation": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "afterAttack"
+          },
+          "effects": [
+            {
+              "type": "intel",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "舰上掩护队",
+    "text": "",
+    "ref": "https://airandspace.si.edu/collection-objects/mitsubishi-a6m5-type-0-model-52-zeke/nasm_A19600335000",
+    "history": "以舰上战斗机编成的近距掩护分队，承担同线拦截。",
+    "art": "reserve/9",
+    "rule": {
+      "id": "japan.cover",
+      "faction": "japan",
+      "kind": "fighter",
+      "cost": 2,
+      "token": true,
+      "attack": 2,
+      "health": 3,
+      "operation": 1
+    }
+  },
+  {
+    "name": "舰爆小队",
+    "text": "",
+    "ref": "https://pwencycl.kgbudge.com/D/3/D3A_Val.htm",
+    "history": "舰载俯冲轰炸机的攻击分队，需要战斗机护航。",
+    "art": "reserve/10",
+    "rule": {
+      "id": "japan.strike",
+      "faction": "japan",
+      "kind": "bomber",
+      "cost": 3,
+      "token": true,
+      "attack": 3,
+      "health": 2,
+      "operation": 1
+    }
+  },
+  {
+    "name": "速射炮班",
+    "text": "",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-9.html",
+    "history": "小口径速射炮的分队单位，不等同于整支炮兵联队。",
+    "art": "reserve/11",
+    "rule": {
+      "id": "japan.gunCrew",
+      "faction": "japan",
+      "kind": "artillery",
+      "cost": 2,
+      "token": true,
+      "attack": 2,
+      "health": 2,
+      "operation": 1
+    }
+  },
+  {
+    "name": "废弃炮位",
+    "text": "",
+    "ref": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-7.html",
+    "history": "失去人员和器材的空阵位，仍占用位置。",
+    "art": "reserve/12",
+    "rule": {
+      "id": "japan.abandoned",
+      "faction": "japan",
+      "kind": "artillery",
+      "cost": 1,
+      "token": true,
+      "attack": 0,
+      "health": 1,
+      "operation": 1
+    }
+  }
+]
