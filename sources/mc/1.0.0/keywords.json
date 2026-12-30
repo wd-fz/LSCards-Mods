@@ -1,0 +1,8 @@
+[
+  {
+    "id": "frostDecay",
+    "name": "凋零",
+    "description": "每个己方回合开始和结束时 -2/-2。",
+    "source": "on turnStart { buff(self,-2,-2); }\non turnEnd { buff(self,-2,-2); }"
+  }
+]

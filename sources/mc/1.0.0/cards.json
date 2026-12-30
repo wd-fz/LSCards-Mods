@@ -1,0 +1,2776 @@
+[
+  {
+    "no": 8,
+    "name": "HOME",
+    "text": "生存模式下，家就是另一个重生点，保护你免受攻击。",
+    "rule": {
+      "id": "mc.c008",
+      "faction": "overworld",
+      "kind": "headquarters",
+      "health": 20,
+      "script": "on allyDeath when source.id==\"mc.c268\" { add(me,\"村民阵亡\",1); }\non turnEnd when get(me,\"创造\")>0 { immune(hq); add(me,\"创造\",-1); }\n"
+    },
+    "source": {
+      "line": 30,
+      "section": "总部牌",
+      "entry": "■ HOME｜类型：总部｜防御力 20 〔图5〕",
+      "effect": "生存模式下，家就是另一个重生点，保护你免受攻击。"
+    },
+    "art": "mc-01/0"
+  },
+  {
+    "no": 268,
+    "name": "村民",
+    "text": "守护。受伤后，从牌库抽取铁傀儡。",
+    "rule": {
+      "id": "mc.c268",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "operation": 0,
+      "attack": 0,
+      "health": 5,
+      "traits": [
+        "guard"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "hurt"
+          },
+          "effects": [
+            {
+              "type": "seek",
+              "selector": {
+                "target": "self"
+              },
+              "match": {
+                "id": "mc.c285"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "source": {
+      "line": 574,
+      "section": "MC",
+      "entry": "■ 村民｜花费 1K｜行动花费 0K｜类型：单位·步兵｜攻/防 0/5｜稀有度：普通（4格） 〔图2,6〕",
+      "effect": "守护。"
+    },
+    "art": "mc-01/1"
+  },
+  {
+    "no": 269,
+    "name": "信标",
+    "text": "烟幕。回合开始，获得 2 指挥点。其他友军部署时获得 +1/+1，友方指令花费减 1。",
+    "rule": {
+      "id": "mc.c269",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "elite",
+      "operation": 4,
+      "attack": 0,
+      "health": 4,
+      "traits": [
+        "smoke"
+      ],
+      "script": "on turnStart { credits(me,2); }\non allyDeploy { buff(source,1,1); }\n",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "orderDiscount",
+              "selector": {
+                "target": "self"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "source": {
+      "line": 576,
+      "section": "MC",
+      "entry": "⚠ 信标｜花费 1K｜行动花费 4K｜类型：单位·步兵｜攻/防 0/4｜稀有度：精英（徽章） 〔图2〕",
+      "effect": "烟幕。友方使用每一张卡牌时有-1花费；回合开始时额外获得2个指挥点；友方单位在场上时获得+1+1。"
+    },
+    "adaptation": "用指令折扣和部署强化代替全牌型光环。",
+    "art": "mc-01/2"
+  },
+  {
+    "no": 270,
+    "name": "僵尸",
+    "text": "闪击。",
+    "rule": {
+      "id": "mc.c270",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "operation": 0,
+      "attack": 2,
+      "health": 3,
+      "traits": [
+        "blitz"
+      ]
+    },
+    "source": {
+      "line": 578,
+      "section": "MC",
+      "entry": "■ 僵尸｜花费 2K｜行动花费 0K｜类型：单位·步兵｜攻/防 2/3｜稀有度：普通（4格） 〔图2〕",
+      "effect": "闪击。"
+    },
+    "art": "mc-01/3"
+  },
+  {
+    "no": 271,
+    "name": "爬行者",
+    "text": "守护。攻击时标记目标。亡计，使本回合标记的单位 -4/-4。",
+    "rule": {
+      "id": "mc.c271",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "special",
+      "operation": 0,
+      "attack": 1,
+      "health": 2,
+      "traits": [
+        "guard"
+      ],
+      "script": "on beforeAttack { if !target.hq { set(target,\"引信\",turn); } }\non death { for u in enemies { if get(u,\"引信\")==turn { buff(u,-4,-4); } } }\n"
+    },
+    "source": {
+      "line": 580,
+      "section": "MC",
+      "entry": "■ 爬行者｜花费 2K｜行动花费 0K｜类型：单位·步兵｜攻/防 1/2｜稀有度：特殊（2格） 〔图2〕",
+      "effect": "守护。亡计：对本回合受到其攻击的单位-4-4。（两张措辞略有差别）"
+    },
+    "art": "mc-01/4"
+  },
+  {
+    "no": 272,
+    "name": "硫磺Slime",
+    "text": "闪击。部署，随机对 1 至 4 个敌方目标各造成 1 至 4 点伤害。",
+    "rule": {
+      "id": "mc.c272",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "elite",
+      "operation": 0,
+      "attack": 2,
+      "health": 5,
+      "traits": [
+        "blitz"
+      ],
+      "script": "on deploy { var n=1+roll(4); if roll(enemies.length+1)<n { damage(enemyHQ,1+roll(4)); n-=1; } for u in shuffle(enemies) { if n<=0 { break; } damage(u,1+roll(4)); n-=1; } }\n"
+    },
+    "source": {
+      "line": 582,
+      "section": "MC",
+      "entry": "■ 硫磺Slime｜花费 2K｜行动花费 0K｜类型：单位·步兵｜攻/防 2/5｜稀有度：精英（徽章） 〔图5〕",
+      "effect": "闪击。部署：随机对1~4个敌方目标都造成1~4点伤害。"
+    },
+    "art": "mc-01/5"
+  },
+  {
+    "no": 273,
+    "name": "小白 · 三杀",
+    "text": "闪击。累计击毁 3 个单位后，晋升为小白 · 重甲。",
+    "rule": {
+      "id": "mc.c273",
+      "faction": "overworld",
+      "kind": "bomber",
+      "cost": 3,
+      "rarity": "limited",
+      "operation": 1,
+      "attack": 3,
+      "health": 4,
+      "traits": [
+        "blitz"
+      ],
+      "script": "on kill { add(self,\"战功\",1); if get(self,\"战功\")>=3 { convert(self,\"mc.c275\"); } }\n"
+    },
+    "source": {
+      "line": 584,
+      "section": "MC",
+      "entry": "⚠ 小白（消灭3个版）｜花费 3K｜行动花费 1K｜类型：单位·轰炸机｜攻/防 3/4｜稀有度：限定（3格） 〔图2〕",
+      "effect": "闪击。若消灭3个单位，升为老兵。"
+    },
+    "art": "mc-01/6"
+  },
+  {
+    "no": 274,
+    "name": "小白 · 双杀",
+    "text": "闪击。累计击毁 2 个单位后，晋升为小白 · 重甲。",
+    "rule": {
+      "id": "mc.c274",
+      "faction": "overworld",
+      "kind": "bomber",
+      "cost": 3,
+      "rarity": "limited",
+      "operation": 1,
+      "attack": 3,
+      "health": 4,
+      "traits": [
+        "blitz"
+      ],
+      "script": "on kill { add(self,\"战功\",1); if get(self,\"战功\")>=2 { convert(self,\"mc.c275\"); } }\n"
+    },
+    "source": {
+      "line": 586,
+      "section": "MC",
+      "entry": "⚠ 小白（消灭2个版）｜花费 3K｜行动花费 1K｜类型：单位·轰炸机｜攻/防 3/4｜稀有度：限定（3格） 〔图6〕",
+      "effect": "闪击。若消灭2个单位，升为老兵。"
+    },
+    "art": "mc-01/7"
+  },
+  {
+    "no": 275,
+    "name": "小白 · 重甲",
+    "text": "闪击、重甲 1。老兵。攻击前压制目标单位。",
+    "rule": {
+      "id": "mc.c275",
+      "faction": "overworld",
+      "kind": "bomber",
+      "cost": 3,
+      "rarity": "standard",
+      "token": true,
+      "operation": 1,
+      "attack": 4,
+      "health": 5,
+      "traits": [
+        "blitz",
+        "armor"
+      ],
+      "armor": 1,
+      "script": "on beforeAttack { if !target.hq { pin(target); } }\n"
+    },
+    "source": {
+      "line": 588,
+      "section": "MC",
+      "entry": "⚠ 小白（重甲版）｜花费 3K｜行动花费 1K｜类型：单位·轰炸机｜攻/防 4/5｜稀有度：无标记/看不到 〔图2〕",
+      "effect": "闪击，老兵，重甲I。本单位攻击时，压制该单位。"
+    },
+    "art": "mc-01/8"
+  },
+  {
+    "no": 276,
+    "name": "雪怪首领",
+    "text": "守护。对空作战时攻击力 +2。",
+    "rule": {
+      "id": "mc.c276",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "elite",
+      "operation": 1,
+      "attack": 1,
+      "health": 15,
+      "traits": [
+        "guard"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "passive"
+          },
+          "effects": [
+            {
+              "type": "passive",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 2,
+              "passive": "combatBonus",
+              "match": {
+                "family": "air"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "source": {
+      "line": 590,
+      "section": "MC",
+      "entry": "■ 雪怪首领｜花费 3K｜行动花费 1K｜类型：单位·步兵｜攻/防 1/15｜稀有度：精英（徽章） 〔图2〕",
+      "effect": "守护。也算作是战斗机。"
+    },
+    "adaptation": "单一兵种无法兼任战斗机，以对空加成适配。",
+    "art": "mc-01/9"
+  },
+  {
+    "no": 277,
+    "name": "幻翼",
+    "text": "奋战、重甲 1。",
+    "rule": {
+      "id": "mc.c277",
+      "faction": "overworld",
+      "kind": "fighter",
+      "cost": 3,
+      "rarity": "elite",
+      "operation": 2,
+      "attack": 5,
+      "health": 5,
+      "traits": [
+        "doubleStrike",
+        "armor"
+      ],
+      "armor": 1
+    },
+    "source": {
+      "line": 592,
+      "section": "MC",
+      "entry": "⚠ 幻翼｜花费 3K｜行动花费 2K｜类型：单位·战斗机｜攻/防 5/5｜稀有度：精英（徽章） 〔图6〕",
+      "effect": "奋战，重甲I。"
+    },
+    "art": "mc-01/10"
+  },
+  {
+    "no": 278,
+    "name": "猪灵",
+    "text": "守护。",
+    "rule": {
+      "id": "mc.c278",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "special",
+      "operation": 1,
+      "attack": 4,
+      "health": 8,
+      "traits": [
+        "guard"
+      ]
+    },
+    "source": {
+      "line": 594,
+      "section": "MC",
+      "entry": "⚠ 猪灵｜花费 4K｜行动花费 1K｜类型：单位·步兵｜攻/防 4/8｜稀有度：特殊（2格） 〔图2〕",
+      "effect": "守护。"
+    },
+    "art": "mc-01/11"
+  },
+  {
+    "no": 279,
+    "name": "末影人",
+    "text": "伏击、重甲 1。部署，敌方占领前线时消灭前线敌军，否则获得闪击且行动费归零。",
+    "rule": {
+      "id": "mc.c279",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "special",
+      "operation": 1,
+      "attack": 4,
+      "health": 4,
+      "traits": [
+        "ambush",
+        "armor"
+      ],
+      "armor": 1,
+      "script": "on deploy { if foe.front { for u in enemies { if u.front { destroy(u); } } } else { grant(self,\"blitz\"); setOperation(self,0); } }\n"
+    },
+    "source": {
+      "line": 596,
+      "section": "MC",
+      "entry": "■ 末影人｜花费 4K｜行动花费 1K｜类型：单位·步兵｜攻/防 4/4｜稀有度：特殊（2格） 〔图2〕",
+      "effect": "伏击，重甲I。部署：移至前线，否则消灭前排所有单位。"
+    },
+    "adaptation": "入场后可免费手动推进。",
+    "art": "mc-01/12"
+  },
+  {
+    "no": 280,
+    "name": "亡灵法师",
+    "text": "闪击、重甲 1。对单位造成双倍对战伤害。",
+    "rule": {
+      "id": "mc.c280",
+      "faction": "overworld",
+      "kind": "fighter",
+      "cost": 4,
+      "rarity": "elite",
+      "operation": 2,
+      "attack": 2,
+      "health": 8,
+      "traits": [
+        "blitz",
+        "armor"
+      ],
+      "armor": 1,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "passive"
+          },
+          "effects": [
+            {
+              "type": "passive",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 2,
+              "passive": "combatMultiplier",
+              "match": {
+                "family": "unit"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "source": {
+      "line": 598,
+      "section": "MC",
+      "entry": "⚠ 亡灵法师｜花费 4K｜行动花费 2K｜类型：单位·战斗机｜攻/防 2(圆框)/8｜稀有度：精英（徽章） 〔图2〕",
+      "effect": "重甲I，闪击。对单位造成双倍伤害。"
+    },
+    "art": "mc-01/13"
+  },
+  {
+    "no": 281,
+    "name": "哞菇",
+    "text": "烟幕。部署，总部 +2 防御，获得 1 点槽。回合结束，随机修复一个友军。",
+    "rule": {
+      "id": "mc.c281",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "elite",
+      "operation": 1,
+      "attack": 0,
+      "health": 6,
+      "traits": [
+        "smoke"
+      ],
+      "script": "on deploy { heal(hq,2); slots(me,1); }\non turnEnd { let u=pick(allies); heal(u,max(0,u.maxDefense-u.defense)); }\n"
+    },
+    "source": {
+      "line": 600,
+      "section": "MC",
+      "entry": "■ 哞菇｜花费 4K｜行动花费 1K｜类型：单位·步兵｜攻/防 0/6｜稀有度：精英（徽章） 〔图5〕",
+      "effect": "烟幕。部署：使友方总部+2防御力，获得1个指挥点槽。回合结束时，随机修复一个友方单位。"
+    },
+    "art": "mc-01/14"
+  },
+  {
+    "no": 282,
+    "name": "青蛙",
+    "text": "闪击、冲击。攻击单位前使其撤回手牌，本单位行动费 +1。",
+    "rule": {
+      "id": "mc.c282",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "elite",
+      "operation": 2,
+      "attack": 4,
+      "health": 4,
+      "traits": [
+        "blitz",
+        "shock"
+      ],
+      "script": "on beforeAttack { if !target.hq { setOperation(self,self.operation+1); recall(target); } }\n"
+    },
+    "source": {
+      "line": 602,
+      "section": "MC",
+      "entry": "■ 青蛙｜花费 4K｜行动花费 2K｜类型：单位·步兵｜攻/防 4/4｜稀有度：精英（徽章） 〔图5〕",
+      "effect": "闪击，冲击。本单位攻击时，将被攻击单位移除，直到本单位离开战场；其每被移除一回合，+1行动花费。"
+    },
+    "adaptation": "暂时吞入区域改为撤回手牌，每吞入一次累加行动费。",
+    "art": "mc-01/15"
+  },
+  {
+    "no": 283,
+    "name": "蠹虫",
+    "text": "隐蔽。己方回合开始时若仍隐蔽，获得 +2/+2。",
+    "rule": {
+      "id": "mc.c283",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "elite",
+      "operation": 2,
+      "attack": 3,
+      "health": 5,
+      "traits": [
+        "covert"
+      ],
+      "script": "on turnStart when has(self,\"covert\") { buff(self,2,2); }\n"
+    },
+    "source": {
+      "line": 604,
+      "section": "MC",
+      "entry": "■ 蠹虫｜花费 4K｜行动花费 2K｜类型：单位·步兵｜攻/防 3/5｜稀有度：精英（徽章） 〔图6〕",
+      "effect": "隐蔽。揭示：每有一回合，获得+2+2。"
+    },
+    "adaptation": "隐蔽期间逐回合累积。",
+    "art": "mc-02/0"
+  },
+  {
+    "no": 284,
+    "name": "蜘蛛",
+    "text": "闪击。",
+    "rule": {
+      "id": "mc.c284",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 5,
+      "rarity": "limited",
+      "operation": 0,
+      "attack": 4,
+      "health": 4,
+      "traits": [
+        "blitz"
+      ]
+    },
+    "source": {
+      "line": 606,
+      "section": "MC",
+      "entry": "■ 蜘蛛｜花费 5K｜行动花费 0K｜类型：单位·步兵｜攻/防 4/4｜稀有度：限定（3格） 〔图2〕",
+      "effect": "闪击。"
+    },
+    "art": "mc-02/1"
+  },
+  {
+    "no": 285,
+    "name": "铁傀儡",
+    "text": "守护。每损失一个村民，手牌费用减 2。友方村民受伤时从牌库抽取本牌。部署时每有一个友方村民，行动费减 1。",
+    "rule": {
+      "id": "mc.c285",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 5,
+      "rarity": "elite",
+      "operation": 2,
+      "attack": 6,
+      "health": 8,
+      "traits": [
+        "guard"
+      ],
+      "script": "on price { return max(0,value-2*get(me,\"村民阵亡\")); }\non deploy { for u in others { if u.id==\"mc.c268\" { setOperation(self,self.operation-1); } } }\n"
+    },
+    "source": {
+      "line": 608,
+      "section": "MC",
+      "entry": "⚠ 铁傀儡｜花费 5K｜行动花费 2K｜类型：单位·步兵｜攻/防 6/8｜稀有度：精英（徽章） 〔图2〕",
+      "effect": "守护。若在手中，每有一个村民被消灭，减2花费。若场上有村民受伤，抽取。部署：每有一个村民，减1行动花费。"
+    },
+    "adaptation": "由 HOME 从开局记录村民阵亡，受伤触发精确检索。",
+    "art": "mc-02/2"
+  },
+  {
+    "no": 286,
+    "name": "牛头人首领",
+    "text": "闪击。其他友军进入前线时，本单位和友方总部各 +1 防御。",
+    "rule": {
+      "id": "mc.c286",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 5,
+      "rarity": "elite",
+      "operation": 1,
+      "attack": 6,
+      "health": 2,
+      "traits": [
+        "blitz"
+      ],
+      "script": "on allyMarch { heal(self,1); heal(hq,1); }\n"
+    },
+    "source": {
+      "line": 610,
+      "section": "MC",
+      "entry": "■ 牛头人首领｜花费 5K｜行动花费 1K｜类型：单位·步兵｜攻/防 6/2｜稀有度：精英（徽章） 〔图2〕",
+      "effect": "闪击。友方单位行动时，获得+1防御力，总部同样获得+1防御力。"
+    },
+    "adaptation": "友军行动按推进结算。",
+    "art": "mc-02/3"
+  },
+  {
+    "no": 287,
+    "name": "恼鬼",
+    "text": "闪击。回合结束时，消灭本单位。",
+    "rule": {
+      "id": "mc.c287",
+      "faction": "overworld",
+      "kind": "bomber",
+      "cost": 5,
+      "rarity": "standard",
+      "token": true,
+      "operation": 0,
+      "attack": 4,
+      "health": 4,
+      "traits": [
+        "blitz"
+      ],
+      "script": "on turnEnd { destroy(self); }\n"
+    },
+    "source": {
+      "line": 612,
+      "section": "MC",
+      "entry": "⚠ 恼鬼｜花费 5K｜行动花费 0K｜类型：单位·轰炸机｜攻/防 4/4｜稀有度：无标记/看不到 〔图2〕",
+      "effect": "闪击。回合结束时，消灭本单位。"
+    },
+    "art": "mc-02/4"
+  },
+  {
+    "no": 288,
+    "name": "卫道士",
+    "text": "闪击、伏击。",
+    "rule": {
+      "id": "mc.c288",
+      "faction": "overworld",
+      "kind": "fighter",
+      "cost": 5,
+      "rarity": "limited",
+      "operation": 2,
+      "attack": 8,
+      "health": 2,
+      "traits": [
+        "blitz",
+        "ambush"
+      ]
+    },
+    "source": {
+      "line": 614,
+      "section": "MC",
+      "entry": "⚠ 卫道士｜花费 5K｜行动花费 2K｜类型：单位·战斗机｜攻/防 8/2｜稀有度：限定（3格） 〔图5〕",
+      "effect": "闪击，伏击。"
+    },
+    "art": "mc-02/5"
+  },
+  {
+    "no": 289,
+    "name": "恶魂",
+    "text": "闪击。回合结束，返回手牌。",
+    "rule": {
+      "id": "mc.c289",
+      "faction": "overworld",
+      "kind": "bomber",
+      "cost": 5,
+      "rarity": "special",
+      "operation": 1,
+      "attack": 6,
+      "health": 2,
+      "traits": [
+        "blitz"
+      ],
+      "script": "on turnEnd { recall(self); }\n"
+    },
+    "source": {
+      "line": 616,
+      "section": "MC",
+      "entry": "⚠ 恶魂｜花费 5K｜行动花费 1K｜类型：单位·轰炸机｜攻/防 6(圆框)/2｜稀有度：无标记/看不到 〔图5〕",
+      "effect": "闪击。回合结束时返回手牌。"
+    },
+    "art": "mc-02/6"
+  },
+  {
+    "no": 290,
+    "name": "女巫",
+    "text": "回合结束，完全修复自身，获得 +1/+1，随机抑制一个敌军。",
+    "rule": {
+      "id": "mc.c290",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 6,
+      "rarity": "elite",
+      "operation": 1,
+      "attack": 6,
+      "health": 6,
+      "script": "on turnEnd { heal(self,max(0,self.maxDefense-self.defense)); buff(self,1,1); suppress(pick(enemies)); }\n"
+    },
+    "source": {
+      "line": 618,
+      "section": "MC",
+      "entry": "■ 女巫｜花费 6K｜行动花费 1K｜类型：单位·步兵｜攻/防 6/6｜稀有度：精英（徽章） 〔图2〕",
+      "effect": "友方回合结束时，完全修复本单位并+1+1，抑制一个敌方单位。"
+    },
+    "art": "mc-02/7"
+  },
+  {
+    "no": 291,
+    "name": "恶魂轰炸机",
+    "text": "闪击、重甲 2。",
+    "rule": {
+      "id": "mc.c291",
+      "faction": "overworld",
+      "kind": "bomber",
+      "cost": 6,
+      "rarity": "elite",
+      "operation": 2,
+      "attack": 6,
+      "health": 6,
+      "traits": [
+        "blitz",
+        "armor"
+      ],
+      "armor": 2
+    },
+    "source": {
+      "line": 620,
+      "section": "MC",
+      "entry": "■ 恶魂轰炸机｜花费 6K｜行动花费 2K｜类型：单位·轰炸机｜攻/防 6/6｜稀有度：精英（徽章） 〔图2〕",
+      "effect": "重甲II，闪击。"
+    },
+    "art": "mc-02/8"
+  },
+  {
+    "no": 292,
+    "name": "末影龙",
+    "text": "重甲 2。老兵。回合结束，+1 防御并获得一张龙息。",
+    "rule": {
+      "id": "mc.c292",
+      "faction": "overworld",
+      "kind": "fighter",
+      "cost": 6,
+      "rarity": "standard",
+      "token": true,
+      "operation": 3,
+      "attack": 10,
+      "health": 10,
+      "traits": [
+        "armor"
+      ],
+      "armor": 2,
+      "script": "on turnEnd { heal(self,1); create(me,\"mc.c317\"); }\n"
+    },
+    "source": {
+      "line": 622,
+      "section": "MC",
+      "entry": "⚠ 末影龙｜花费 6K｜行动花费 3K｜类型：单位·战斗机｜攻/防 10/10｜稀有度：无标记/看不到 〔图2〕",
+      "effect": "老兵，重甲II。升为老兵时，友方总部+5防御力，抑制所有敌方单位。回合结束时（含敌方回合），+1防御力，将一张“龙息”加入手牌。"
+    },
+    "adaptation": "龙蛋晋升时结算加防和抑制，产出龙息在己方回合结束时触发。",
+    "art": "mc-02/9"
+  },
+  {
+    "no": 293,
+    "name": "守卫者",
+    "text": "烟幕。部署，将所有敌军的行动费设为其出牌费用。",
+    "rule": {
+      "id": "mc.c293",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 6,
+      "rarity": "elite",
+      "operation": 0,
+      "attack": 2,
+      "health": 6,
+      "traits": [
+        "smoke"
+      ],
+      "script": "on deploy { for u in enemies { setOperation(u,u.cost); } }\n"
+    },
+    "source": {
+      "line": 624,
+      "section": "MC",
+      "entry": "■ 守卫者｜花费 6K｜行动花费 0K｜类型：单位·步兵｜攻/防 2/6｜稀有度：精英（徽章） 〔图2〕",
+      "effect": "烟幕。部署：使所有敌方单位行动花费与花费互换。"
+    },
+    "adaptation": "场上只能修改行动费用。",
+    "art": "mc-02/10"
+  },
+  {
+    "no": 294,
+    "name": "末影水晶",
+    "text": "隐蔽、重甲 1。回合结束，总部 +3 防御，若仍隐蔽再 +3。亡计，消灭击毁它的单位。",
+    "rule": {
+      "id": "mc.c294",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 6,
+      "rarity": "elite",
+      "operation": 2,
+      "attack": 4,
+      "health": 4,
+      "traits": [
+        "covert",
+        "armor"
+      ],
+      "armor": 1,
+      "script": "on turnEnd { heal(hq,3); if has(self,\"covert\") { heal(hq,3); } }\non death { destroy(source); }\n"
+    },
+    "source": {
+      "line": 626,
+      "section": "MC",
+      "entry": "■ 末影水晶｜花费 6K｜行动花费 2K｜类型：单位·步兵｜攻/防 4/4｜稀有度：精英（徽章） 〔图5〕",
+      "effect": "隐蔽，重甲I。回合结束时，友方总部+3防御力。揭示：每有一回合，友方总部+3防御力。亡计：消灭攻击本单位的单位。"
+    },
+    "adaptation": "揭示收益按隐蔽回合提前结算。",
+    "art": "mc-02/11"
+  },
+  {
+    "no": 295,
+    "name": "Slime",
+    "text": "闪击。亡计，基础防御大于 2 时在支援线召唤两个 -2/-2、行动费减 1 的复制。",
+    "rule": {
+      "id": "mc.c295",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 6,
+      "rarity": "elite",
+      "operation": 2,
+      "attack": 6,
+      "health": 6,
+      "traits": [
+        "blitz"
+      ],
+      "abilities": [
+        {
+          "program": {
+            "trigger": "death"
+          },
+          "effects": [
+            {
+              "type": "reinforce",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 2,
+              "origin": "self",
+              "adjust": {
+                "operation": -1,
+                "attack": -2,
+                "health": -2
+              }
+            }
+          ],
+          "condition": {
+            "test": "measure",
+            "measure": {
+              "metric": "printedHealth"
+            },
+            "compare": "atLeast",
+            "value": 3
+          }
+        }
+      ]
+    },
+    "source": {
+      "line": 628,
+      "section": "MC",
+      "entry": "■ Slime｜花费 6K｜行动花费 2K｜类型：单位·坦克｜攻/防 6/6｜稀有度：精英（徽章） 〔图5〕",
+      "effect": "闪击。亡计：将2张-2-2复制加入同一阵线并-1行动花费。"
+    },
+    "adaptation": "衍生复制在支援线入场，防御不足时终止分裂。",
+    "art": "mc-02/12"
+  },
+  {
+    "no": 296,
+    "name": "潜影贝",
+    "text": "闪击、重甲 2。攻击前，移除目标的重甲。",
+    "rule": {
+      "id": "mc.c296",
+      "faction": "overworld",
+      "kind": "bomber",
+      "cost": 6,
+      "rarity": "elite",
+      "operation": 1,
+      "attack": 4,
+      "health": 8,
+      "traits": [
+        "blitz",
+        "armor"
+      ],
+      "armor": 2,
+      "script": "on beforeAttack { remove(target,\"armor\"); }\n"
+    },
+    "source": {
+      "line": 630,
+      "section": "MC",
+      "entry": "■ 潜影贝｜花费 6K｜行动花费 1K｜类型：单位·轰炸机｜攻/防 4(圆框)/8｜稀有度：精英（徽章） 〔图6〕",
+      "effect": "重甲II，闪击。本单位伤害无视重甲效果。"
+    },
+    "adaptation": "破甲持续到目标重新获得重甲。",
+    "art": "mc-02/13"
+  },
+  {
+    "no": 297,
+    "name": "Gazz",
+    "text": "烟幕。无法被手选。总部受伤后，恢复等量防御并由本单位承担伤害。受伤后 +5 防御。",
+    "rule": {
+      "id": "mc.c297",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 6,
+      "rarity": "elite",
+      "operation": 4,
+      "attack": 0,
+      "health": 10,
+      "traits": [
+        "smoke"
+      ],
+      "script": "on hqHurt { heal(hq,value); damage(self,value); }\n",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "passive"
+          },
+          "effects": [
+            {
+              "type": "passive",
+              "selector": {
+                "target": "self"
+              },
+              "passive": "untargetable"
+            }
+          ]
+        }
+      ]
+    },
+    "source": {
+      "line": 632,
+      "section": "MC",
+      "entry": "■ Gazz｜花费 6K｜行动花费 4K｜类型：单位·步兵｜攻/防 0/10｜稀有度：精英（徽章） 〔图6〕",
+      "effect": "烟幕。无法被指向或因指令受伤。当友方总部受致命伤时，改为本单位承担。"
+    },
+    "adaptation": "可承接总部非致命伤害，范围指令仍能命中。",
+    "art": "mc-02/14"
+  },
+  {
+    "no": 298,
+    "name": "TNT矢量大炮",
+    "text": "闪击、重甲 1。敌军部署时将其压制。",
+    "rule": {
+      "id": "mc.c298",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 6,
+      "rarity": "elite",
+      "operation": 1,
+      "attack": 4,
+      "health": 6,
+      "traits": [
+        "blitz",
+        "armor"
+      ],
+      "armor": 1,
+      "script": "on enemyDeploy { pin(source); }\n"
+    },
+    "source": {
+      "line": 634,
+      "section": "MC",
+      "entry": "⚠ TNT矢量大炮｜花费 6K｜行动花费 1K｜类型：单位·炮兵｜攻/防 4(圆框)/6｜稀有度：精英（徽章） 〔图6〕",
+      "effect": "闪击，重甲I。敌方单位加入战场时，将其压制。"
+    },
+    "art": "mc-02/15"
+  },
+  {
+    "no": 299,
+    "name": "骷髅骑士",
+    "text": "闪击、奋战、重甲 1。",
+    "rule": {
+      "id": "mc.c299",
+      "faction": "overworld",
+      "kind": "fighter",
+      "cost": 7,
+      "rarity": "special",
+      "operation": 1,
+      "attack": 5,
+      "health": 5,
+      "traits": [
+        "blitz",
+        "doubleStrike",
+        "armor"
+      ],
+      "armor": 1
+    },
+    "source": {
+      "line": 636,
+      "section": "MC",
+      "entry": "⚠ 骷髅骑士｜花费 7K｜行动花费 1K｜类型：单位·战斗机｜攻/防 5(圆框)/5｜稀有度：特殊（2格） 〔图5〕",
+      "effect": "闪击，奋战，重甲I。"
+    },
+    "art": "mc-03/0"
+  },
+  {
+    "no": 300,
+    "name": "洞穴蜘蛛",
+    "text": "闪击。每有一个蜘蛛，手牌费用减 1。部署，手选 +1/+1 或重甲 1。",
+    "rule": {
+      "id": "mc.c300",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 8,
+      "rarity": "elite",
+      "operation": 1,
+      "attack": 6,
+      "health": 7,
+      "traits": [
+        "blitz"
+      ],
+      "script": "on price { var p=value; for u in board { if u.id==\"mc.c284\" { p-=1; } } return max(0,p); }\n",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "毒牙 · +1/+1"
+          },
+          "effects": [
+            {
+              "type": "buff",
+              "selector": {
+                "target": "self"
+              },
+              "defense": 1
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "硬壳 · 重甲 1"
+          },
+          "effects": [
+            {
+              "type": "grant",
+              "selector": {
+                "target": "self"
+              },
+              "trait": "armor"
+            }
+          ]
+        }
+      ]
+    },
+    "source": {
+      "line": 638,
+      "section": "MC",
+      "entry": "■ 洞穴蜘蛛｜花费 8K｜行动花费 1K｜类型：单位·步兵｜攻/防 6/7｜稀有度：精英（徽章） 〔图2〕",
+      "effect": "闪击。场上若有蜘蛛，每有1个，获得-1花费。部署：获得+1+1或重甲I。"
+    },
+    "art": "mc-03/1"
+  },
+  {
+    "no": 301,
+    "name": "远古守卫者",
+    "text": "重甲 2。部署和回合结束时总部免疫。亡计，基础防御大于 1 时，洗入 -1/-1 复制。",
+    "rule": {
+      "id": "mc.c301",
+      "faction": "overworld",
+      "kind": "fighter",
+      "cost": 8,
+      "rarity": "elite",
+      "operation": 2,
+      "attack": 4,
+      "health": 8,
+      "traits": [
+        "armor"
+      ],
+      "armor": 2,
+      "script": "on deploy { immune(hq); }\non turnEnd { immune(hq); }\n",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "death"
+          },
+          "effects": [
+            {
+              "type": "shuffleIn",
+              "selector": {
+                "target": "self"
+              },
+              "origin": "self",
+              "adjust": {
+                "attack": -1,
+                "health": -1
+              }
+            }
+          ],
+          "condition": {
+            "test": "measure",
+            "measure": {
+              "metric": "printedHealth"
+            },
+            "compare": "atLeast",
+            "value": 2
+          }
+        }
+      ]
+    },
+    "source": {
+      "line": 640,
+      "section": "MC",
+      "entry": "⚠ 远古守卫者｜花费 8K｜行动花费 2K｜类型：单位·战斗机｜攻/防 4(圆框)/8｜稀有度：精英（徽章） 〔图2〕",
+      "effect": "重甲II。若在场上，友方总部具有免疫。亡计：将1张-1-1复制加入卡组中。"
+    },
+    "adaptation": "以部署和回合结束时刷新免疫替代持续光环。",
+    "art": "mc-03/2"
+  },
+  {
+    "no": 302,
+    "name": "大卫道士",
+    "text": "隐蔽。己方回合开始时若仍隐蔽，对所有敌方目标造成 2 点伤害。",
+    "rule": {
+      "id": "mc.c302",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 8,
+      "rarity": "elite",
+      "operation": 0,
+      "attack": 6,
+      "health": 6,
+      "traits": [
+        "covert"
+      ],
+      "script": "on turnStart when has(self,\"covert\") { blast(enemies,2); damage(enemyHQ,2); }\n"
+    },
+    "source": {
+      "line": 642,
+      "section": "MC",
+      "entry": "⚠ 大卫道士｜花费 8K｜行动花费 0K｜类型：单位·坦克｜攻/防 6/6｜稀有度：精英（徽章） 〔图5〕",
+      "effect": "隐蔽。揭示：每有一回合，对所有敌方目标造成2点伤害。"
+    },
+    "adaptation": "每个隐蔽回合结算一次。",
+    "art": "mc-03/3"
+  },
+  {
+    "no": 303,
+    "name": "娜迦",
+    "text": "冲击、闪击、重甲 2。无法被抑制。",
+    "rule": {
+      "id": "mc.c303",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 10,
+      "rarity": "elite",
+      "operation": 2,
+      "attack": 6,
+      "health": 8,
+      "traits": [
+        "shock",
+        "blitz",
+        "armor"
+      ],
+      "armor": 2,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "passive"
+          },
+          "effects": [
+            {
+              "type": "passive",
+              "selector": {
+                "target": "self"
+              },
+              "passive": "suppressProof"
+            }
+          ]
+        }
+      ]
+    },
+    "source": {
+      "line": 644,
+      "section": "MC",
+      "entry": "■ 娜迦｜花费 10K｜行动花费 2K｜类型：单位·坦克｜攻/防 6/8｜稀有度：精英（徽章） 〔图2〕",
+      "effect": "冲击，闪击，重甲II。无法失去冲击或被抑制。"
+    },
+    "art": "mc-03/4"
+  },
+  {
+    "no": 304,
+    "name": "唤魔者",
+    "text": "闪击、守护、重甲 2。回合结束，召唤一个恼鬼。亡计，获得不死图腾。无法被抑制。",
+    "rule": {
+      "id": "mc.c304",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 10,
+      "rarity": "elite",
+      "operation": 1,
+      "attack": 3,
+      "health": 12,
+      "traits": [
+        "blitz",
+        "guard",
+        "armor"
+      ],
+      "armor": 2,
+      "script": "on turnEnd { summon(me,\"mc.c287\"); }\non death { create(me,\"mc.c316\"); }\n",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "passive"
+          },
+          "effects": [
+            {
+              "type": "passive",
+              "selector": {
+                "target": "self"
+              },
+              "passive": "suppressProof"
+            }
+          ]
+        }
+      ]
+    },
+    "source": {
+      "line": 646,
+      "section": "MC",
+      "entry": "■ 唤魔者｜花费 10K｜行动花费 1K｜类型：单位·步兵｜攻/防 3/12｜稀有度：精英（徽章） 〔图5〕",
+      "effect": "闪击，守护，重甲II。回合结束时，将一张“恼鬼”加入支援阵线，无法被抑制。亡计：将“不死图腾”加入手牌。"
+    },
+    "art": "mc-03/5"
+  },
+  {
+    "no": 305,
+    "name": "监守者",
+    "text": "冲击、闪击、重甲 3。部署，随机消灭另一友军，若没有则弃 1 张牌。每两个己方回合，对所有目标造成 2 点伤害。",
+    "rule": {
+      "id": "mc.c305",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 10,
+      "rarity": "elite",
+      "operation": 4,
+      "attack": 12,
+      "health": 15,
+      "traits": [
+        "shock",
+        "blitz",
+        "armor"
+      ],
+      "armor": 3,
+      "script": "on deploy { if others.empty { discard(me); } else { destroy(pick(others)); } }\non turnStart { add(self,\"回声\",1); if get(self,\"回声\")>=2 { set(self,\"回声\",0); blast(board,2); damage(hq,2); damage(enemyHQ,2); } }\n"
+    },
+    "source": {
+      "line": 648,
+      "section": "MC",
+      "entry": "⚠ 监守者｜花费 10K｜行动花费 4K｜类型：单位·坦克｜攻/防 12/15｜稀有度：精英（徽章） 〔图6〕",
+      "effect": "冲击，闪击，重甲III。部署：消灭一个友方单位或弃一张牌。每2回合，对所有目标造成2点伤害。"
+    },
+    "art": "mc-03/6"
+  },
+  {
+    "no": 306,
+    "name": "暮初恶魂",
+    "text": "闪击、重甲 1。",
+    "rule": {
+      "id": "mc.c306",
+      "faction": "overworld",
+      "kind": "bomber",
+      "cost": 12,
+      "rarity": "elite",
+      "operation": 2,
+      "attack": 8,
+      "health": 10,
+      "traits": [
+        "blitz",
+        "armor"
+      ],
+      "armor": 1
+    },
+    "source": {
+      "line": 650,
+      "section": "MC",
+      "entry": "⚠ 暮初恶魂｜花费 12K｜行动花费 2K｜类型：单位·轰炸机｜攻/防 8(圆框)/10｜稀有度：精英（徽章） 〔图2〕",
+      "effect": "闪击，重甲I。"
+    },
+    "art": "mc-03/7"
+  },
+  {
+    "no": 307,
+    "name": "冰雪女皇",
+    "text": "闪击、重甲 2。攻击闪击单位后，行动费 +1。",
+    "rule": {
+      "id": "mc.c307",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 12,
+      "rarity": "elite",
+      "operation": 2,
+      "attack": 10,
+      "health": 10,
+      "traits": [
+        "blitz",
+        "armor"
+      ],
+      "armor": 2,
+      "script": "on beforeAttack when has(target,\"blitz\") { setOperation(self,self.operation+1); }\n"
+    },
+    "source": {
+      "line": 652,
+      "section": "MC",
+      "entry": "⚠ 冰雪女皇｜花费 12K｜行动花费 2K｜类型：单位·步兵｜攻/防 10/10｜稀有度：精英（徽章） 〔图2〕",
+      "effect": "闪击，重甲II。本单位攻击时，无视攻击距离；对快速单位时，+1行动花费。"
+    },
+    "adaptation": "保留手稿兵种，用闪击识别快速单位。",
+    "art": "mc-03/8"
+  },
+  {
+    "no": 308,
+    "name": "凋灵",
+    "text": "伏击、闪击、重甲 3。攻击后若存活，+1 攻击。亡计，消灭所有单位。",
+    "rule": {
+      "id": "mc.c308",
+      "faction": "overworld",
+      "kind": "bomber",
+      "cost": 12,
+      "rarity": "elite",
+      "operation": 4,
+      "attack": 4,
+      "health": 12,
+      "traits": [
+        "ambush",
+        "blitz",
+        "armor"
+      ],
+      "armor": 3,
+      "script": "on afterAttack { buff(self,1,0); }\n",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "death"
+          },
+          "effects": [
+            {
+              "type": "destroy",
+              "selector": {
+                "target": "all"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "source": {
+      "line": 654,
+      "section": "MC",
+      "entry": "⚠ 凋灵｜花费 12K｜行动花费 4K｜类型：单位·轰炸机｜攻/防 4(圆框)/12｜稀有度：精英（徽章） 〔图5〕",
+      "effect": "伏击，闪击，重甲III。本单位攻击时，若存活，获得+1攻击力。亡计：消灭所有单位。"
+    },
+    "art": "mc-03/9"
+  },
+  {
+    "no": 309,
+    "name": "龙蛋",
+    "text": "伏击、重甲 2。无法被手选。第三个己方回合开始时孵化为末影龙，总部 +5 防御，抑制所有敌军。",
+    "rule": {
+      "id": "mc.c309",
+      "faction": "overworld",
+      "kind": "fighter",
+      "cost": 12,
+      "rarity": "elite",
+      "operation": 6,
+      "attack": 1,
+      "health": 12,
+      "traits": [
+        "ambush",
+        "armor"
+      ],
+      "armor": 2,
+      "script": "on turnStart { add(self,\"孵化\",1); if get(self,\"孵化\")==3 { heal(hq,5); for u in enemies { suppress(u); } convert(self,\"mc.c292\"); } }\n",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "passive"
+          },
+          "effects": [
+            {
+              "type": "passive",
+              "selector": {
+                "target": "self"
+              },
+              "passive": "untargetable"
+            }
+          ]
+        }
+      ]
+    },
+    "source": {
+      "line": 656,
+      "section": "MC",
+      "entry": "⚠ 龙蛋｜花费 12K｜行动花费 6K｜类型：单位·战斗机｜攻/防 1/12｜稀有度：精英（徽章） 〔图6〕",
+      "effect": "烟幕，重甲II，伏击。三回合后升为老兵，无法被指令指向。"
+    },
+    "adaptation": "战斗机不支持烟幕，保留伏击、重甲和无法被手选。",
+    "art": "mc-03/10"
+  },
+  {
+    "no": 310,
+    "name": "误触",
+    "text": "敌方部署单位时，取消该次部署，不触发亡计。",
+    "rule": {
+      "id": "mc.c310",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 1,
+      "rarity": "special",
+      "script": "on enemyPlay when playedKind!=\"order\" { cancel(); }\n"
+    },
+    "source": {
+      "line": 660,
+      "section": "MC",
+      "entry": "⚠ 误触（牌名不确定）｜花费 1K｜类型：反制｜稀有度：特殊（2格） 〔图2〕",
+      "effect": "当敌方单位部署时，消灭单位，无法触发亡计。"
+    },
+    "art": "mc-03/11"
+  },
+  {
+    "no": 311,
+    "name": "烦村",
+    "text": "友方单位遭到攻击时，召唤一个具有伏击的 5/5 村民。",
+    "rule": {
+      "id": "mc.c311",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 1,
+      "rarity": "elite",
+      "script": "on enemyAttack when !target.hq { let u=summon(me,\"mc.c268\"); setAttack(u,5); setDefense(u,5); grant(u,\"ambush\"); }\n"
+    },
+    "source": {
+      "line": 662,
+      "section": "MC",
+      "entry": "⚠ 烦村（牌名不确定）｜花费 1K｜类型：反制｜稀有度：精英（徽章） 〔图5〕",
+      "effect": "当友方单位被消灭时，将一个5/5村民加入战场，并获得伏击。"
+    },
+    "adaptation": "反制窗口在接战前，提前派出援军。",
+    "art": "mc-03/12"
+  },
+  {
+    "no": 312,
+    "name": "陷阱",
+    "text": "敌方使用指令时，反制它并对敌方总部造成 3 点伤害。",
+    "rule": {
+      "id": "mc.c312",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "special",
+      "script": "on enemyPlay when playedKind==\"order\" { cancel(); damage(enemyHQ,3); }\n"
+    },
+    "source": {
+      "line": 664,
+      "section": "MC",
+      "entry": "■ 陷阱｜花费 2K｜类型：反制｜稀有度：特殊（2格） 〔图2,6〕",
+      "effect": "敌方指令改由敌方承担。"
+    },
+    "adaptation": "反弹使用固定伤害，不重放敌方指令。",
+    "art": "mc-03/13"
+  },
+  {
+    "no": 313,
+    "name": "盾牌",
+    "text": "总部即将受到超过 1 点伤害时，将其转给敌方总部。",
+    "rule": {
+      "id": "mc.c313",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on beforeHqHurt when value>1 { redirect(); }\n"
+    },
+    "source": {
+      "line": 666,
+      "section": "MC",
+      "entry": "■ 盾牌｜花费 3K｜类型：反制｜稀有度：限定（3格） 〔图2,6〕",
+      "effect": "本回合，友方总部受到的伤害最多为1。"
+    },
+    "adaptation": "总部伤害窗口允许重定向一次。",
+    "art": "mc-03/14"
+  },
+  {
+    "no": 314,
+    "name": "红石机关",
+    "text": "敌军进入前线时，消灭敌方支援线单位。",
+    "rule": {
+      "id": "mc.c314",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 4,
+      "rarity": "elite",
+      "script": "on enemyMarch { for u in enemies { if !u.front { destroy(u); } } }\n"
+    },
+    "source": {
+      "line": 668,
+      "section": "MC",
+      "entry": "■ 红石机关｜花费 4K｜类型：反制｜稀有度：精英（徽章） 〔图2〕",
+      "effect": "若敌方占领前线，消灭敌方支援阵线所有单位。"
+    },
+    "art": "mc-03/15"
+  },
+  {
+    "no": 315,
+    "name": "伏击",
+    "text": "敌方部署单位时，反制该次部署并压制其他敌军。",
+    "rule": {
+      "id": "mc.c315",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 5,
+      "rarity": "elite",
+      "script": "on enemyPlay when playedKind!=\"order\" { cancel(); for u in enemies { pin(u); } }\n"
+    },
+    "source": {
+      "line": 670,
+      "section": "MC",
+      "entry": "⚠ 伏击类反制（牌名看不清）｜花费 5K｜类型：反制｜稀有度：精英（徽章） 〔图6〕",
+      "effect": "敌方单位部署时，将其压制；回合结束时，抑制敌方所有单位。"
+    },
+    "adaptation": "手稿名不清，按部署前的反制窗口结算。",
+    "art": "mc-04/0"
+  },
+  {
+    "no": 316,
+    "name": "不死图腾",
+    "text": "总部即将受到致命伤害时，将伤害转给敌方总部，己方防御设为 10。",
+    "rule": {
+      "id": "mc.c316",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 6,
+      "rarity": "elite",
+      "script": "on beforeHqHurt when value>=hq.defense { redirect(); setDefense(hq,10); }\n"
+    },
+    "source": {
+      "line": 672,
+      "section": "MC",
+      "entry": "■ 不死图腾｜花费 6K｜类型：反制｜稀有度：精英（徽章） 〔图2〕",
+      "effect": "若友方总部受到致命伤害，改由敌方总部承担，将友方总部防御力设为10点。"
+    },
+    "art": "mc-04/1"
+  },
+  {
+    "no": 317,
+    "name": "龙息",
+    "text": "对一个敌方目标造成 2 点伤害。",
+    "rule": {
+      "id": "mc.c317",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 0,
+      "rarity": "standard",
+      "token": true,
+      "script": "target enemyAll;\non deploy { damage(target,2); }\n"
+    },
+    "source": {
+      "line": 676,
+      "section": "MC",
+      "entry": "■ 龙息｜花费 0K｜类型：指令｜稀有度：无标记/看不到 〔图2〕",
+      "effect": "对一个敌方目标造成2点伤害。"
+    },
+    "art": "mc-04/2"
+  },
+  {
+    "no": 318,
+    "name": "金胡萝卜",
+    "text": "友军获得重甲 1。若此前使用过金胡萝卜，改为重甲 2。",
+    "rule": {
+      "id": "mc.c318",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "special",
+      "script": "on deploy { var n=1; if get(me,\"胡萝卜\")>0 { n=2; } for u in allies { grant(u,\"armor\",n); } add(me,\"胡萝卜\",1); }\n"
+    },
+    "source": {
+      "line": 678,
+      "section": "MC",
+      "entry": "■ 金胡萝卜｜花费 1K｜类型：指令｜稀有度：特殊（2格） 〔图5〕",
+      "effect": "使所有友方单位获得+1重甲；若已使用过，额外+1重甲。"
+    },
+    "art": "mc-04/3"
+  },
+  {
+    "no": 319,
+    "name": "Error",
+    "text": "随机压制一个敌军，己方总部受到 2 点伤害，抽 2 张牌。",
+    "rule": {
+      "id": "mc.c319",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { pin(pick(enemies)); damage(hq,2); draw(me,2); }\n"
+    },
+    "source": {
+      "line": 680,
+      "section": "MC",
+      "entry": "■ Error｜花费 2K｜类型：指令｜稀有度：无标记/看不到 〔图2〕",
+      "effect": "抽取：使用。压制一个单位，对友方总部造成2点伤害，抽2张牌。"
+    },
+    "adaptation": "客户端不能在抽取时自动打出指令，保留 2 费手动使用。",
+    "art": "mc-04/4"
+  },
+  {
+    "no": 320,
+    "name": "机械动力",
+    "text": "友军行动费归零。",
+    "rule": {
+      "id": "mc.c320",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "elite",
+      "script": "on deploy { for u in allies { setOperation(u,0); } }\n"
+    },
+    "source": {
+      "line": 682,
+      "section": "MC",
+      "entry": "■ 机械动力｜花费 2K｜类型：指令｜稀有度：精英（徽章） 〔图5〕",
+      "effect": "使友方所有单位的行动花费设为0。"
+    },
+    "art": "mc-04/5"
+  },
+  {
+    "no": 321,
+    "name": "红石科技",
+    "text": "获得 2 个指挥点槽。",
+    "rule": {
+      "id": "mc.c321",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "special",
+      "script": "on deploy { slots(me,2); }\n"
+    },
+    "source": {
+      "line": 684,
+      "section": "MC",
+      "entry": "■ 红石科技｜花费 2K｜类型：指令｜稀有度：特殊（2格） 〔图6〕",
+      "effect": "获得2个指挥点槽。"
+    },
+    "art": "mc-04/6"
+  },
+  {
+    "no": 322,
+    "name": "饥饿",
+    "text": "将所有单位的行动费设为 6。",
+    "rule": {
+      "id": "mc.c322",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "special",
+      "script": "on deploy { for u in board { setOperation(u,6); } }\n"
+    },
+    "source": {
+      "line": 686,
+      "section": "MC",
+      "entry": "■ 饥饿｜花费 2K｜类型：指令｜稀有度：特殊（2格） 〔图6〕",
+      "effect": "使所有单位行动花费为6。"
+    },
+    "art": "mc-04/7"
+  },
+  {
+    "no": 323,
+    "name": "牛奶",
+    "text": "抑制所有敌军。",
+    "rule": {
+      "id": "mc.c323",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "special",
+      "script": "on deploy { for u in enemies { suppress(u); } }\n"
+    },
+    "source": {
+      "line": 688,
+      "section": "MC",
+      "entry": "■ 牛奶｜花费 3K｜类型：指令｜稀有度：特殊（2格） 〔图2〕",
+      "effect": "抑制所有敌方单位。"
+    },
+    "art": "mc-04/8"
+  },
+  {
+    "no": 324,
+    "name": "金苹果",
+    "text": "友方总部 +8 防御，抽 1 张牌。",
+    "rule": {
+      "id": "mc.c324",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "special",
+      "script": "on deploy { heal(hq,8); draw(me,1); }\n"
+    },
+    "source": {
+      "line": 690,
+      "section": "MC",
+      "entry": "■ 金苹果｜花费 3K｜类型：指令｜稀有度：特殊（2格） 〔图2〕",
+      "effect": "使友方总部+8防御力，抽一张牌。"
+    },
+    "art": "mc-04/9"
+  },
+  {
+    "no": 325,
+    "name": "末影珍珠",
+    "text": "移除一个单位。",
+    "rule": {
+      "id": "mc.c325",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "erase",
+              "selector": {
+                "target": "manual"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "source": {
+      "line": 692,
+      "section": "MC",
+      "entry": "■ 末影珍珠｜花费 3K｜类型：指令｜稀有度：限定（3格） 〔图2〕",
+      "effect": "移除一个单位。"
+    },
+    "art": "mc-04/10"
+  },
+  {
+    "no": 326,
+    "name": "红石初级研发",
+    "text": "抉择，获得TNT或红石拓展研发。",
+    "rule": {
+      "id": "mc.c326",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "elite",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "TNT"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.c357"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "红石拓展研发"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.c358"
+            }
+          ]
+        }
+      ]
+    },
+    "source": {
+      "line": 694,
+      "section": "MC",
+      "entry": "■ 红石初级研发｜花费 3K｜类型：指令｜稀有度：精英（徽章） 〔图5〕",
+      "effect": "抉择：将“TNT”或“红石拓展研发”加入手牌。"
+    },
+    "art": "mc-04/11"
+  },
+  {
+    "no": 327,
+    "name": "Kill @r",
+    "text": "随机消灭一个敌军，抽 1 张牌。",
+    "rule": {
+      "id": "mc.c327",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "elite",
+      "script": "on deploy { destroy(pick(enemies)); draw(me,1); }\n"
+    },
+    "source": {
+      "line": 696,
+      "section": "MC",
+      "entry": "⚠ Kill @r｜花费 4K｜类型：指令｜稀有度：精英（徽章） 〔图2〕",
+      "effect": "消灭随机敌方单位，抽1张牌。"
+    },
+    "art": "mc-04/12"
+  },
+  {
+    "no": 328,
+    "name": "闪电苦力怕",
+    "text": "消灭一个敌军。",
+    "rule": {
+      "id": "mc.c328",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "special",
+      "script": "target enemy;\non deploy { destroy(target); }\n"
+    },
+    "source": {
+      "line": 698,
+      "section": "MC",
+      "entry": "■ 闪电苦力怕｜花费 4K｜类型：指令｜稀有度：特殊（2格） 〔图2〕",
+      "effect": "消灭一个敌方单位。"
+    },
+    "art": "mc-04/13"
+  },
+  {
+    "no": 329,
+    "name": "NOTCH",
+    "text": "获得 4 个指挥点槽。",
+    "rule": {
+      "id": "mc.c329",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "elite",
+      "script": "on deploy { slots(me,4); }\n"
+    },
+    "source": {
+      "line": 700,
+      "section": "MC",
+      "entry": "■ NOTCH｜花费 4K｜类型：指令｜稀有度：精英（徽章） 〔图2〕",
+      "effect": "获得4个指挥点槽。"
+    },
+    "art": "mc-04/14"
+  },
+  {
+    "no": 330,
+    "name": "鞘翅",
+    "text": "使一个友军获得闪击和一次立即行动，行动费归零。",
+    "rule": {
+      "id": "mc.c330",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "elite",
+      "script": "target ally;\non deploy { grant(target,\"blitz\"); ready(target); setOperation(target,0); }\n"
+    },
+    "source": {
+      "line": 702,
+      "section": "MC",
+      "entry": "■ 鞘翅｜花费 4K｜类型：指令｜稀有度：精英（徽章） 〔图5〕",
+      "effect": "使一个单位无视攻击距离。"
+    },
+    "adaptation": "不能对单个兵种解除射程限制，改为免费机动。",
+    "art": "mc-04/15"
+  },
+  {
+    "no": 331,
+    "name": "附魔台",
+    "text": "一个单位 +3/+3。若支付后剩余至少 6 指挥点，全场再 +3/+3。",
+    "rule": {
+      "id": "mc.c331",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "elite",
+      "script": "target unit;\non deploy { buff(target,3,3); if me.credits>=6 { for u in board { buff(u,3,3); } } }\n"
+    },
+    "source": {
+      "line": 704,
+      "section": "MC",
+      "entry": "■ 附魔台｜花费 4K｜类型：指令｜稀有度：精英（徽章） 〔图6〕",
+      "effect": "使一个单位+3+3；若剩余指挥点不小于6，使所有单位+3+3。"
+    },
+    "art": "mc-05/0"
+  },
+  {
+    "no": 332,
+    "name": "命令方块",
+    "text": "消灭一个敌军。",
+    "rule": {
+      "id": "mc.c332",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "elite",
+      "script": "target enemy;\non deploy { destroy(target); }\n"
+    },
+    "source": {
+      "line": 706,
+      "section": "MC",
+      "entry": "■ 命令方块｜花费 5K｜类型：指令｜稀有度：精英（徽章） 〔图5〕",
+      "effect": "消灭一个敌方单位。"
+    },
+    "art": "mc-05/1"
+  },
+  {
+    "no": 333,
+    "name": "暮色森林",
+    "text": "从娜迦、暮初恶魂和冰雪女皇中选 1 张入手，另 2 张洗入牌库。",
+    "rule": {
+      "id": "mc.c333",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "elite",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "娜迦"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.c303"
+            },
+            {
+              "type": "shuffleIn",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.c306"
+            },
+            {
+              "type": "shuffleIn",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.c307"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "暮初恶魂"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.c306"
+            },
+            {
+              "type": "shuffleIn",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.c303"
+            },
+            {
+              "type": "shuffleIn",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.c307"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "冰雪女皇"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.c307"
+            },
+            {
+              "type": "shuffleIn",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.c303"
+            },
+            {
+              "type": "shuffleIn",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.c306"
+            }
+          ]
+        }
+      ]
+    },
+    "source": {
+      "line": 708,
+      "section": "MC",
+      "entry": "⚠ 暮色森林｜花费 5K｜类型：指令｜稀有度：精英（徽章） 〔图5〕",
+      "effect": "选择并开发3张暮色森林单位，一张加入手牌，2张洗入卡组。"
+    },
+    "art": "mc-05/2"
+  },
+  {
+    "no": 334,
+    "name": "残骸裹身",
+    "text": "所有友方目标 +5 防御。",
+    "rule": {
+      "id": "mc.c334",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "elite",
+      "script": "on deploy { heal(hq,5); for u in allies { heal(u,5); } }\n"
+    },
+    "source": {
+      "line": 710,
+      "section": "MC",
+      "entry": "⚠ 残骸裹身｜花费 5K｜类型：指令｜稀有度：精英（徽章） 〔图6〕",
+      "effect": "使友方所有目标+5防御力。"
+    },
+    "art": "mc-05/3"
+  },
+  {
+    "no": 335,
+    "name": "重启",
+    "text": "双方总部防御设为 10。",
+    "rule": {
+      "id": "mc.c335",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "elite",
+      "script": "on deploy { setDefense(hq,10); setDefense(enemyHQ,10); }\n"
+    },
+    "source": {
+      "line": 712,
+      "section": "MC",
+      "entry": "■ 重启｜花费 5K｜类型：指令｜稀有度：精英（徽章） 〔图6〕",
+      "effect": "使双方总部血量设为10。"
+    },
+    "art": "mc-05/4"
+  },
+  {
+    "no": 336,
+    "name": "匠魂",
+    "text": "所有友军 +3/+3。",
+    "rule": {
+      "id": "mc.c336",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "elite",
+      "script": "on deploy { for u in allies { buff(u,3,3); } }\n"
+    },
+    "source": {
+      "line": 714,
+      "section": "MC",
+      "entry": "■ 匠魂｜花费 6K｜类型：指令｜稀有度：精英（徽章） 〔图2〕",
+      "effect": "使所有友方单位+3+3。"
+    },
+    "art": "mc-05/5"
+  },
+  {
+    "no": 337,
+    "name": "曝光",
+    "text": "使一个友军失去隐蔽并 +2/+3。随机压制一个敌军。",
+    "rule": {
+      "id": "mc.c337",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "elite",
+      "script": "target ally;\non deploy { remove(target,\"covert\"); buff(target,2,3); pin(pick(enemies)); }\n"
+    },
+    "source": {
+      "line": 716,
+      "section": "MC",
+      "entry": "■ 曝光｜花费 6K｜类型：指令｜稀有度：精英（徽章） 〔图2〕",
+      "effect": "使一个隐蔽单位揭示；若为敌方，反制其揭示；若为友方，使其+2+3。"
+    },
+    "adaptation": "隐蔽敌军不可手选。",
+    "art": "mc-05/6"
+  },
+  {
+    "no": 338,
+    "name": "防爆墙",
+    "text": "总部 +15 防御。",
+    "rule": {
+      "id": "mc.c338",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on deploy { heal(hq,15); }\n"
+    },
+    "source": {
+      "line": 718,
+      "section": "MC",
+      "entry": "■ 防爆墙｜花费 6K｜类型：指令｜稀有度：特殊（2格） 〔图2〕",
+      "effect": "使友方总部+15防御力。"
+    },
+    "art": "mc-05/7"
+  },
+  {
+    "no": 339,
+    "name": "凋零",
+    "text": "所有敌军获得凋零，每个己方回合开始和结束时 -2/-2。",
+    "rule": {
+      "id": "mc.c339",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "elite",
+      "script": "on deploy { for u in enemies { grant(u,\"frostDecay\"); } }\n"
+    },
+    "source": {
+      "line": 720,
+      "section": "MC",
+      "entry": "⚠ 凋零｜花费 6K｜类型：指令｜稀有度：精英（徽章） 〔图5〕",
+      "effect": "使所有敌方单位获得：回合开始和回合结束时，-2-2。"
+    },
+    "art": "mc-05/8"
+  },
+  {
+    "no": 340,
+    "name": "矿洞",
+    "text": "召唤僵尸、小白 · 三杀和末影人，优先进前线。",
+    "rule": {
+      "id": "mc.c340",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 7,
+      "rarity": "elite",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "reinforce",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.c270",
+              "destination": "frontFirst"
+            },
+            {
+              "type": "reinforce",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.c273",
+              "destination": "frontFirst"
+            },
+            {
+              "type": "reinforce",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.c279",
+              "destination": "frontFirst"
+            }
+          ]
+        }
+      ]
+    },
+    "source": {
+      "line": 722,
+      "section": "MC",
+      "entry": "■ 矿洞｜花费 7K｜类型：指令｜稀有度：精英（徽章） 〔图5〕",
+      "effect": "将“僵尸”“小白”“末影人”加入战场，若可能，加入前线。"
+    },
+    "art": "mc-05/9"
+  },
+  {
+    "no": 341,
+    "name": "等价交换",
+    "text": "移除己方牌库顶 10 张牌，敌方随机弃 5 张牌。",
+    "rule": {
+      "id": "mc.c341",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 8,
+      "rarity": "elite",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "discard",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 9,
+              "zone": "deck"
+            },
+            {
+              "type": "discard",
+              "selector": {
+                "target": "self"
+              },
+              "zone": "deck"
+            },
+            {
+              "type": "discard",
+              "selector": {
+                "target": "self",
+                "side": "enemy"
+              },
+              "amount": 5
+            }
+          ]
+        }
+      ]
+    },
+    "source": {
+      "line": 724,
+      "section": "MC",
+      "entry": "■ 等价交换｜花费 8K｜类型：指令｜稀有度：精英（徽章） 〔图2〕",
+      "effect": "从卡组顶移除10张牌，敌方弃掉5张手牌。"
+    },
+    "art": "mc-05/10"
+  },
+  {
+    "no": 342,
+    "name": "Error 404",
+    "text": "将 4 张 Error 洗入敌方牌库，友方总部 +4 防御。",
+    "rule": {
+      "id": "mc.c342",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 8,
+      "rarity": "special",
+      "script": "on deploy { repeat 4 { shuffleIn(foe,\"mc.c319\"); } heal(hq,4); }\n"
+    },
+    "source": {
+      "line": 726,
+      "section": "MC",
+      "entry": "■ Error 404｜花费 8K｜类型：指令｜稀有度：无标记/看不到 〔图2〕",
+      "effect": "向敌方卡组中加入4张“Error”，友方总部+4防御力。"
+    },
+    "art": "mc-05/11"
+  },
+  {
+    "no": 343,
+    "name": "远程折跃",
+    "text": "将一个友军的 +2/+3 复制投入战场，优先前线。",
+    "rule": {
+      "id": "mc.c343",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 8,
+      "rarity": "elite",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "select",
+              "selector": {
+                "target": "manual",
+                "side": "ally"
+              }
+            },
+            {
+              "type": "reinforce",
+              "selector": {
+                "target": "self"
+              },
+              "origin": "chosen",
+              "destination": "frontFirst",
+              "adjust": {
+                "attack": 2,
+                "health": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "source": {
+      "line": 728,
+      "section": "MC",
+      "entry": "⚠ 远程折跃｜花费 8K｜类型：指令｜稀有度：精英（徽章） 〔图2〕",
+      "effect": "选择一张手牌并加入前线，否则消灭前线所有单位，并使其获得+2+3，无法被抑制或撤退。"
+    },
+    "adaptation": "以手选场上单位复制替代从手牌部署。",
+    "art": "mc-05/12"
+  },
+  {
+    "no": 344,
+    "name": "终末之战",
+    "text": "消灭所有单位，抽 1 张牌。",
+    "rule": {
+      "id": "mc.c344",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 9,
+      "rarity": "elite",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "destroy",
+              "selector": {
+                "target": "all"
+              }
+            },
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "source": {
+      "line": 730,
+      "section": "MC",
+      "entry": "⚠ 终末之战｜花费 9K｜类型：指令｜稀有度：精英（徽章） 〔图6〕",
+      "effect": "消灭所有单位，抽1张牌。"
+    },
+    "art": "mc-05/13"
+  },
+  {
+    "no": 345,
+    "name": "创造模式",
+    "text": "总部获得免疫，接下来三次己方回合结束时刷新。",
+    "rule": {
+      "id": "mc.c345",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 9,
+      "rarity": "elite",
+      "script": "on deploy { immune(hq); set(me,\"创造\",3); }\n"
+    },
+    "source": {
+      "line": 732,
+      "section": "MC",
+      "entry": "■ 创造模式｜花费 9K｜类型：指令｜稀有度：精英（徽章） 〔图6〕",
+      "effect": "接下来三回合，友方总部具有免疫。"
+    },
+    "art": "mc-05/14"
+  },
+  {
+    "no": 346,
+    "name": "刷铁机",
+    "text": "召唤两个铁傀儡，获得 +1/+2、行动费减 2 和重甲 1。",
+    "rule": {
+      "id": "mc.c346",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 10,
+      "rarity": "elite",
+      "script": "on deploy { repeat 2 { let u=summon(me,\"mc.c285\"); buff(u,1,2); setOperation(u,max(0,u.operation-2)); grant(u,\"armor\"); } }\n"
+    },
+    "source": {
+      "line": 734,
+      "section": "MC",
+      "entry": "■ 刷铁机｜花费 10K｜类型：指令｜稀有度：精英（徽章） 〔图2〕",
+      "effect": "将2个铁傀儡加入总部两侧，获得+1+2、-2行动花费与重甲I。"
+    },
+    "art": "mc-05/15"
+  },
+  {
+    "no": 347,
+    "name": "NBT",
+    "text": "消灭至多 1 个词条的单位，给牌库中首个单位赋予奋战。",
+    "rule": {
+      "id": "mc.c347",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 10,
+      "rarity": "elite",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "destroy",
+              "selector": {
+                "target": "all",
+                "where": {
+                  "maxTraits": 1
+                }
+              }
+            },
+            {
+              "type": "modifyCards",
+              "selector": {
+                "target": "self"
+              },
+              "zone": "deck",
+              "match": {
+                "family": "unit"
+              },
+              "traits": [
+                "doubleStrike"
+              ],
+              "adjust": {
+                "cost": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "source": {
+      "line": 736,
+      "section": "MC",
+      "entry": "⚠ NBT｜花费 10K｜类型：指令｜稀有度：精英（徽章） 〔图5〕",
+      "effect": "消灭所有对战词条不大于1的单位，使卡组顶的单位获得奋战。"
+    },
+    "art": "mc-06/0"
+  },
+  {
+    "no": 348,
+    "name": "封禁",
+    "text": "对敌方总部造成 8 点伤害，令对手跳过下次抽牌。",
+    "rule": {
+      "id": "mc.c348",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 10,
+      "rarity": "elite",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "damage",
+              "selector": {
+                "target": "enemyHq"
+              },
+              "amount": 8
+            },
+            {
+              "type": "skipDraw",
+              "selector": {
+                "target": "self",
+                "side": "enemy"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "source": {
+      "line": 738,
+      "section": "MC",
+      "entry": "■ 封禁｜花费 10K｜类型：指令｜稀有度：精英（徽章） 〔图6〕",
+      "effect": "对一个总部造成8点伤害，下一回合敌方无法抽牌和部署单位。"
+    },
+    "adaptation": "保留抽牌封禁，客户端不能禁止部署。",
+    "art": "mc-06/1"
+  },
+  {
+    "no": 349,
+    "name": "红石大爆炸",
+    "text": "获得 4 个指挥点槽，抽 3 张牌。",
+    "rule": {
+      "id": "mc.c349",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 10,
+      "rarity": "elite",
+      "script": "on deploy { slots(me,4); draw(me,3); }\n"
+    },
+    "source": {
+      "line": 740,
+      "section": "MC",
+      "entry": "⚠ □□大爆炸（前两字看不清）｜花费 10K｜类型：指令｜稀有度：精英（徽章） 〔图6〕",
+      "effect": "获得4个指挥点槽，抽3张牌。"
+    },
+    "adaptation": "按手稿补为红石大爆炸。",
+    "art": "mc-06/2"
+  },
+  {
+    "no": 350,
+    "name": "VAPE-V4",
+    "text": "所有友方目标 +7 防御，友军再 +1/+1。若有受伤目标，额外 +1/+1。",
+    "rule": {
+      "id": "mc.c350",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 15,
+      "rarity": "elite",
+      "script": "on deploy { var n=1; for u in allies { if u.wounded { n=2; } } if hq.wounded { n=2; } heal(hq,7); for u in allies { buff(u,n,7+n); } }\n"
+    },
+    "source": {
+      "line": 742,
+      "section": "MC",
+      "entry": "■ VAPE-V4｜花费 15K｜类型：指令｜稀有度：精英（徽章） 〔图5〕",
+      "effect": "使所有友方目标+7防御力，并获得一次+1+1；若有目标因此修复，再次获得+1+1。"
+    },
+    "art": "mc-06/3"
+  },
+  {
+    "no": 355,
+    "name": "附魔金苹果",
+    "text": "完全修复所有友方目标并使其免疫。若无需修复，总部额外 +15 防御。",
+    "rule": {
+      "id": "mc.c355",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 0,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { var bonus=15; if hq.wounded { bonus=0; } for u in allies { if u.wounded { bonus=0; } heal(u,max(0,u.maxDefense-u.defense)); immune(u); } heal(hq,max(0,hq.maxDefense-hq.defense)+bonus); immune(hq); }\n"
+    },
+    "source": {
+      "line": 764,
+      "section": "衍生牌",
+      "entry": "■ 附魔金苹果｜花费 0K｜类型：指令｜稀有度：无标记/看不到 〔图2〕",
+      "effect": "完全修复友方所有目标，并均获得一回合免疫。若无受伤目标，友方总部+15防御力。"
+    },
+    "art": "mc-06/4"
+  },
+  {
+    "no": 356,
+    "name": "凋灵风暴",
+    "text": "消灭所有敌军。每消灭一个，敌方总部受到 2 伤害，友方总部 +2 防御。敌方弃 1 张牌。",
+    "rule": {
+      "id": "mc.c356",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 0,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { let n=enemies.length; for u in enemies { destroy(u); } damage(enemyHQ,2*n); heal(hq,2*n); discard(foe); }\n"
+    },
+    "source": {
+      "line": 766,
+      "section": "衍生牌",
+      "entry": "■ 凋灵风暴｜花费 0K｜类型：指令｜稀有度：无标记/看不到 〔图2〕",
+      "effect": "消灭所有敌方单位，每有1个，对敌方总部造成2点伤害，友方总部+2防御力。敌方弃1张牌。"
+    },
+    "art": "mc-06/5"
+  },
+  {
+    "no": 357,
+    "name": "TNT",
+    "text": "抉择，随机消灭一个敌军并抽 1 张牌，或获得 3 点槽并对所有目标造成 1 点伤害。",
+    "rule": {
+      "id": "mc.c357",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 0,
+      "rarity": "standard",
+      "token": true,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "爆破"
+          },
+          "effects": [
+            {
+              "type": "destroy",
+              "selector": {
+                "target": "randomEnemy"
+              }
+            },
+            {
+              "type": "draw",
+              "selector": {
+                "target": "self"
+              }
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "扩容"
+          },
+          "effects": [
+            {
+              "type": "capacity",
+              "selector": {
+                "target": "self"
+              },
+              "amount": 3
+            },
+            {
+              "type": "damage",
+              "selector": {
+                "target": "all",
+                "includeHq": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "source": {
+      "line": 768,
+      "section": "衍生牌",
+      "entry": "■ TNT｜花费 0K｜类型：指令｜稀有度：无标记/看不到 〔图2〕",
+      "effect": "消灭一个单位，抽1张牌；或获得3个指挥点槽，对所有目标造成1点伤害。"
+    },
+    "adaptation": "爆破分支随机选择敌军，避免另一路强制选目标。",
+    "art": "mc-06/6"
+  },
+  {
+    "no": 358,
+    "name": "红石拓展研发",
+    "text": "抉择，获得附魔金苹果或红石高级研发。",
+    "rule": {
+      "id": "mc.c358",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "standard",
+      "token": true,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "附魔金苹果"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.c355"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "红石高级研发"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.c359"
+            }
+          ]
+        }
+      ]
+    },
+    "source": {
+      "line": 770,
+      "section": "衍生牌",
+      "entry": "■ 红石拓展研发｜花费 6K｜类型：指令｜稀有度：无标记/看不到 〔图2〕",
+      "effect": "将“附魔金苹果”或“红石高级研发”加入手牌。"
+    },
+    "art": "mc-06/7"
+  },
+  {
+    "no": 359,
+    "name": "红石高级研发",
+    "text": "抉择，获得凋灵风暴或天基屠龙炮。",
+    "rule": {
+      "id": "mc.c359",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 9,
+      "rarity": "standard",
+      "token": true,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "凋灵风暴"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.c356"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "天基屠龙炮"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.c360"
+            }
+          ]
+        }
+      ]
+    },
+    "source": {
+      "line": 772,
+      "section": "衍生牌",
+      "entry": "■ 红石高级研发｜花费 9K｜类型：指令｜稀有度：无标记/看不到 〔图2〕",
+      "effect": "将一张“凋灵风暴”或“天基屠龙炮”加入手牌。"
+    },
+    "art": "mc-06/8"
+  },
+  {
+    "no": 360,
+    "name": "天基屠龙炮",
+    "text": "对敌方总部造成 25 点伤害，敌方随机弃 1 张牌。",
+    "rule": {
+      "id": "mc.c360",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 12,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { damage(enemyHQ,25); discard(foe); }\n"
+    },
+    "source": {
+      "line": 774,
+      "section": "衍生牌",
+      "entry": "■ 天基屠龙炮｜花费 12K｜类型：指令｜稀有度：无标记/看不到 〔图2〕",
+      "effect": "对一个总部造成25点伤害，并弃掉敌方一张花费最高的手牌。"
+    },
+    "adaptation": "无法按敌方手牌的隐藏费用排序。",
+    "art": "mc-06/9"
+  }
+]

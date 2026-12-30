@@ -1,0 +1,80 @@
+[
+  {
+    "id": "mtf",
+    "name": "MTF",
+    "description": "基金会机动特遣队，受工作队指令影响。",
+    "source": ""
+  },
+  {
+    "id": "anomaly",
+    "name": "SCP",
+    "description": "异常实体。与研究、收容及机动特遣队协同。",
+    "source": ""
+  },
+  {
+    "id": "woundPower",
+    "name": "机械之心",
+    "description": "受伤后，增加等同伤害的攻击力。",
+    "source": "on hurt { buff(self,value,0); }"
+  },
+  {
+    "id": "splitAura",
+    "name": "同感",
+    "description": "友军受伤时，本单位 +1/+1。",
+    "source": "on hurt { for u in others { if has(u,\"splitAura\") { buff(u,1,1); } } }"
+  },
+  {
+    "id": "broadcast",
+    "name": "广播",
+    "description": "受伤时，拥有广播的友军 +3/+3。",
+    "source": "on hurt { for u in allies { if has(u,\"broadcast\") { buff(u,3,3); } } }"
+  },
+  {
+    "id": "mechVirus",
+    "name": "机械化",
+    "description": "回合结束时 +1/+1，直至攻击达到感染时的两倍。",
+    "source": "on turnEnd when self.attack<get(self,\"上限\") { buff(self,1,1); }"
+  },
+  {
+    "id": "crystal",
+    "name": "晶变",
+    "description": "回合结束时失去 2 防御。进攻时传播给目标。",
+    "source": "on turnEnd { buff(self,0,-2); }\non beforeAttack when !target.hq { grant(target,\"crystal\"); }\non hurt when source!=none && !source.hq { grant(source,\"crystal\"); }"
+  },
+  {
+    "id": "everFlame",
+    "name": "恒焰",
+    "description": "回合开始时受 1 点伤害，进攻和受伤时传染。",
+    "source": "on turnStart { damage(self,1); }\non beforeAttack { grant(target,\"everFlame\"); }\non hurt when source!=none { grant(source,\"everFlame\"); }"
+  },
+  {
+    "id": "zeroAttack",
+    "name": "安抚",
+    "description": "发动攻击时攻击力归零。",
+    "source": "on beforeAttack { setAttack(self,0); }"
+  },
+  {
+    "id": "refraction",
+    "name": "衍射",
+    "description": "下一次攻击前，随机对一个敌方目标造成等同攻击力的伤害。",
+    "source": "on beforeAttack { remove(self,\"refraction\"); if roll(enemies.length+1)==0 { damage(enemyHQ,self.attack); } else { damage(pick(enemies),self.attack); } }"
+  },
+  {
+    "id": "surge",
+    "name": "神性",
+    "description": "回合结束，使己方总部免疫。",
+    "source": "on turnEnd { immune(hq); }"
+  },
+  {
+    "id": "foilDeath",
+    "name": "降维",
+    "description": "亡计，消灭相邻单位。",
+    "source": "on death { for u in allies { if u.front==self.front && abs(u.slot-self.slot)<=1 { destroy(u); } } }"
+  },
+  {
+    "id": "borrowed",
+    "name": "临时控制",
+    "description": "己方回合结束时，返回当前控制者手牌。",
+    "source": "on turnEnd { recall(self); }"
+  }
+]

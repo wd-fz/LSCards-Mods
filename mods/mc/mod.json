@@ -1,0 +1,19 @@
+{
+  "id": "mc",
+  "title": "MC · 红石纪元",
+  "author": "DeepShawn",
+  "summary": "78 张可组牌，HOME 总部和三套预组。布设红石机关，保护村民，孵化龙蛋。逐级研发，手选凋灵风暴或天基屠龙炮。",
+  "category": "阵营",
+  "license": "AGPL-3.0-only",
+  "screenshots": [
+    "battle.webp",
+    "cards.webp"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "minClient": "1.18.0",
+      "notes": "首发。收录 HOME、83 张 MC 卡牌和 6 张红石衍生牌。包含红石工坊、村庄守望和龙蛋孵化。联机双方需启用相同版本。"
+    }
+  ]
+}
