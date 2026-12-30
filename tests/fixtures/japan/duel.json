@@ -1,0 +1,57 @@
+[
+  {
+    "name": "抵抗联防",
+    "faction": "china",
+    "copies": {
+      "china.militia": 4,
+      "china.northeast": 3,
+      "china.xiangxi": 3,
+      "china.sunan": 2,
+      "china.firstArmy": 2,
+      "china.taiyuan": 2,
+      "china.independent": 3,
+      "china.pk36": 2,
+      "china.supportML": 2,
+      "china.people": 2,
+      "china.yellowRiver": 1,
+      "china.hurrah": 3,
+      "china.volunteer": 2,
+      "china.united": 1,
+      "china.incident": 2,
+      "china.mao": 1,
+      "china.awaken": 3,
+      "china.hero": 1
+    }
+  },
+  {
+    "faction": "japan",
+    "name": "破阵炮群",
+    "copies": {
+      "japan.ki67": 1,
+      "japan.aa98": 2,
+      "japan.henderson": 1,
+      "japan.mortar97": 2,
+      "japan.gun90": 2,
+      "japan.mg": 3,
+      "japan.ki100": 1,
+      "japan.savo": 1,
+      "japan.how4": 1,
+      "japan.dawn": 2,
+      "japan.dummy": 2,
+      "japan.moon": 3,
+      "japan.hoNi": 1,
+      "japan.ki21": 4,
+      "japan.radio": 2,
+      "japan.howitzer": 1,
+      "japan.chiNu": 1,
+      "japan.knee89": 1,
+      "japan.creep": 1,
+      "japan.keNi": 1,
+      "japan.naval": 1,
+      "japan.map": 2,
+      "japan.toryu": 1,
+      "japan.motor": 1,
+      "japan.teKe": 1
+    }
+  }
+]
