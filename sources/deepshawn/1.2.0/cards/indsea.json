@@ -1,0 +1,242 @@
+[
+  {
+    "name": "威尔士亲王号",
+    "text": "使 1 个友军 +3/+3 并获得守护。己方总部 +4 防御。",
+    "ref": "forceZ",
+    "history": "1941 年 12 月，威尔士亲王号与反击号从新加坡出海，遭日机击沉。",
+    "art": "indsea/0",
+    "rule": {
+      "id": "seac.prince",
+      "faction": "seac",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "target ally;\non deploy { buff(target,3,3); grant(target,\"guard\"); heal(hq,4); }\n"
+    }
+  },
+  {
+    "name": "反击号舰炮",
+    "text": "对 1 个敌军造成 5 点伤害，对相邻非隐蔽敌军造成 1 点伤害。",
+    "ref": "forceZ",
+    "history": "反击号参与了英国海军 Z 舰队的马来亚行动。",
+    "art": "indsea/1",
+    "rule": {
+      "id": "seac.repulse",
+      "faction": "seac",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "target enemy;\non deploy { let near=neighbors(target); damage(target,5); blast(near,1); }\n"
+    }
+  },
+  {
+    "name": "光辉号出击",
+    "text": "依次召唤飓风 Mk IIC 和复仇式俯冲轰炸机。",
+    "ref": "fleet",
+    "history": "1944 年，光辉号的舰载机参与对萨邦等地的袭击。",
+    "art": "indsea/2",
+    "rule": {
+      "id": "seac.illustrious",
+      "faction": "seac",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "elite",
+      "script": "on deploy { summon(me,\"seac.hurricane\"); summon(me,\"seac.vengeance\"); }\n"
+    }
+  },
+  {
+    "name": "印度洋护航",
+    "text": "己方总部 +5 防御，抽 1 张牌。",
+    "ref": "ocean",
+    "history": "印度洋航线连接中东、印度、锡兰和澳大利亚。",
+    "art": "indsea/3",
+    "rule": {
+      "id": "seac.convoy",
+      "faction": "seac",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "standard",
+      "script": "on deploy { heal(hq,5); draw(me,1); }\n"
+    }
+  },
+  {
+    "name": "若开侧翼登陆",
+    "text": "召唤 1 个旁遮普机枪组，若有非隐蔽山地友军，另使其获得闪击和 +1/+1。",
+    "ref": "burma",
+    "history": "若开沿岸河口交错，英印部队用登陆艇绕过沿海阵地。",
+    "art": "indsea/4",
+    "rule": {
+      "id": "seac.arakan",
+      "faction": "seac",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { let team=summon(me,\"seac.punjab\"); if count(allies,\"mountain\")>0 { grant(team,\"blitz\"); buff(team,1,1); } }\n"
+    }
+  },
+  {
+    "name": "横渡伊洛瓦底江",
+    "text": "使 1 个友军获得闪击与冲击，行动费归零。",
+    "ref": "meiktila",
+    "history": "为突入密铁拉，英印军利用多个渡场调动日军。",
+    "art": "indsea/5",
+    "rule": {
+      "id": "seac.irrawaddy",
+      "faction": "seac",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { grant(target,\"blitz\"); grant(target,\"shock\"); setOperation(target,0); }\n"
+    }
+  },
+  {
+    "name": "迪马普尔车队",
+    "text": "若有非隐蔽山地友军，补充 2 点指挥点。抽 1 张牌。",
+    "ref": "kohima",
+    "history": "迪马普尔的铁路终点通过山路向科希马和英帕尔供给物资。",
+    "art": "indsea/6",
+    "rule": {
+      "id": "seac.dimapur",
+      "faction": "seac",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { if count(allies,\"mountain\")>0 { credits(me,2); } draw(me,1); }\n"
+    }
+  },
+  {
+    "name": "贝利桥",
+    "text": "增加 1 个空指挥点槽。召唤 1 个孟加拉工兵。",
+    "ref": "army14",
+    "history": "装配式钢桥帮助工兵迅速修复缅甸战场上的公路。",
+    "art": "indsea/7",
+    "rule": {
+      "id": "seac.bailey",
+      "faction": "seac",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "special",
+      "script": "on deploy { slots(me,1); summon(me,\"seac.sapper\"); }\n"
+    }
+  },
+  {
+    "name": "行政区防御圈",
+    "text": "非隐蔽友军各 +2 防御。若敌方控制前线，召唤 1 个丛林救护站。",
+    "ref": "box",
+    "history": "1944 年 2 月，在若开被包围的英印部队依靠空投坚守。",
+    "art": "indsea/8",
+    "rule": {
+      "id": "seac.admin",
+      "faction": "seac",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "special",
+      "script": "on deploy { for u in allies { heal(u,2); } if foe.front { summon(me,\"seac.dressing\"); } }\n"
+    }
+  },
+  {
+    "name": "季风攻势",
+    "text": "对非隐蔽敌军造成 2 点伤害。每有 1 个非隐蔽山地友军，额外造成 1 点，至多额外 2 点。",
+    "ref": "army14",
+    "history": "第十四集团军在雨季仍向前推进，改变了缅甸战场的季节节奏。",
+    "art": "indsea/9",
+    "rule": {
+      "id": "seac.monsoon",
+      "faction": "seac",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "limited",
+      "script": "on deploy { blast(enemies,2+min(2,count(allies,\"mountain\"))); }\n"
+    }
+  },
+  {
+    "name": "仰光港重开",
+    "text": "增加 1 个已填充的指挥点槽。抽 2 张牌。己方总部 +5 防御。",
+    "ref": "dracula",
+    "history": "1945 年 5 月，盟军通过海空行动重返仰光，港口随之恢复使用。",
+    "art": "indsea/10",
+    "rule": {
+      "id": "seac.rangoon",
+      "faction": "seac",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "elite",
+      "script": "on deploy { filledSlots(me,1); draw(me,2); heal(hq,5); }\n"
+    }
+  },
+  {
+    "name": "第十四集团军反攻",
+    "text": "非隐蔽友军各 +2/+2，受伤者再获得闪击和冲击。",
+    "ref": "army14",
+    "history": "斯利姆指挥的第十四集团军从英帕尔反攻至缅甸中部。",
+    "art": "indsea/11",
+    "rule": {
+      "id": "seac.slim",
+      "faction": "seac",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "elite",
+      "script": "on deploy { for u in allies { let weak=u.wounded; buff(u,2,2); if weak { grant(u,\"blitz\"); grant(u,\"shock\"); } } }\n"
+    }
+  },
+  {
+    "name": "泥泞山路",
+    "text": "敌军进入前线时，压制它。",
+    "ref": "imphal",
+    "history": "季风使未铺装道路化为泥浆，给车队行军造成困难。",
+    "art": "indsea/12",
+    "rule": {
+      "id": "seac.mud",
+      "faction": "seac",
+      "kind": "counter",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on enemyMarch { pin(source); }\n"
+    }
+  },
+  {
+    "name": "丛林路障",
+    "text": "敌方步兵或坦克部署时，反制其部署。",
+    "ref": "chindit",
+    "history": "远程突击队在铁路和公路沿线设置路障截断交通。",
+    "art": "indsea/13",
+    "rule": {
+      "id": "seac.block",
+      "faction": "seac",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "limited",
+      "script": "on enemyPlay when playedKind==\"infantry\" || playedKind==\"tank\" { cancel(); }\n"
+    }
+  },
+  {
+    "name": "机场防御网",
+    "text": "总部遭到攻击时，取消攻击，己方总部 +2 防御。",
+    "ref": "imphal",
+    "history": "英帕尔周围的机场直接关系守军能否获得补给。",
+    "art": "indsea/14",
+    "rule": {
+      "id": "seac.cover",
+      "faction": "seac",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "limited",
+      "script": "on enemyAttack when target.hq { cancel(); heal(hq,2); }\n"
+    }
+  },
+  {
+    "name": "截收电讯",
+    "text": "敌方打出指令时，反制该指令并抽 1 张牌。",
+    "ref": "army14",
+    "history": "东南亚战场上，无线电侦听为跟踪敌军调动提供依据。",
+    "art": "indsea/15",
+    "rule": {
+      "id": "seac.radio",
+      "faction": "seac",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "special",
+      "script": "on enemyPlay when playedKind==\"order\" { cancel(); draw(me,1); }\n"
+    }
+  }
+]

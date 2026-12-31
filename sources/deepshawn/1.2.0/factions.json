@@ -1,0 +1,100 @@
+[
+  {
+    "id": "pacific",
+    "name": "美国太平洋军",
+    "color": 5603225,
+    "theme": "先遣队夺取滩头，工兵建设机场，海军指令为舰载机打开航路。",
+    "hq": "pacific.hq"
+  },
+  {
+    "id": "seac",
+    "name": "英印军",
+    "color": 10913105,
+    "theme": "在山口稳住阵地，空投补齐手牌，用炮兵和装甲部队反攻。",
+    "hq": "seac.hq"
+  },
+  {
+    "id": "aif",
+    "name": "澳大利亚",
+    "color": 6783579,
+    "theme": "小队沿山道交替前进，用低费伏击与近距空中支援掩护步兵。",
+    "hq": "aif.hq"
+  },
+  {
+    "id": "fareast",
+    "name": "苏联远东军",
+    "color": 10767682,
+    "theme": "修筑铁路积累点槽，步坦协同越过山地，在同一回合连续推进。",
+    "hq": "fareast.hq"
+  },
+  {
+    "id": "phil",
+    "name": "菲律宾",
+    "color": 5013685,
+    "theme": "用侦察与伏击拖住前线，为重返吕宋的部队保留手牌。",
+    "allyOnly": true
+  },
+  {
+    "id": "knil",
+    "name": "荷属东印度",
+    "color": 12547383,
+    "theme": "利用港口、水上飞机与潜艇争夺补给线。",
+    "allyOnly": true
+  },
+  {
+    "id": "burma",
+    "name": "缅甸",
+    "color": 5539175,
+    "theme": "丛林向导和骡队掩护山地友军，受伤的小队能得到接替。",
+    "allyOnly": true
+  },
+  {
+    "id": "siam",
+    "name": "泰国",
+    "color": 8609425,
+    "theme": "从边境机动和泰国海军到自由泰运动，擅长调动手牌并抢回前线。",
+    "allyOnly": true
+  },
+  {
+    "id": "mongol",
+    "name": "蒙古",
+    "color": 11163976,
+    "theme": "骑兵先行侦察，用低行动费和纵进配合友方战车。",
+    "allyOnly": true
+  },
+  {
+    "id": "korea",
+    "name": "韩国光复军",
+    "color": 5600672,
+    "theme": "在中国训练、转赴印缅，联络和翻译分队提供情报与行动费支援。",
+    "allyOnly": true
+  },
+  {
+    "id": "indochina",
+    "name": "法属印度支那",
+    "color": 6655624,
+    "theme": "以交通哨、地方游击队和航空救援为核心，利用敌方控制前线的时机。",
+    "allyOnly": true
+  },
+  {
+    "id": "nzforce",
+    "name": "新西兰",
+    "color": 5464948,
+    "theme": "依靠太平洋岛屿上的工兵、舰艇与战斗机巩固滩头。",
+    "allyOnly": true
+  },
+  {
+    "id": "levant",
+    "name": "中东司令部",
+    "color": 11505245,
+    "theme": "从哈巴尼亚到叙利亚和黎巴嫩，装甲车与机场守军互相掩护。",
+    "allyOnly": true
+  },
+  {
+    "id": "corridor",
+    "name": "波斯湾勤务部队",
+    "color": 8155736,
+    "theme": "用港口、铁路和组装厂增加点槽，为远征部队输送装备。",
+    "allyOnly": true
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "apEchelon",
+    "name": "跟进",
+    "description": "进入前线时，若已有其他友军在前线，获得 +1/+1。",
+    "source": "on enterFront { for u in others { if u.front { buff(self,1,1); break; } } }"
+  },
+  {
+    "id": "apBeach",
+    "name": "滩头",
+    "description": "进入前线时，若没有其他前线友军，本单位 +1 防御，己方总部 +2 防御。",
+    "source": "on enterFront { var alone=true; for u in others { if u.front { alone=false; } } if alone { heal(self,1); heal(hq,2); } }"
+  },
+  {
+    "id": "apLift",
+    "name": "空投",
+    "description": "部署时，若已有其他友方空军，抽 1 张牌。",
+    "source": "on deploy { for u in others { if u.air { draw(me,1); break; } } }"
+  },
+  {
+    "id": "apRelief",
+    "name": "接替",
+    "description": "部署时，若有其他受伤友军，获得闪击。",
+    "source": "on deploy { for u in others { if u.wounded { grant(self,\"blitz\"); break; } } }"
+  },
+  {
+    "id": "apDrive",
+    "name": "纵进",
+    "description": "进入前线时，若有其他友方坦克，补充 1 点指挥点。",
+    "source": "on enterFront { for u in others { if u.kind==\"tank\" { credits(me,1); break; } } }"
+  }
+]

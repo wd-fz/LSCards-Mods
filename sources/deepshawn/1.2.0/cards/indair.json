@@ -1,0 +1,290 @@
+[
+  {
+    "name": "飓风 Mk IIC",
+    "text": "闪击。",
+    "ref": "raf",
+    "history": "飓风战斗机在东南亚执行截击和对地支援任务。",
+    "art": "indair/0",
+    "rule": {
+      "id": "seac.hurricane",
+      "faction": "seac",
+      "kind": "fighter",
+      "cost": 3,
+      "rarity": "standard",
+      "attack": 3,
+      "health": 3,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "喷火 Mk VIII",
+    "text": "部署，对 1 架随机敌方飞机造成 3 点伤害。",
+    "ref": "raf",
+    "history": "喷火战斗机进驻东北印度机场，参与争夺印缅战场制空权。",
+    "art": "indair/1",
+    "rule": {
+      "id": "seac.spit",
+      "faction": "seac",
+      "kind": "fighter",
+      "cost": 4,
+      "rarity": "special",
+      "attack": 4,
+      "health": 4,
+      "operation": 0,
+      "script": "on deploy { for u in shuffle(enemies) { if u.air { damage(u,3); break; } } }\n"
+    }
+  },
+  {
+    "name": "英印军英俊战士",
+    "text": "击毁时，摧毁敌方 1 个指挥点槽。",
+    "ref": "raf",
+    "history": "英军双发重型战斗机经常沿铁路线攻击运输目标。",
+    "art": "indair/2",
+    "rule": {
+      "id": "seac.beau",
+      "faction": "seac",
+      "kind": "fighter",
+      "cost": 4,
+      "rarity": "limited",
+      "attack": 4,
+      "health": 3,
+      "operation": 1,
+      "script": "on kill { slots(foe,-1); }\n"
+    }
+  },
+  {
+    "name": "布伦海姆 Mk IV",
+    "text": "部署，获得情报 1。",
+    "ref": "singapore",
+    "history": "部分英军轻轰炸机从马来亚和新加坡各机场出击。",
+    "art": "indair/3",
+    "rule": {
+      "id": "seac.blenheim",
+      "faction": "seac",
+      "kind": "bomber",
+      "cost": 3,
+      "rarity": "standard",
+      "attack": 3,
+      "health": 3,
+      "operation": 1,
+      "script": "on deploy { intel(me,1); }\n"
+    }
+  },
+  {
+    "name": "复仇式俯冲轰炸机",
+    "text": "部署，若有山地友军，获得闪击。",
+    "ref": "raf",
+    "history": "复仇式轰炸机为在密林中作战的地面部队提供支援。",
+    "art": "indair/4",
+    "rule": {
+      "id": "seac.vengeance",
+      "faction": "seac",
+      "kind": "bomber",
+      "cost": 4,
+      "rarity": "limited",
+      "attack": 4,
+      "health": 4,
+      "operation": 1,
+      "script": "on deploy { if count(others,\"mountain\")>0 { grant(self,\"blitz\"); } }\n"
+    }
+  },
+  {
+    "name": "蚊式远程突击队",
+    "text": "闪击。部署，压制敌方支援阵线所有非隐蔽单位。",
+    "ref": "raf",
+    "history": "蚊式飞机在战争后期飞抵东南亚战场，执行远程任务。",
+    "art": "indair/5",
+    "rule": {
+      "id": "seac.mosquito",
+      "faction": "seac",
+      "kind": "bomber",
+      "cost": 6,
+      "rarity": "elite",
+      "attack": 5,
+      "health": 4,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ],
+      "script": "on deploy { for u in enemies { if !u.front { pin(u); } } }\n"
+    }
+  },
+  {
+    "name": "达科他运输机",
+    "text": "部署，抽 1 张牌。回合结束时，使 1 个随机山地友军 +1 防御。",
+    "ref": "imphal",
+    "history": "1944 年，运输机在英帕尔与印度后方之间反复往返。",
+    "art": "indair/6",
+    "rule": {
+      "id": "seac.dakota",
+      "faction": "seac",
+      "kind": "bomber",
+      "cost": 3,
+      "rarity": "standard",
+      "attack": 1,
+      "health": 4,
+      "operation": 1,
+      "script": "on deploy { draw(me,1); }\non turnEnd { for u in shuffle(others) { if has(u,\"mountain\") { heal(u,1); break; } } }\n"
+    }
+  },
+  {
+    "name": "莱桑德联络机",
+    "text": "部署，获得情报 2。亡计，己方总部 +2 防御。",
+    "ref": "chindit",
+    "history": "小型联络机能够在狭短场地起降，承担通信与伤员撤运。",
+    "art": "indair/7",
+    "rule": {
+      "id": "seac.lysander",
+      "faction": "seac",
+      "kind": "fighter",
+      "cost": 2,
+      "rarity": "limited",
+      "attack": 1,
+      "health": 3,
+      "operation": 0,
+      "script": "on deploy { intel(me,2); }\non death { heal(hq,2); }\n"
+    }
+  },
+  {
+    "name": "丛林空投",
+    "text": "使 1 个友军 +1/+2。若有非隐蔽友方空军，抽 1 张牌。",
+    "ref": "chindit",
+    "history": "钦迪特部队以预先约定的标志引导运输机空投。",
+    "art": "indair/8",
+    "rule": {
+      "id": "seac.drops",
+      "faction": "seac",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { buff(target,1,2); for u in allies { if u.air { draw(me,1); break; } } }\n"
+    }
+  },
+  {
+    "name": "印度空军第 1 中队",
+    "text": "",
+    "ref": "india",
+    "history": "印度空军第 1 中队曾使用莱桑德和飓风参与缅甸战事。",
+    "art": "indair/9",
+    "rule": {
+      "id": "seac.iaf",
+      "faction": "seac",
+      "kind": "fighter",
+      "cost": 3,
+      "rarity": "special",
+      "attack": 3,
+      "health": 4,
+      "operation": 1,
+      "keywords": {
+        "apLift": 1
+      }
+    }
+  },
+  {
+    "name": "英帕尔空桥",
+    "text": "抽 2 张牌。若有非隐蔽友方空军，己方总部 +4 防御。",
+    "ref": "imphal",
+    "history": "英帕尔陆路被切断后，部队、军需和伤员都通过空运进出。",
+    "art": "indair/10",
+    "rule": {
+      "id": "seac.airbridge",
+      "faction": "seac",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "special",
+      "script": "on deploy { draw(me,2); for u in allies { if u.air { heal(hq,4); break; } } }\n"
+    }
+  },
+  {
+    "name": "百老汇着陆场",
+    "text": "召唤廓尔喀步枪手和孟加拉工兵。",
+    "ref": "chindit",
+    "history": "1944 年 3 月，滑翔机降落在缅北代号百老汇的林间空地。",
+    "art": "indair/11",
+    "rule": {
+      "id": "seac.broadway",
+      "faction": "seac",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "special",
+      "script": "on deploy { summon(me,\"seac.gurkha\"); summon(me,\"seac.sapper\"); }\n"
+    }
+  },
+  {
+    "name": "3.7 英寸山炮",
+    "text": "山地。",
+    "ref": "india",
+    "history": "英印军的山地炮兵可把山炮分成若干驮载部分。",
+    "art": "indair/12",
+    "rule": {
+      "id": "seac.how37",
+      "faction": "seac",
+      "kind": "artillery",
+      "cost": 3,
+      "rarity": "standard",
+      "attack": 3,
+      "health": 2,
+      "operation": 1,
+      "traits": [
+        "mountain"
+      ]
+    }
+  },
+  {
+    "name": "第十四集团军野炮队",
+    "text": "部署，压制 1 个随机敌军。若其受伤，再对其造成 2 点伤害。",
+    "ref": "army14",
+    "history": "25 磅炮为渡河和突破工事提供支援。",
+    "art": "indair/13",
+    "rule": {
+      "id": "seac.pdr25",
+      "faction": "seac",
+      "kind": "artillery",
+      "cost": 4,
+      "rarity": "limited",
+      "attack": 4,
+      "health": 3,
+      "operation": 1,
+      "script": "on deploy { let victim=pick(enemies); pin(victim); if victim.wounded { damage(victim,2); } }\n"
+    }
+  },
+  {
+    "name": "英帕尔防空连",
+    "text": "敌方部署空军时，对其造成 2 点伤害。",
+    "ref": "imphal",
+    "history": "机场防空阵地必须保证满载物资的运输机顺利降落。",
+    "art": "indair/14",
+    "rule": {
+      "id": "seac.bofors",
+      "faction": "seac",
+      "kind": "artillery",
+      "cost": 2,
+      "rarity": "limited",
+      "attack": 2,
+      "health": 2,
+      "operation": 1,
+      "script": "on enemyDeploy when source.air { damage(source,2); }\n"
+    }
+  },
+  {
+    "name": "5.5 英寸中型炮",
+    "text": "部署，若有其他山地友军，获得闪击。",
+    "ref": "army14",
+    "history": "中型炮兵在缅甸战场攻击隐蔽工事与敌方炮位。",
+    "art": "indair/15",
+    "rule": {
+      "id": "seac.medium",
+      "faction": "seac",
+      "kind": "artillery",
+      "cost": 5,
+      "rarity": "special",
+      "attack": 5,
+      "health": 4,
+      "operation": 1,
+      "script": "on deploy { if count(others,\"mountain\")>0 { grant(self,\"blitz\"); } }\n"
+    }
+  }
+]

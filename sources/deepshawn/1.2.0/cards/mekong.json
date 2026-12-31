@@ -1,0 +1,282 @@
+[
+  {
+    "name": "缅甸步枪队",
+    "text": "山地。",
+    "ref": "rifles",
+    "history": "缅甸步枪队的军人熟悉当地语言和丛林地形，曾为钦迪特部队引路。",
+    "art": "mekong/0",
+    "rule": {
+      "id": "burma.rifles",
+      "faction": "burma",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 3,
+      "operation": 1,
+      "traits": [
+        "mountain"
+      ]
+    }
+  },
+  {
+    "name": "克钦侦察队",
+    "text": "伏击。进入前线时，获得情报 2。",
+    "ref": "kachin",
+    "history": "克钦侦察人员为美军战略情报局第 101 支队收集情报。",
+    "art": "mekong/1",
+    "rule": {
+      "id": "burma.kachin",
+      "faction": "burma",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "limited",
+      "attack": 2,
+      "health": 2,
+      "operation": 0,
+      "traits": [
+        "ambush"
+      ],
+      "script": "on enterFront { intel(me,2); }\n"
+    }
+  },
+  {
+    "name": "伊洛瓦底领航员",
+    "text": "",
+    "ref": "burma",
+    "history": "汛期与旱季水位落差大，渡运和补给离不开熟悉河道的船工。",
+    "art": "mekong/2",
+    "rule": {
+      "id": "burma.pilot",
+      "faction": "burma",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "attack": 1,
+      "health": 2,
+      "operation": 0,
+      "keywords": {
+        "apRelief": 1
+      }
+    }
+  },
+  {
+    "name": "山道驮运分队",
+    "text": "山地。部署，使 1 个随机其他山地友军 +2/+1。",
+    "ref": "chindit",
+    "history": "偏离公路后，缅北作战的许多物资只能靠驮畜或人力运送。",
+    "art": "mekong/3",
+    "rule": {
+      "id": "burma.columns",
+      "faction": "burma",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 4,
+      "operation": 1,
+      "traits": [
+        "mountain"
+      ],
+      "script": "on deploy { for u in shuffle(others) { if has(u,\"mountain\") { buff(u,2,1); break; } } }\n"
+    }
+  },
+  {
+    "name": "柚木林象队",
+    "text": "使 1 个友军 +2 防御、行动费归零。若其有山地，抽 1 张牌。",
+    "ref": "burma",
+    "history": "在缅甸，伐木象被用于搬运物资和清理前进道路。",
+    "art": "mekong/4",
+    "rule": {
+      "id": "burma.teak",
+      "faction": "burma",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { heal(target,2); setOperation(target,0); if has(target,\"mountain\") { draw(me,1); } }\n"
+    }
+  },
+  {
+    "name": "山谷电台",
+    "text": "敌方打出指令后手牌仍有至少 2 张时，反制该指令。",
+    "ref": "kachin",
+    "history": "第 101 支队在敌后利用便携式电台保持联络。",
+    "art": "mekong/5",
+    "rule": {
+      "id": "burma.kSignal",
+      "faction": "burma",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "special",
+      "script": "on enemyPlay when playedKind==\"order\" && foe.handSize>=2 { cancel(); }\n"
+    }
+  },
+  {
+    "name": "密支那机场",
+    "text": "抽 1 张牌，召唤缅甸步枪队。若有非隐蔽友方空军，补充 1 点指挥点。",
+    "ref": "ramgarh",
+    "history": "1944 年 5 月，盟军夺取密支那附近机场，随后以空运增援。",
+    "art": "mekong/6",
+    "rule": {
+      "id": "burma.airstrip",
+      "faction": "burma",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "special",
+      "script": "on deploy { draw(me,1); summon(me,\"burma.rifles\"); for u in allies { if u.air { credits(me,1); break; } } }\n"
+    }
+  },
+  {
+    "name": "山谷便桥",
+    "text": "非隐蔽山地友军获得闪击与 +1 攻击。若没有符合条件的友军，抽 1 张牌。",
+    "ref": "burma",
+    "history": "溪流和冲沟使缅北纵队常需反复架设临时便桥。",
+    "art": "mekong/7",
+    "rule": {
+      "id": "burma.footbridge",
+      "faction": "burma",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "limited",
+      "script": "on deploy { if count(allies,\"mountain\")==0 { draw(me,1); } for u in allies { if has(u,\"mountain\") { grant(u,\"blitz\"); buff(u,1,0); } } }\n"
+    }
+  },
+  {
+    "name": "泰国边境步兵",
+    "text": "伏击。",
+    "ref": "frenchthai",
+    "history": "1940 至 1941 年，边境争端演变为泰国与法属印度支那之间的战争。",
+    "art": "mekong/8",
+    "rule": {
+      "id": "siam.border",
+      "faction": "siam",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 1,
+      "operation": 0,
+      "traits": [
+        "ambush"
+      ]
+    }
+  },
+  {
+    "name": "泰军轻战车队",
+    "text": "闪击。",
+    "ref": "frenchthai",
+    "history": "泰军在法泰战争期间向东部边境调集轻型战车。",
+    "art": "mekong/9",
+    "rule": {
+      "id": "siam.light",
+      "faction": "siam",
+      "kind": "tank",
+      "cost": 3,
+      "rarity": "limited",
+      "attack": 3,
+      "health": 3,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "帕亚军骑兵",
+    "text": "",
+    "ref": "thai",
+    "history": "1942 年，泰国帕亚军进入缅甸东部掸邦。",
+    "art": "mekong/10",
+    "rule": {
+      "id": "siam.mounted",
+      "faction": "siam",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 2,
+      "operation": 0,
+      "keywords": {
+        "apEchelon": 1
+      }
+    }
+  },
+  {
+    "name": "霍克 III 双翼机",
+    "text": "部署，若敌方有飞机，本单位 +1/+1。",
+    "ref": "frenchthai",
+    "history": "泰国空军购买了柯蒂斯霍克系列双翼战斗机。",
+    "art": "mekong/11",
+    "rule": {
+      "id": "siam.hawk",
+      "faction": "siam",
+      "kind": "fighter",
+      "cost": 2,
+      "rarity": "limited",
+      "attack": 2,
+      "health": 2,
+      "operation": 0,
+      "script": "on deploy { for u in enemies { if u.air { buff(self,1,1); break; } } }\n"
+    }
+  },
+  {
+    "name": "吞武里号岸防舰",
+    "text": "使 1 个友军获得守护和 +2/+3。",
+    "ref": "chang",
+    "history": "吞武里号参与暹罗湾象岛附近的海战。",
+    "art": "mekong/12",
+    "rule": {
+      "id": "siam.thonburi",
+      "faction": "siam",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "special",
+      "script": "target ally;\non deploy { grant(target,\"guard\"); buff(target,2,3); }\n"
+    }
+  },
+  {
+    "name": "象岛水道",
+    "text": "敌军进入前线时，令其撤退并压制它。",
+    "ref": "chang",
+    "history": "1941 年 1 月，法泰舰艇在象岛邻近水道交战。",
+    "art": "mekong/13",
+    "rule": {
+      "id": "siam.island",
+      "faction": "siam",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "limited",
+      "script": "on enemyMarch { retreat(source); pin(source); }\n"
+    }
+  },
+  {
+    "name": "自由泰联络网",
+    "text": "获得情报 2，抽 1 张牌。若对手手牌多于己方，改为抽 2 张。",
+    "ref": "freeThai",
+    "history": "自由泰运动在战争期间与盟军保持秘密联络。",
+    "art": "mekong/14",
+    "rule": {
+      "id": "siam.series",
+      "faction": "siam",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { intel(me,2); if foe.handSize>me.handSize { draw(me,2); } else { draw(me,1); } }\n"
+    }
+  },
+  {
+    "name": "空降联络员",
+    "text": "召唤泰国边境步兵，获得情报 1。若有非隐蔽友方空军，抽 1 张牌。",
+    "ref": "freeThai",
+    "history": "受训的自由泰成员通过空降等方式返回泰国。",
+    "art": "mekong/15",
+    "rule": {
+      "id": "siam.drop",
+      "faction": "siam",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "special",
+      "script": "on deploy { summon(me,\"siam.border\"); intel(me,1); for u in allies { if u.air { draw(me,1); break; } } }\n"
+    }
+  }
+]

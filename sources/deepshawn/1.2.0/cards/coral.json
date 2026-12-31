@@ -1,0 +1,268 @@
+[
+  {
+    "name": "第 75 中队",
+    "text": "闪击。",
+    "ref": "papua",
+    "history": "皇家澳大利亚空军第 75 中队驾驶小鹰战斗机保卫莫尔兹比港。",
+    "art": "coral/0",
+    "rule": {
+      "id": "aif.kittyhawk",
+      "faction": "aif",
+      "kind": "fighter",
+      "cost": 3,
+      "rarity": "standard",
+      "attack": 3,
+      "health": 3,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "回旋镖校射机",
+    "text": "部署，友方火炮 +2 攻击。若没有火炮，抽 1 张牌。",
+    "ref": "boomer",
+    "history": "回旋镖为澳军寻找丛林中的地面目标，协助引导炮火。",
+    "art": "coral/1",
+    "rule": {
+      "id": "aif.boomerang",
+      "faction": "aif",
+      "kind": "fighter",
+      "cost": 2,
+      "rarity": "limited",
+      "attack": 1,
+      "health": 4,
+      "operation": 0,
+      "script": "on deploy { var n=0; for u in others { if u.kind==\"artillery\" { buff(u,2,0); n=n+1; } } if n==0 { draw(me,1); } }\n"
+    }
+  },
+  {
+    "name": "第 30 中队",
+    "text": "闪击。部署，压制 1 个随机敌方支援阵线单位。",
+    "ref": "bismarck",
+    "history": "澳军英俊战士攻击机在俾斯麦海海战中低空扫射日军船队。",
+    "art": "coral/2",
+    "rule": {
+      "id": "aif.beaufighter",
+      "faction": "aif",
+      "kind": "fighter",
+      "cost": 4,
+      "rarity": "special",
+      "attack": 4,
+      "health": 4,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ],
+      "script": "on deploy { for u in shuffle(enemies) { if !u.front { pin(u); break; } } }\n"
+    }
+  },
+  {
+    "name": "达尔文喷火战斗机",
+    "text": "击毁时，抽 1 张牌。",
+    "ref": "darwin",
+    "history": "1943 年，达尔文的喷火战斗机部队参加澳大利亚北部防空作战。",
+    "art": "coral/3",
+    "rule": {
+      "id": "aif.spit",
+      "faction": "aif",
+      "kind": "fighter",
+      "cost": 5,
+      "rarity": "limited",
+      "attack": 5,
+      "health": 5,
+      "operation": 1,
+      "script": "on kill { draw(me,1); }\n"
+    }
+  },
+  {
+    "name": "黑猫水上机",
+    "text": "烟幕。部署，获得情报 2。亡计，抽 1 张牌。",
+    "ref": "aif",
+    "history": "澳大利亚卡塔利娜水上机在夜间执行远程侦察与布雷。",
+    "art": "coral/4",
+    "rule": {
+      "id": "aif.blackCat",
+      "faction": "aif",
+      "kind": "bomber",
+      "cost": 4,
+      "rarity": "special",
+      "attack": 3,
+      "health": 4,
+      "operation": 1,
+      "traits": [
+        "smoke"
+      ],
+      "script": "on deploy { intel(me,2); }\non death { draw(me,1); }\n"
+    }
+  },
+  {
+    "name": "哈德逊巡逻机",
+    "text": "部署，若有友方山地单位，抽 1 张牌。",
+    "ref": "aif",
+    "history": "哈德逊巡逻机用于澳大利亚周围海域的远程侦察。",
+    "art": "coral/5",
+    "rule": {
+      "id": "aif.hudson",
+      "faction": "aif",
+      "kind": "bomber",
+      "cost": 3,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 4,
+      "operation": 1,
+      "script": "on deploy { if count(others,\"mountain\")>0 { draw(me,1); } }\n"
+    }
+  },
+  {
+    "name": "前进补给点",
+    "text": "抽 1 张牌。非隐蔽山地友军各 +1 防御。",
+    "ref": "kokoda",
+    "history": "补给点把罐头、药品和弹药分装后交给山地运输队。",
+    "art": "coral/6",
+    "rule": {
+      "id": "aif.dump",
+      "faction": "aif",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { draw(me,1); for u in allies { if has(u,\"mountain\") { heal(u,1); } } }\n"
+    }
+  },
+  {
+    "name": "烟标校射",
+    "text": "对 1 个敌军造成 2 点伤害。若有非隐蔽友方空军或火炮，改为 4 点。",
+    "ref": "boomer",
+    "history": "澳军的近距空中支援依赖前方观察员确认目标。",
+    "art": "coral/7",
+    "rule": {
+      "id": "aif.mark",
+      "faction": "aif",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "limited",
+      "script": "target enemy;\non deploy { var n=2; for u in allies { if u.air || u.kind==\"artillery\" { n=4; break; } } damage(target,n); }\n"
+    }
+  },
+  {
+    "name": "澳大利亚号支援",
+    "text": "对非隐蔽敌军造成 2 点伤害。召唤 1 个海滩迫击炮组。",
+    "ref": "borneo",
+    "history": "澳大利亚号重巡洋舰曾为太平洋多次两栖作战提供火力支援。",
+    "art": "coral/8",
+    "rule": {
+      "id": "aif.australia",
+      "faction": "aif",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "elite",
+      "script": "on deploy { blast(enemies,2); summon(me,\"aif.mortar\"); }\n"
+    }
+  },
+  {
+    "name": "巴瑟斯特级护航",
+    "text": "总部遭到攻击时，取消该次攻击，对攻击者造成 2 点伤害。",
+    "ref": "aif",
+    "history": "巴瑟斯特级舰艇承担护航、扫雷和巡逻任务。",
+    "art": "coral/9",
+    "rule": {
+      "id": "aif.bathurst",
+      "faction": "aif",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on enemyAttack when target.hq { cancel(); damage(source,2); }\n"
+    }
+  },
+  {
+    "name": "沿岸小船队",
+    "text": "己方总部 +3 防御。若有前线友军，再抽 1 张牌。",
+    "ref": "papua",
+    "history": "小型船舶在大船无法靠岸的港湾与河口间补给盟军。",
+    "art": "coral/10",
+    "rule": {
+      "id": "aif.luggers",
+      "faction": "aif",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "limited",
+      "script": "on deploy { heal(hq,3); if me.front { draw(me,1); } }\n"
+    }
+  },
+  {
+    "name": "双簧管行动",
+    "text": "依次召唤布纳斯图亚特与欧文冲锋枪队。补充 1 点指挥点。",
+    "ref": "borneo",
+    "history": "1945 年，澳军在婆罗洲的打拉根、文莱湾和巴厘巴板等地登陆。",
+    "art": "coral/11",
+    "rule": {
+      "id": "aif.oboe",
+      "faction": "aif",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "elite",
+      "script": "on deploy { summon(me,\"aif.stuart\"); summon(me,\"aif.owen\"); credits(me,1); }\n"
+    }
+  },
+  {
+    "name": "米尔恩湾反击",
+    "text": "若敌方控制前线，对非隐蔽前线敌军造成 4 点伤害。否则召唤第 75 中队。",
+    "ref": "milne",
+    "history": "盟军在米尔恩湾阻止登陆部队夺取机场并迫使其撤离。",
+    "art": "coral/12",
+    "rule": {
+      "id": "aif.bay",
+      "faction": "aif",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "special",
+      "script": "on deploy { if foe.front { for u in enemies { if u.front { damage(u,4); } } } else { summon(me,\"aif.kittyhawk\"); } }\n"
+    }
+  },
+  {
+    "name": "山口接应",
+    "text": "使 1 个友军 +2/+1。若其有山地，再获得伏击并抽 1 张牌。",
+    "ref": "kokoda",
+    "history": "科科达小径翻越欧文斯坦利山脉，隘口和山肩便于设置阻击阵地。",
+    "art": "coral/13",
+    "rule": {
+      "id": "aif.gap",
+      "faction": "aif",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { buff(target,2,1); if has(target,\"mountain\") { grant(target,\"ambush\"); draw(me,1); } }\n"
+    }
+  },
+  {
+    "name": "达尔文警报",
+    "text": "敌方部署空军时，反制该部署，己方总部 +3 防御。",
+    "ref": "darwin",
+    "history": "1942 年起，达尔文及北部机场多次遭受空袭。",
+    "art": "coral/14",
+    "rule": {
+      "id": "aif.scramble",
+      "faction": "aif",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "special",
+      "script": "on enemyPlay when playedKind==\"fighter\" || playedKind==\"bomber\" { cancel(); heal(hq,3); }\n"
+    }
+  },
+  {
+    "name": "杰维克行动",
+    "text": "敌方打出指令时，反制它并使其失去 1 个指挥点槽。",
+    "ref": "jaywick",
+    "history": "1943 年，突击队员使用折叠舟进入新加坡港。",
+    "art": "coral/15",
+    "rule": {
+      "id": "aif.jaywick",
+      "faction": "aif",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "elite",
+      "script": "on enemyPlay when playedKind==\"order\" { cancel(); slots(foe,-1); }\n"
+    }
+  }
+]

@@ -1,0 +1,291 @@
+[
+  {
+    "name": "蒙古骑兵哨",
+    "text": "闪击。",
+    "ref": "nomonhan",
+    "history": "1939 年，蒙古骑兵在哈拉哈河与边境草原进行巡逻。",
+    "art": "north/0",
+    "rule": {
+      "id": "mongol.horse",
+      "faction": "mongol",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "attack": 1,
+      "health": 2,
+      "operation": 0,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "哈拉哈河侦察队",
+    "text": "进入前线时，获得情报 2。若有友方坦克，再抽 1 张牌。",
+    "ref": "nomonhan",
+    "history": "骑兵侦察队沿河滩和沙丘搜索对方的前哨。",
+    "art": "north/1",
+    "rule": {
+      "id": "mongol.river",
+      "faction": "mongol",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 2,
+      "operation": 0,
+      "script": "on enterFront { intel(me,2); for u in others { if u.kind==\"tank\" { draw(me,1); break; } } }\n"
+    }
+  },
+  {
+    "name": "蒙古第 6 骑兵师",
+    "text": "部署，若有其他友方坦克，抽 1 张牌。",
+    "ref": "nomonhan",
+    "history": "蒙古第 6 骑兵师参加了 1939 年的哈拉哈河作战。",
+    "art": "north/2",
+    "rule": {
+      "id": "mongol.cavalry",
+      "faction": "mongol",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "attack": 3,
+      "health": 4,
+      "operation": 0,
+      "keywords": {
+        "apDrive": 1
+      },
+      "script": "on deploy { for u in others { if u.kind==\"tank\" { draw(me,1); break; } } }\n"
+    }
+  },
+  {
+    "name": "草原炮兵分队",
+    "text": "部署，若有前线友军，对 1 个随机敌军造成 2 点伤害。",
+    "ref": "nomonhan",
+    "history": "苏蒙部队在哈拉哈河两岸配置火炮支援地面兵力。",
+    "art": "north/3",
+    "rule": {
+      "id": "mongol.artillery",
+      "faction": "mongol",
+      "kind": "artillery",
+      "cost": 3,
+      "rarity": "limited",
+      "attack": 3,
+      "health": 2,
+      "operation": 1,
+      "script": "on deploy { if me.front { damage(pick(enemies),2); } }\n"
+    }
+  },
+  {
+    "name": "骑兵机械化群",
+    "text": "闪击。",
+    "ref": "mongolia",
+    "history": "1945 年，苏蒙骑兵机械化群越过戈壁进入内蒙古。",
+    "art": "north/4",
+    "rule": {
+      "id": "mongol.column",
+      "faction": "mongol",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "special",
+      "attack": 4,
+      "health": 5,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "apDrive": 1
+      }
+    }
+  },
+  {
+    "name": "戈壁水站",
+    "text": "使 1 个友军 +2 防御。若其行动费为 0，抽 1 张牌。",
+    "ref": "mongolia",
+    "history": "1945 年的沙漠行军需要储水点和连续的汽车运输。",
+    "art": "north/5",
+    "rule": {
+      "id": "mongol.water",
+      "faction": "mongol",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { heal(target,2); if target.operation==0 { draw(me,1); } }\n"
+    }
+  },
+  {
+    "name": "草原渡口",
+    "text": "敌军进入前线时，压制它，召唤蒙古骑兵哨。",
+    "ref": "nomonhan",
+    "history": "开阔草原上的河流渡点是双方反复争夺的通道。",
+    "art": "north/6",
+    "rule": {
+      "id": "mongol.ford",
+      "faction": "mongol",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "limited",
+      "script": "on enemyMarch { pin(source); summon(me,\"mongol.horse\"); }\n"
+    }
+  },
+  {
+    "name": "穿越戈壁",
+    "text": "召唤蒙古第 6 骑兵师，若有非隐蔽友方坦克，使该骑兵师获得闪击。",
+    "ref": "mongolia",
+    "history": "骑兵和机械化纵队在 1945 年 8 月从蒙古境内向南推进。",
+    "art": "north/7",
+    "rule": {
+      "id": "mongol.gobi",
+      "faction": "mongol",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "special",
+      "script": "on deploy { let troop=summon(me,\"mongol.cavalry\"); for u in allies { if u.kind==\"tank\" { grant(troop,\"blitz\"); break; } } }\n"
+    }
+  },
+  {
+    "name": "重庆光复军总队",
+    "text": "部署，若有其他阵营友军，抽 1 张牌。",
+    "ref": "kla",
+    "history": "韩国光复军于 1940 年在重庆成立。",
+    "art": "north/8",
+    "rule": {
+      "id": "korea.chongqing",
+      "faction": "korea",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "attack": 3,
+      "health": 3,
+      "operation": 1,
+      "keywords": {
+        "apEchelon": 1
+      },
+      "script": "on deploy { for u in others { if u.nation!=\"korea\" { draw(me,1); break; } } }\n"
+    }
+  },
+  {
+    "name": "临时政府电讯组",
+    "text": "亡计，获得情报 2。",
+    "ref": "kpg",
+    "history": "大韩民国临时政府辗转中国多个城市，于 1940 年迁至重庆。",
+    "art": "north/9",
+    "rule": {
+      "id": "korea.broadcast",
+      "faction": "korea",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "attack": 1,
+      "health": 2,
+      "operation": 0,
+      "script": "on death { intel(me,2); }\n"
+    }
+  },
+  {
+    "name": "西安训练队",
+    "text": "部署，若己方已有至少 2 个其他友军，补充 1 点指挥点。",
+    "ref": "kla",
+    "history": "韩国光复军在西安进行人员收编、整训与联络。",
+    "art": "north/10",
+    "rule": {
+      "id": "korea.school",
+      "faction": "korea",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 3,
+      "operation": 1,
+      "script": "on deploy { if others.length>=2 { credits(me,1); } }\n"
+    }
+  },
+  {
+    "name": "中韩联络员",
+    "text": "部署，其他受伤友军各 +1 攻击。",
+    "ref": "kla",
+    "history": "光复军与中国军政机关保持联络并接受装备与训练支援。",
+    "art": "north/11",
+    "rule": {
+      "id": "korea.liaison",
+      "faction": "korea",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "limited",
+      "attack": 2,
+      "health": 2,
+      "operation": 0,
+      "keywords": {
+        "apRelief": 1
+      },
+      "script": "on deploy { for u in others { if u.wounded { buff(u,1,0); } } }\n"
+    }
+  },
+  {
+    "name": "印缅战区工作队",
+    "text": "部署，获得情报 2。",
+    "ref": "kla",
+    "history": "1943 年起，光复军向印度派出人员，参与翻译和对敌宣传工作。",
+    "art": "north/12",
+    "rule": {
+      "id": "korea.india",
+      "faction": "korea",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "special",
+      "attack": 1,
+      "health": 3,
+      "operation": 0,
+      "keywords": {
+        "apLift": 1
+      },
+      "script": "on deploy { intel(me,2); }\n"
+    }
+  },
+  {
+    "name": "前线广播",
+    "text": "使 1 个敌军 -2 攻击，获得情报 1，抽 1 张牌。",
+    "ref": "kla",
+    "history": "光复军工作队在印缅战区用日语等语言进行广播。",
+    "art": "north/13",
+    "rule": {
+      "id": "korea.voice",
+      "faction": "korea",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target enemy;\non deploy { buff(target,-2,0); intel(me,1); draw(me,1); }\n"
+    }
+  },
+  {
+    "name": "联合训练计划",
+    "text": "使 1 个友军 +2/+2。若其为步兵，再获得伏击与冲击。",
+    "ref": "kla",
+    "history": "1945 年，光复军与美方开展联合训练。原定向朝鲜半岛渗透的计划在日本投降前未能实施。",
+    "art": "north/14",
+    "rule": {
+      "id": "korea.oss",
+      "faction": "korea",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "special",
+      "script": "target ally;\non deploy { buff(target,2,2); if target.kind==\"infantry\" { grant(target,\"ambush\"); grant(target,\"shock\"); } }\n"
+    }
+  },
+  {
+    "name": "电台守听",
+    "text": "反制敌方指令。若对方仍有至少 3 张手牌，获得情报 2。",
+    "ref": "kla",
+    "history": "无线电通信是光复军联络各地人员的重要训练内容。",
+    "art": "north/15",
+    "rule": {
+      "id": "korea.watch",
+      "faction": "korea",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "limited",
+      "script": "on enemyPlay when playedKind==\"order\" { cancel(); if foe.handSize>=3 { intel(me,2); } }\n"
+    }
+  }
+]

@@ -1,0 +1,326 @@
+[
+  {
+    "name": "布里斯班",
+    "text": "布里斯班是盟军西南太平洋战区的重要指挥与运输中心。",
+    "ref": "brisbane",
+    "history": "布里斯班是盟军西南太平洋战区的重要指挥与运输中心。",
+    "art": "aussie/0",
+    "rule": {
+      "id": "aif.hq",
+      "faction": "aif",
+      "kind": "headquarters",
+      "health": 20
+    }
+  },
+  {
+    "name": "第 39 民兵营",
+    "text": "山地。",
+    "ref": "kokoda",
+    "history": "1942 年，第 39 营沿科科达小径阻击日军南下。",
+    "art": "aussie/1",
+    "rule": {
+      "id": "aif.militia39",
+      "faction": "aif",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "attack": 1,
+      "health": 1,
+      "operation": 0,
+      "traits": [
+        "mountain"
+      ]
+    }
+  },
+  {
+    "name": "第 21 步兵旅",
+    "text": "山地。",
+    "ref": "kokoda",
+    "history": "第 21 旅翻越欧文斯坦利山脉，接替前方疲惫的守军。",
+    "art": "aussie/2",
+    "rule": {
+      "id": "aif.brigade21",
+      "faction": "aif",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "attack": 3,
+      "health": 2,
+      "operation": 1,
+      "traits": [
+        "mountain"
+      ],
+      "keywords": {
+        "apRelief": 1
+      }
+    }
+  },
+  {
+    "name": "帝汶独立连",
+    "text": "隐蔽。进入前线时，对 1 个随机敌军造成 2 点伤害。",
+    "ref": "timor",
+    "history": "帝汶的澳大利亚独立连在当地居民帮助下开展游击活动。",
+    "art": "aussie/3",
+    "rule": {
+      "id": "aif.sparrow",
+      "faction": "aif",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "special",
+      "attack": 3,
+      "health": 2,
+      "operation": 0,
+      "traits": [
+        "covert"
+      ],
+      "script": "on enterFront { damage(pick(enemies),2); }\n"
+    }
+  },
+  {
+    "name": "巴布亚步兵营",
+    "text": "山地。部署，获得情报 2。",
+    "ref": "papuan",
+    "history": "由当地士兵组成的巴布亚步兵营承担侦察、联络和巡逻。",
+    "art": "aussie/4",
+    "rule": {
+      "id": "aif.pib",
+      "faction": "aif",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 2,
+      "operation": 1,
+      "traits": [
+        "mountain"
+      ],
+      "script": "on deploy { intel(me,2); }\n"
+    }
+  },
+  {
+    "name": "巴布亚担架队",
+    "text": "部署，己方总部 +2 防御。若有受伤的其他友军，再抽 1 张牌。",
+    "ref": "kokoda",
+    "history": "当地运输人员在狭窄的丛林山路上抬运盟军伤员。",
+    "art": "aussie/5",
+    "rule": {
+      "id": "aif.bearers",
+      "faction": "aif",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 1,
+      "health": 3,
+      "operation": 0,
+      "keywords": {
+        "apRelief": 1
+      },
+      "script": "on deploy { heal(hq,2); for u in others { if u.wounded { draw(me,1); break; } } }\n"
+    }
+  },
+  {
+    "name": "山径工兵",
+    "text": "山地。部署，其他山地友军行动费归零。",
+    "ref": "kokoda",
+    "history": "工兵整修铺木步道，避免泥泞拖住后方补给。",
+    "art": "aussie/6",
+    "rule": {
+      "id": "aif.trail",
+      "faction": "aif",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "attack": 2,
+      "health": 4,
+      "operation": 1,
+      "traits": [
+        "mountain"
+      ],
+      "script": "on deploy { for u in others { if has(u,\"mountain\") { setOperation(u,0); } } }\n"
+    }
+  },
+  {
+    "name": "海岸瞭望员",
+    "text": "烟幕。敌方部署空军时，抽 1 张牌。",
+    "ref": "cart",
+    "history": "盟军利用岛间海岸观察网通报来袭飞机与船队。",
+    "art": "aussie/7",
+    "rule": {
+      "id": "aif.watch",
+      "faction": "aif",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "special",
+      "attack": 1,
+      "health": 3,
+      "operation": 0,
+      "traits": [
+        "smoke"
+      ],
+      "script": "on enemyDeploy when source.air { draw(me,1); }\n"
+    }
+  },
+  {
+    "name": "澳军玛蒂尔达 II",
+    "text": "重甲 2。",
+    "ref": "finch",
+    "history": "玛蒂尔达步兵坦克的厚装甲适合掩护步兵进攻日军据点。",
+    "art": "aussie/8",
+    "rule": {
+      "id": "aif.matilda",
+      "faction": "aif",
+      "kind": "tank",
+      "cost": 5,
+      "rarity": "special",
+      "attack": 4,
+      "health": 6,
+      "operation": 1,
+      "armor": 2,
+      "traits": [
+        "armor"
+      ]
+    }
+  },
+  {
+    "name": "布纳斯图亚特",
+    "text": "闪击。进入前线时，使随机其他友方步兵 +1/+1。",
+    "ref": "papua",
+    "history": "澳军在布纳使用斯图亚特轻型坦克支援步兵清除地堡。",
+    "art": "aussie/9",
+    "rule": {
+      "id": "aif.stuart",
+      "faction": "aif",
+      "kind": "tank",
+      "cost": 3,
+      "rarity": "limited",
+      "attack": 3,
+      "health": 3,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ],
+      "script": "on enterFront { for u in shuffle(others) { if u.kind==\"infantry\" { buff(u,1,1); break; } } }\n"
+    }
+  },
+  {
+    "name": "丛林履带车",
+    "text": "部署，若有山地友军，行动费归零。",
+    "ref": "papua",
+    "history": "巴布亚的沼泽和椰林使轻型履带车很难离开道路。",
+    "art": "aussie/10",
+    "rule": {
+      "id": "aif.bren",
+      "faction": "aif",
+      "kind": "tank",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 2,
+      "operation": 1,
+      "keywords": {
+        "apRelief": 1
+      },
+      "script": "on deploy { if count(others,\"mountain\")>0 { setOperation(self,0); } }\n"
+    }
+  },
+  {
+    "name": "莫尔兹比港修理班",
+    "text": "部署，友方坦克和飞机各 +2 防御。",
+    "ref": "papua",
+    "history": "莫尔兹比港是盟军维持巴布亚陆空作战的补给中心。",
+    "art": "aussie/11",
+    "rule": {
+      "id": "aif.workshop",
+      "faction": "aif",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 3,
+      "operation": 1,
+      "script": "on deploy { for u in others { if u.kind==\"tank\" || u.air { heal(u,2); } } }\n"
+    }
+  },
+  {
+    "name": "短管 25 磅炮",
+    "text": "山地。",
+    "ref": "aif",
+    "history": "澳大利亚为适应新几内亚山地运输研制了轻便的短管 25 磅炮。",
+    "art": "aussie/12",
+    "rule": {
+      "id": "aif.short25",
+      "faction": "aif",
+      "kind": "artillery",
+      "cost": 3,
+      "rarity": "special",
+      "attack": 3,
+      "health": 2,
+      "operation": 1,
+      "traits": [
+        "mountain"
+      ]
+    }
+  },
+  {
+    "name": "布伦机枪阵地",
+    "text": "伏击、守护。",
+    "ref": "kokoda",
+    "history": "步兵班用布伦轻机枪封锁小径入口。",
+    "art": "aussie/13",
+    "rule": {
+      "id": "aif.lmg",
+      "faction": "aif",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "limited",
+      "attack": 2,
+      "health": 3,
+      "operation": 1,
+      "traits": [
+        "ambush",
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "欧文冲锋枪队",
+    "text": "闪击。",
+    "ref": "aif",
+    "history": "澳制欧文冲锋枪使用上置弹匣，广泛用于丛林战。",
+    "art": "aussie/14",
+    "rule": {
+      "id": "aif.owen",
+      "faction": "aif",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "attack": 3,
+      "health": 3,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "apEchelon": 1
+      }
+    }
+  },
+  {
+    "name": "海滩迫击炮组",
+    "text": "部署，若有山地友军，对 1 个随机敌军造成 1 点伤害。",
+    "ref": "borneo",
+    "history": "澳军常从紧靠海滩的阵地向内陆提供迫击炮火。",
+    "art": "aussie/15",
+    "rule": {
+      "id": "aif.mortar",
+      "faction": "aif",
+      "kind": "artillery",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 1,
+      "operation": 1,
+      "script": "on deploy { if count(others,\"mountain\")>0 { damage(pick(enemies),1); } }\n"
+    }
+  }
+]
