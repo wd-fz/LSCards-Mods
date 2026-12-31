@@ -1,0 +1,287 @@
+[
+  {
+    "name": "马来亚自行车纵队",
+    "text": "",
+    "ref": "malaya",
+    "history": "马来亚战役中，日军用自行车沿公路加快步兵行进。",
+    "art": "rush/0",
+    "rule": {
+      "id": "japan.cycleVan",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 1,
+      "operation": 0,
+      "keywords": {
+        "apEchelon": 1
+      }
+    }
+  },
+  {
+    "name": "九七式侧车侦察队",
+    "text": "闪击。",
+    "ref": "jpScout",
+    "history": "日本陆军的带边车摩托车承担传令和侦察任务。",
+    "art": "rush/1",
+    "rule": {
+      "id": "japan.sidecar",
+      "faction": "japan",
+      "kind": "tank",
+      "cost": 2,
+      "rarity": "limited",
+      "attack": 2,
+      "health": 1,
+      "operation": 0,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "apEchelon": 1
+      }
+    }
+  },
+  {
+    "name": "涉渡尖兵",
+    "text": "闪击。亡计，若在前线，抽 1 张牌。",
+    "ref": "malaya",
+    "history": "遇到断桥，先遣队需要先找到可以徒涉的河段。",
+    "art": "rush/2",
+    "rule": {
+      "id": "japan.ford",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "limited",
+      "attack": 1,
+      "health": 2,
+      "operation": 0,
+      "traits": [
+        "blitz"
+      ],
+      "script": "on death when self.front { draw(me,1); }\n"
+    }
+  },
+  {
+    "name": "橡林搜索班",
+    "text": "伏击。若敌方控制前线，部署时获得冲击。",
+    "ref": "malaya",
+    "history": "橡胶林遮挡视野，搜索分队常从道路侧面接近对手。",
+    "art": "rush/3",
+    "rule": {
+      "id": "japan.estate",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 1,
+      "operation": 0,
+      "traits": [
+        "ambush"
+      ],
+      "script": "on deploy { if foe.front { grant(self,\"shock\"); } }\n"
+    }
+  },
+  {
+    "name": "仕林河装甲尖兵",
+    "text": "闪击。部署，若有其他前线友军，行动费归零。",
+    "ref": "slim",
+    "history": "1942 年 1 月，日军战车沿仕林河一线公路夜间突入。",
+    "art": "rush/4",
+    "rule": {
+      "id": "japan.slim",
+      "faction": "japan",
+      "kind": "tank",
+      "cost": 2,
+      "rarity": "special",
+      "attack": 2,
+      "health": 2,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ],
+      "script": "on deploy { for u in others { if u.front { setOperation(self,0); break; } } }\n"
+    }
+  },
+  {
+    "name": "哥打巴鲁登陆队",
+    "text": "闪击。",
+    "ref": "kota",
+    "history": "1941 年 12 月，日军在哥打巴鲁一带登陆，英印军在滩头抵抗。",
+    "art": "rush/5",
+    "rule": {
+      "id": "japan.kotabaru",
+      "faction": "japan",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "special",
+      "attack": 3,
+      "health": 3,
+      "operation": 0,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "apBeach": 1
+      }
+    }
+  },
+  {
+    "name": "九八式直协侦察机",
+    "text": "部署，若有前线友军，抽 1 张牌，否则获得情报 2。",
+    "ref": "ki36",
+    "history": "九八式直协侦察机承担炮兵校射、侦察与近距支援任务。",
+    "art": "rush/6",
+    "rule": {
+      "id": "japan.ki36",
+      "faction": "japan",
+      "kind": "fighter",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 1,
+      "health": 3,
+      "operation": 0,
+      "script": "on deploy { if me.front { draw(me,1); } else { intel(me,2); } }\n"
+    }
+  },
+  {
+    "name": "先遣步兵炮分队",
+    "text": "友军进入前线时，本单位行动费归零。",
+    "ref": "jpGun",
+    "history": "九二式步兵炮较轻，炮班能在缺乏车辆的道路上随队移动。",
+    "art": "rush/7",
+    "rule": {
+      "id": "japan.spearGun",
+      "faction": "japan",
+      "kind": "artillery",
+      "cost": 2,
+      "rarity": "limited",
+      "attack": 2,
+      "health": 2,
+      "operation": 1,
+      "script": "on allyMarch { setOperation(self,0); }\n"
+    }
+  },
+  {
+    "name": "抢修栈桥",
+    "text": "使 1 个友军 +1 攻击，行动费归零。若其费用不超过 2，再获得闪击。",
+    "ref": "malaya",
+    "history": "马来亚的公路跨越大量河流，架桥速度影响纵队行程。",
+    "art": "rush/8",
+    "rule": {
+      "id": "japan.planks",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { buff(target,1,0); setOperation(target,0); if target.cost<=2 { grant(target,\"blitz\"); } }\n"
+    }
+  },
+  {
+    "name": "沿线疾行",
+    "text": "费用不超过 2 的非隐蔽友军 +1/+1。若有前线友军，抽 1 张牌。",
+    "ref": "malaya",
+    "history": "铁路与伴行道路是东南亚战场上重要的机动轴线。",
+    "art": "rush/9",
+    "rule": {
+      "id": "japan.trackRush",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "limited",
+      "script": "on deploy { for u in allies { if u.cost<=2 { buff(u,1,1); } } if me.front { draw(me,1); } }\n"
+    }
+  },
+  {
+    "name": "切断联络",
+    "text": "对 1 个敌军造成 2 点伤害。若其有抵抗，改为抑制并消灭它。",
+    "ref": "jpScout",
+    "history": "野战电话依赖沿路敷设的线路，线路中断会使相邻阵地失去联系。",
+    "art": "rush/10",
+    "rule": {
+      "id": "japan.cutWire",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "limited",
+      "script": "target enemy;\non deploy { if has(target,\"resistance\") { suppress(target); destroy(target); } else { damage(target,2); } }\n"
+    }
+  },
+  {
+    "name": "前哨示警",
+    "text": "敌方已有至少 2 个非隐蔽单位时，反制其下一次非隐蔽单位部署。",
+    "ref": "jpScout",
+    "history": "前哨从高处观察集结地域，利用信号传递预警。",
+    "art": "rush/11",
+    "rule": {
+      "id": "japan.hillSignal",
+      "faction": "japan",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "special",
+      "script": "on enemyPlay when playedKind!=\"\" && playedKind!=\"order\" && enemies.length>=2 { cancel(); }\n"
+    }
+  },
+  {
+    "name": "烟幕分割",
+    "text": "压制 1 个敌军。若其有抵抗，另压制相邻非隐蔽敌军并将目标收回其手牌。抽 1 张牌。",
+    "ref": "jpScout",
+    "history": "渡河部队利用烟幕遮蔽渡点，使两岸守军难以互相支援。",
+    "art": "rush/12",
+    "rule": {
+      "id": "japan.crossSmoke",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target enemy;\non deploy { pin(target); if has(target,\"resistance\") { for u in neighbors(target) { pin(u); } recall(target); } draw(me,1); }\n"
+    }
+  },
+  {
+    "name": "交叉弹幕",
+    "text": "对每个非隐蔽敌军造成 1 点伤害。若其中至少 2 个有抵抗，对有抵抗者改为先抑制，再造成 4 点伤害。",
+    "ref": "jpGun",
+    "history": "山炮与步兵炮从不同阵地覆盖道路交会处。",
+    "art": "rush/13",
+    "rule": {
+      "id": "japan.crossfire",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { let mass=count(enemies,\"resistance\")>=2; for u in enemies { if mass && has(u,\"resistance\") { suppress(u); damage(u,4); } else { damage(u,1); } } }\n"
+    }
+  },
+  {
+    "name": "夜间照明",
+    "text": "使所有有抵抗的非隐蔽敌军失去抵抗并 -2 攻击。抽 1 张牌。若至少 2 个单位因此失去抵抗，改为抽 2 张。",
+    "ref": "jpScout",
+    "history": "照明弹使沿山谷夜间转移的队伍暴露在观察哨视野内。",
+    "art": "rush/14",
+    "rule": {
+      "id": "japan.nightScreen",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "special",
+      "script": "on deploy { let n=count(enemies,\"resistance\"); for u in enemies { if has(u,\"resistance\") { remove(u,\"resistance\"); buff(u,-2,0); } } if n>=2 { draw(me,2); } else { draw(me,1); } }\n"
+    }
+  },
+  {
+    "name": "交通线遮断",
+    "text": "若有至少 2 个非隐蔽抵抗敌军，先将它们抑制并消灭。对其余非隐蔽敌军造成 2 点伤害。",
+    "ref": "ki48",
+    "history": "在中国战场，铁路与交通枢纽反复成为空袭目标。",
+    "art": "rush/15",
+    "rule": {
+      "id": "japan.railStrike",
+      "faction": "japan",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "special",
+      "script": "on deploy { if count(enemies,\"resistance\")>=2 { for u in enemies { if has(u,\"resistance\") { suppress(u); destroy(u); } } } blast(enemies,2); }\n"
+    }
+  }
+]

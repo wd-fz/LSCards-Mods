@@ -1,0 +1,311 @@
+[
+  {
+    "name": "滇西远征军",
+    "text": "山地。",
+    "ref": "ledo",
+    "history": "滇西远征军从怒江东岸准备反攻，与缅北部队遥相呼应。",
+    "art": "china/0",
+    "rule": {
+      "id": "china.yForce",
+      "faction": "china",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "standard",
+      "attack": 3,
+      "health": 3,
+      "operation": 1,
+      "traits": [
+        "mountain"
+      ],
+      "keywords": {
+        "apRelief": 1
+      }
+    }
+  },
+  {
+    "name": "怒江渡河队",
+    "text": "",
+    "ref": "ledo",
+    "history": "1944 年 5 月，中国军队从多个渡口强渡怒江。",
+    "art": "china/1",
+    "rule": {
+      "id": "china.salween",
+      "faction": "china",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "limited",
+      "attack": 2,
+      "health": 2,
+      "operation": 0,
+      "keywords": {
+        "apBeach": 1
+      }
+    }
+  },
+  {
+    "name": "同古守备队",
+    "text": "守护。亡计，抽 1 张牌。",
+    "ref": "toungoo",
+    "history": "1942 年 3 月，中国第 200 师在同古一带掩护撤退。",
+    "art": "china/2",
+    "rule": {
+      "id": "china.toungoo",
+      "faction": "china",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "attack": 2,
+      "health": 4,
+      "operation": 1,
+      "traits": [
+        "guard"
+      ],
+      "script": "on death { draw(me,1); }\n"
+    }
+  },
+  {
+    "name": "驻印军联络组",
+    "text": "部署，获得情报 1。若有其他阵营友军，再抽 1 张牌。",
+    "ref": "ramgarh",
+    "history": "中国驻印军与盟军之间需要翻译和联络人员协助协调行动。",
+    "art": "china/3",
+    "rule": {
+      "id": "china.staffIndia",
+      "faction": "china",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "attack": 1,
+      "health": 2,
+      "operation": 0,
+      "script": "on deploy { intel(me,1); for u in others { if u.nation!=\"china\" { draw(me,1); break; } } }\n"
+    }
+  },
+  {
+    "name": "新一军先遣队",
+    "text": "山地。",
+    "ref": "ledo",
+    "history": "驻印军沿胡康河谷推进，打通通往密支那的道路。",
+    "art": "china/4",
+    "rule": {
+      "id": "china.xForce",
+      "faction": "china",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "special",
+      "attack": 4,
+      "health": 4,
+      "operation": 1,
+      "traits": [
+        "mountain"
+      ],
+      "keywords": {
+        "apEchelon": 1
+      }
+    }
+  },
+  {
+    "name": "驻印军战车营",
+    "text": "闪击。进入前线时，使 1 个随机其他友军 +1/+2。",
+    "ref": "ramgarh",
+    "history": "中国驻印军在印度受训，M3 系列轻型坦克随后投入缅北。",
+    "art": "china/5",
+    "rule": {
+      "id": "china.ramgarh",
+      "faction": "china",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "special",
+      "attack": 4,
+      "health": 4,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ],
+      "script": "on enterFront { buff(pick(others),1,2); }\n"
+    }
+  },
+  {
+    "name": "滇西驮炮队",
+    "text": "山地。部署，若有其他山地友军，行动费归零。",
+    "ref": "ledo",
+    "history": "在滇西山路上，驮载火炮需要拆开运输，到达阵地后再组装。",
+    "art": "china/6",
+    "rule": {
+      "id": "china.mountains",
+      "faction": "china",
+      "kind": "artillery",
+      "cost": 3,
+      "rarity": "limited",
+      "attack": 3,
+      "health": 2,
+      "operation": 1,
+      "traits": [
+        "mountain"
+      ],
+      "script": "on deploy { if count(others,\"mountain\")>0 { setOperation(self,0); } }\n"
+    }
+  },
+  {
+    "name": "中印公路架桥队",
+    "text": "部署，己方总部 +2 防御。",
+    "ref": "ledo",
+    "history": "从雷多到中缅边境，施工部队在溪谷间架设了大批桥梁。",
+    "art": "china/7",
+    "rule": {
+      "id": "china.bailey",
+      "faction": "china",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 1,
+      "health": 3,
+      "operation": 1,
+      "keywords": {
+        "apLift": 1
+      },
+      "script": "on deploy { heal(hq,2); }\n"
+    }
+  },
+  {
+    "name": "飞虎队 P-40B",
+    "text": "闪击。部署，对 1 个随机敌方空军造成 3 点伤害。",
+    "ref": "avg",
+    "history": "1941 年底，美国志愿航空队开始保卫昆明及滇缅交通。",
+    "art": "china/8",
+    "rule": {
+      "id": "china.avgP40",
+      "faction": "china",
+      "kind": "fighter",
+      "cost": 4,
+      "rarity": "elite",
+      "attack": 4,
+      "health": 4,
+      "operation": 0,
+      "traits": [
+        "blitz"
+      ],
+      "script": "on deploy { for u in shuffle(enemies) { if u.air { damage(u,3); break; } } }\n"
+    }
+  },
+  {
+    "name": "驼峰航线 C-46",
+    "text": "部署，增加 1 个已填充的指挥点槽。",
+    "ref": "hump",
+    "history": "C-46 运输机越过喜马拉雅山东端的高山，把物资运到中国。",
+    "art": "china/9",
+    "rule": {
+      "id": "china.hump46",
+      "faction": "china",
+      "kind": "bomber",
+      "cost": 4,
+      "rarity": "limited",
+      "attack": 1,
+      "health": 5,
+      "operation": 1,
+      "keywords": {
+        "apLift": 1
+      },
+      "script": "on deploy { filledSlots(me,1); }\n"
+    }
+  },
+  {
+    "name": "昆明机场地勤",
+    "text": "部署，友方空军各 +1 防御。",
+    "ref": "avg",
+    "history": "志愿航空队和后来的中美航空部队使用昆明周边机场。",
+    "art": "china/10",
+    "rule": {
+      "id": "china.yunnanCrew",
+      "faction": "china",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 3,
+      "operation": 1,
+      "script": "on deploy { for u in others { if u.air { heal(u,1); } } }\n"
+    }
+  },
+  {
+    "name": "中美空军混合团",
+    "text": "部署，其他友方空军各 +1 攻击。",
+    "ref": "ledo",
+    "history": "中美空军混合团由两国飞行员和地勤人员联合组成。",
+    "art": "china/11",
+    "rule": {
+      "id": "china.airGroup",
+      "faction": "china",
+      "kind": "fighter",
+      "cost": 5,
+      "rarity": "special",
+      "attack": 4,
+      "health": 5,
+      "operation": 1,
+      "keywords": {
+        "apLift": 1
+      },
+      "script": "on deploy { for u in others { if u.air { buff(u,1,0); } } }\n"
+    }
+  },
+  {
+    "name": "南侨机工",
+    "text": "己方总部 +3 防御。抽 1 张牌。",
+    "ref": "nq",
+    "history": "南洋华侨司机和技工回国服务，在滇缅公路驾驶车辆并抢修故障。",
+    "art": "china/12",
+    "rule": {
+      "id": "china.nanyang",
+      "faction": "china",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { heal(hq,3); draw(me,1); }\n"
+    }
+  },
+  {
+    "name": "滇缅公路运输线",
+    "text": "增加 1 个空指挥点槽。若有非隐蔽友方空军，改为已填充的点槽。抽 1 张牌。",
+    "ref": "burmaroad",
+    "history": "滇缅公路在 1938 年贯通，战时从缅甸向云南运送物资。",
+    "art": "china/13",
+    "rule": {
+      "id": "china.burmaRoute",
+      "faction": "china",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { var airlift=false; for u in allies { if u.air { airlift=true; } } if airlift { filledSlots(me,1); } else { slots(me,1); } draw(me,1); }\n"
+    }
+  },
+  {
+    "name": "惠通桥警戒",
+    "text": "敌军进入前线时，压制该单位并对其造成 2 点伤害。",
+    "ref": "mission",
+    "history": "怒江上的惠通桥是滇缅公路重要的咽喉。",
+    "art": "china/14",
+    "rule": {
+      "id": "china.huitong",
+      "faction": "china",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "special",
+      "script": "on enemyMarch { pin(source); damage(source,2); }\n"
+    }
+  },
+  {
+    "name": "芒友会师",
+    "text": "召唤滇西远征军和新一军先遣队。若已有前线友军，两队各 +1/+1。",
+    "ref": "ledo",
+    "history": "1945 年 1 月，中国驻印军与滇西远征军在芒友会师。",
+    "art": "china/15",
+    "rule": {
+      "id": "china.mongyu",
+      "faction": "china",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "elite",
+      "script": "on deploy { let lead=me.front; let west=summon(me,\"china.yForce\"); let east=summon(me,\"china.xForce\"); if lead { buff(west,1,1); buff(east,1,1); } }\n"
+    }
+  }
+]

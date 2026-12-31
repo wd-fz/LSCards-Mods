@@ -3,7 +3,9 @@ import 'dart:io';
 import 'package:lscards/core/core.dart';
 import 'package:lscards/pack/kpack.dart';
 
+import 'build_asia.dart' as asia;
 import 'build_japan.dart' as japan;
+import 'check_asia.dart' as asiaChecks;
 import 'check_japan.dart' as checks;
 
 /// Reproduce the original combined pack from its authoring files. Use the
@@ -78,4 +80,6 @@ void main() {
 
   japan.main(const []);
   checks.main(const []);
+  asia.main(const []);
+  asiaChecks.main(const []);
 }

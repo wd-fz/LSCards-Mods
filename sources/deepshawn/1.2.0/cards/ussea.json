@@ -1,0 +1,242 @@
+[
+  {
+    "name": "企业号航空队",
+    "text": "依次召唤 F4F 野猫与 SBD 无畏。抽 1 张牌。",
+    "ref": "enterprise",
+    "history": "企业号参与中途岛和东所罗门等海战，舰载机多次转场到瓜岛。",
+    "art": "ussea/0",
+    "rule": {
+      "id": "pacific.bigE",
+      "faction": "pacific",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "elite",
+      "script": "on deploy { summon(me,\"pacific.wildcat\"); summon(me,\"pacific.sbd\"); draw(me,1); }\n"
+    }
+  },
+  {
+    "name": "埃塞克斯级增援",
+    "text": "获得 F6F 地狱猫和 TBF 复仇者各 1 张。补充 3 点指挥点。",
+    "ref": "essex",
+    "history": "1943 年开始，埃塞克斯级陆续成为美军快速航母编队的主力。",
+    "art": "ussea/1",
+    "rule": {
+      "id": "pacific.essex",
+      "faction": "pacific",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { create(me,\"pacific.hellcat\"); create(me,\"pacific.tbf\"); credits(me,3); }\n"
+    }
+  },
+  {
+    "name": "战列舰火力准备",
+    "text": "对非隐蔽敌军造成 3 点伤害。",
+    "ref": "marshalls",
+    "history": "美军在中太平洋登陆作战中以舰炮轰击滩头防御。",
+    "art": "ussea/2",
+    "rule": {
+      "id": "pacific.battleship",
+      "faction": "pacific",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "limited",
+      "script": "on deploy { blast(enemies,3); }\n"
+    }
+  },
+  {
+    "name": "萨马岛驱逐舰队",
+    "text": "敌军攻击总部时，取消攻击。对攻击者造成 4 点伤害并抽 1 张牌。",
+    "ref": "samar",
+    "history": "1944 年 10 月，护航舰和驱逐舰冲向逼近护航航母的日军舰队。",
+    "art": "ussea/3",
+    "rule": {
+      "id": "pacific.samar",
+      "faction": "pacific",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "elite",
+      "script": "on enemyAttack when target.hq { cancel(); damage(source,4); draw(me,1); }\n"
+    }
+  },
+  {
+    "name": "航行补给",
+    "text": "抽 1 张牌。每有 1 架非隐蔽友方空军，补充 1 点指挥点，至多 3 点。",
+    "ref": "essex",
+    "history": "大型油船让美国快速航母部队能够长期留在远海。",
+    "art": "ussea/4",
+    "rule": {
+      "id": "pacific.oiler",
+      "faction": "pacific",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { draw(me,1); var n=0; for u in allies { if u.air { n=n+1; } } credits(me,min(3,n)); }\n"
+    }
+  },
+  {
+    "name": "潜航截运",
+    "text": "敌方增加指挥点槽时，使其失去 1 个点槽，抽 1 张牌。",
+    "ref": "sub",
+    "history": "太平洋潜艇战严重影响日本的海运能力。",
+    "art": "ussea/5",
+    "rule": {
+      "id": "pacific.submarine",
+      "faction": "pacific",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "special",
+      "script": "on enemyGrowth { slots(foe,-1); draw(me,1); }\n"
+    }
+  },
+  {
+    "name": "鱼雷艇夜巡",
+    "text": "敌军进入前线时，对其造成 3 点伤害。若未被消灭，压制它。",
+    "ref": "canal",
+    "history": "美军鱼雷艇曾在所罗门群岛水道拦截夜间运输船。",
+    "art": "ussea/6",
+    "rule": {
+      "id": "pacific.pt",
+      "faction": "pacific",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on enemyMarch { damage(source,3); if source.alive { pin(source); } }\n"
+    }
+  },
+  {
+    "name": "坦克登陆舰",
+    "text": "召唤 1 辆 LVT-4 履带登陆车。若有前线友军，再召唤 1 个卡宾枪警戒班。",
+    "ref": "return",
+    "history": "坦克登陆舰能打开舰艏大门，把车辆直接送到海滩上。",
+    "art": "ussea/7",
+    "rule": {
+      "id": "pacific.lst",
+      "faction": "pacific",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { summon(me,\"pacific.amtrac\"); if me.front { summon(me,\"pacific.carbine\"); } }\n"
+    }
+  },
+  {
+    "name": "仙人掌航空队",
+    "text": "召唤 1 架 F4F 野猫。若有前线友军，抽 1 张牌。",
+    "ref": "canal",
+    "history": "盟军在瓜岛亨德森机场集结海军、陆战队和陆军航空兵。",
+    "art": "ussea/8",
+    "rule": {
+      "id": "pacific.cactus",
+      "faction": "pacific",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "special",
+      "script": "on deploy { summon(me,\"pacific.wildcat\"); if me.front { draw(me,1); } }\n"
+    }
+  },
+  {
+    "name": "越过珊瑚礁",
+    "text": "使 1 个友军获得闪击和滩头。",
+    "ref": "marshalls",
+    "history": "塔拉瓦登陆时，礁盘和潮位使不少登陆艇无法靠岸。",
+    "art": "ussea/9",
+    "rule": {
+      "id": "pacific.reef",
+      "faction": "pacific",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { grant(target,\"blitz\"); grant(target,\"apBeach\"); }\n"
+    }
+  },
+  {
+    "name": "越岛推进",
+    "text": "让 1 个敌军撤退。若其在支援阵线，改为压制它。抽 1 张牌。",
+    "ref": "cart",
+    "history": "盟军通过占领前进基地、绕过孤立据点向西推进。",
+    "art": "ussea/10",
+    "rule": {
+      "id": "pacific.leapfrog",
+      "faction": "pacific",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target enemy;\non deploy { if target.front { retreat(target); } else { pin(target); } draw(me,1); }\n"
+    }
+  },
+  {
+    "name": "折钵山阵地",
+    "text": "非隐蔽前线友军 +1/+2，其他非隐蔽友军 +1 防御。己方总部 +2 防御。",
+    "ref": "iwo",
+    "history": "硫黄岛南端的折钵山俯瞰登陆海滩。",
+    "art": "ussea/11",
+    "rule": {
+      "id": "pacific.suribachi",
+      "faction": "pacific",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "special",
+      "script": "on deploy { for u in allies { if u.front { buff(u,1,2); } else { heal(u,1); } } heal(hq,2); }\n"
+    }
+  },
+  {
+    "name": "空中补给线",
+    "text": "抽 1 张牌。若有非隐蔽友方空军，改为抽 2 张。",
+    "ref": "papua",
+    "history": "地面交通中断时，驻太平洋部队会请求运输机空投补给。",
+    "art": "ussea/12",
+    "rule": {
+      "id": "pacific.airdrop",
+      "faction": "pacific",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { var n=1; for u in allies { if u.air { n=2; } } draw(me,n); }\n"
+    }
+  },
+  {
+    "name": "海空救援",
+    "text": "将 1 个友军收回手牌。若为飞机，抽 1 张牌。",
+    "ref": "air",
+    "history": "航空救援部门以水上飞机和小艇接应落水的飞行员。",
+    "art": "ussea/13",
+    "rule": {
+      "id": "pacific.rescue",
+      "faction": "pacific",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { let aircrew=target.air; recall(target); if aircrew { draw(me,1); } }\n"
+    }
+  },
+  {
+    "name": "苏里高海峡",
+    "text": "消灭 1 个敌军，对其相邻非隐蔽敌军造成 2 点伤害。",
+    "ref": "return",
+    "history": "在狭窄水道内，日舰先后遭到鱼雷艇、驱逐舰和战列舰拦击。",
+    "art": "ussea/14",
+    "rule": {
+      "id": "pacific.strait",
+      "faction": "pacific",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "elite",
+      "script": "target enemy;\non deploy { let near=neighbors(target); destroy(target); blast(near,2); }\n"
+    }
+  },
+  {
+    "name": "防空警戒圈",
+    "text": "敌方空军攻击时，取消攻击并对攻击者造成 3 点伤害。",
+    "ref": "okinawa",
+    "history": "护航舰艇围绕快速航空母舰构成多层防空警戒。",
+    "art": "ussea/15",
+    "rule": {
+      "id": "pacific.screen",
+      "faction": "pacific",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "limited",
+      "script": "on enemyAttack when source.air { cancel(); damage(source,3); }\n"
+    }
+  }
+]

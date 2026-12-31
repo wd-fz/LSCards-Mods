@@ -1,0 +1,313 @@
+[
+  {
+    "name": "珍珠港",
+    "text": "美国太平洋舰队以夏威夷的珍珠港为重要基地。",
+    "ref": "pto",
+    "history": "美国太平洋舰队以夏威夷的珍珠港为重要基地。",
+    "art": "usground/0",
+    "rule": {
+      "id": "pacific.hq",
+      "faction": "pacific",
+      "kind": "headquarters",
+      "health": 20
+    }
+  },
+  {
+    "name": "陆战第 1 师",
+    "text": "",
+    "ref": "canal",
+    "history": "1942 年 8 月，美军陆战第 1 师在瓜岛等地登陆。",
+    "art": "usground/1",
+    "rule": {
+      "id": "pacific.marines",
+      "faction": "pacific",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 3,
+      "operation": 0,
+      "keywords": {
+        "apBeach": 1
+      }
+    }
+  },
+  {
+    "name": "陆战突击营",
+    "text": "闪击。",
+    "ref": "canal",
+    "history": "陆战突击营在瓜岛战役中执行了丛林巡逻等任务。",
+    "art": "usground/2",
+    "rule": {
+      "id": "pacific.raiders",
+      "faction": "pacific",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "limited",
+      "attack": 3,
+      "health": 2,
+      "operation": 0,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "海蜂工程营",
+    "text": "部署，若有前线友军，增加 1 个空指挥点槽。",
+    "ref": "seabee",
+    "history": "海军工程营负责抢修跑道、码头和岛上基地。",
+    "art": "usground/3",
+    "rule": {
+      "id": "pacific.bees",
+      "faction": "pacific",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 1,
+      "health": 3,
+      "operation": 1,
+      "script": "on deploy { if me.front { slots(me,1); } }\n"
+    }
+  },
+  {
+    "name": "纳瓦霍语通信队",
+    "text": "烟幕。部署，获得情报 2。亡计，抽 1 张牌。",
+    "ref": "codes",
+    "history": "纳瓦霍语通信员用母语传递太平洋战场上的军事电文。",
+    "art": "usground/4",
+    "rule": {
+      "id": "pacific.talkers",
+      "faction": "pacific",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "special",
+      "attack": 1,
+      "health": 3,
+      "operation": 0,
+      "traits": [
+        "smoke"
+      ],
+      "script": "on deploy { intel(me,2); }\non death { draw(me,1); }\n"
+    }
+  },
+  {
+    "name": "卡宾枪警戒班",
+    "text": "伏击。",
+    "ref": "canal",
+    "history": "岛上警戒分队需要在狭窄的交通壕和树林间机动。",
+    "art": "usground/5",
+    "rule": {
+      "id": "pacific.carbine",
+      "faction": "pacific",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 1,
+      "operation": 0,
+      "traits": [
+        "ambush"
+      ]
+    }
+  },
+  {
+    "name": "岸防观察哨",
+    "text": "敌方部署空军时，获得情报 2。",
+    "ref": "canal",
+    "history": "海岸观察网把来袭的飞机与舰船动向传给盟军。",
+    "art": "usground/6",
+    "rule": {
+      "id": "pacific.observer",
+      "faction": "pacific",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "attack": 1,
+      "health": 2,
+      "operation": 0,
+      "script": "on enemyDeploy when source.air { intel(me,2); }\n"
+    }
+  },
+  {
+    "name": "随队卫生员",
+    "text": "部署，前线友军各 +2 防御。",
+    "ref": "iwo",
+    "history": "美海军卫生兵随陆战队上岸，建立滩头救护站。",
+    "art": "usground/7",
+    "rule": {
+      "id": "pacific.corpsman",
+      "faction": "pacific",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "attack": 2,
+      "health": 4,
+      "operation": 1,
+      "keywords": {
+        "apRelief": 1
+      },
+      "script": "on deploy { for u in others { if u.front { heal(u,2); } } }\n"
+    }
+  },
+  {
+    "name": "第 192 坦克营",
+    "text": "进入前线时，获得冲击。",
+    "ref": "philfall",
+    "history": "第 192 坦克营的 M3 轻型坦克参加了吕宋岛与巴丹的防御。",
+    "art": "usground/8",
+    "rule": {
+      "id": "pacific.stuart",
+      "faction": "pacific",
+      "kind": "tank",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 3,
+      "operation": 1,
+      "script": "on enterFront { grant(self,\"shock\"); }\n"
+    }
+  },
+  {
+    "name": "M4A2 谢尔曼",
+    "text": "重甲 1。",
+    "ref": "marshalls",
+    "history": "陆战队在岛屿战中用 M4A2 支援步兵突破工事。",
+    "art": "usground/9",
+    "rule": {
+      "id": "pacific.sherman",
+      "faction": "pacific",
+      "kind": "tank",
+      "cost": 5,
+      "rarity": "limited",
+      "attack": 5,
+      "health": 5,
+      "operation": 1,
+      "armor": 1,
+      "traits": [
+        "armor"
+      ],
+      "keywords": {
+        "apBeach": 1
+      }
+    }
+  },
+  {
+    "name": "LVT-4 履带登陆车",
+    "text": "进入前线时，使 1 个随机友方步兵获得 +1/+1。",
+    "ref": "marianas",
+    "history": "履带登陆车能越过礁盘，在岸边直接卸下步兵。",
+    "art": "usground/10",
+    "rule": {
+      "id": "pacific.amtrac",
+      "faction": "pacific",
+      "kind": "tank",
+      "cost": 3,
+      "rarity": "limited",
+      "attack": 2,
+      "health": 4,
+      "operation": 0,
+      "keywords": {
+        "apBeach": 1
+      },
+      "script": "on enterFront { for u in shuffle(others) { if u.kind==\"infantry\" { buff(u,1,1); break; } } }\n"
+    }
+  },
+  {
+    "name": "M3 半履带车",
+    "text": "",
+    "ref": "luzon",
+    "history": "半履带装甲车在菲律宾等地承担机动输送任务。",
+    "art": "usground/11",
+    "rule": {
+      "id": "pacific.halftrack",
+      "faction": "pacific",
+      "kind": "tank",
+      "cost": 3,
+      "rarity": "standard",
+      "attack": 3,
+      "health": 3,
+      "operation": 1,
+      "keywords": {
+        "apEchelon": 1
+      }
+    }
+  },
+  {
+    "name": "M1A1 轻榴弹炮",
+    "text": "山地。",
+    "ref": "papua",
+    "history": "轻榴弹炮可以分解装运，适用于山地与两栖作战。",
+    "art": "usground/12",
+    "rule": {
+      "id": "pacific.pack75",
+      "faction": "pacific",
+      "kind": "artillery",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 2,
+      "operation": 1,
+      "traits": [
+        "mountain"
+      ]
+    }
+  },
+  {
+    "name": "M2A1 榴弹炮",
+    "text": "部署，若有前线友军，压制 1 个随机敌军。",
+    "ref": "return",
+    "history": "105 毫米榴弹炮为莱特岛登陆后的地面推进提供持续支援。",
+    "art": "usground/13",
+    "rule": {
+      "id": "pacific.how105",
+      "faction": "pacific",
+      "kind": "artillery",
+      "cost": 4,
+      "rarity": "limited",
+      "attack": 4,
+      "health": 3,
+      "operation": 1,
+      "script": "on deploy { if me.front { pin(pick(enemies)); } }\n"
+    }
+  },
+  {
+    "name": "陆战队迫击炮组",
+    "text": "友军进入前线时，行动费归零。",
+    "ref": "iwo",
+    "history": "硫黄岛火山灰松软，迫击炮组需要寻找稳固的炮位。",
+    "art": "usground/14",
+    "rule": {
+      "id": "pacific.mortar",
+      "faction": "pacific",
+      "kind": "artillery",
+      "cost": 3,
+      "rarity": "standard",
+      "attack": 3,
+      "health": 2,
+      "operation": 1,
+      "script": "on allyMarch { setOperation(self,0); }\n"
+    }
+  },
+  {
+    "name": "长汤姆 155 毫米炮",
+    "text": "烟幕。部署，对敌方支援阵线每个非隐蔽单位造成 2 点伤害。",
+    "ref": "okinawa",
+    "history": "美军在冲绳调用远程火炮压制日军纵深阵地。",
+    "art": "usground/15",
+    "rule": {
+      "id": "pacific.longTom",
+      "faction": "pacific",
+      "kind": "artillery",
+      "cost": 6,
+      "rarity": "elite",
+      "attack": 5,
+      "health": 5,
+      "operation": 1,
+      "traits": [
+        "smoke"
+      ],
+      "script": "on deploy { for u in enemies { if !u.front { damage(u,2); } } }\n"
+    }
+  }
+]

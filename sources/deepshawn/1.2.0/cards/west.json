@@ -1,0 +1,295 @@
+[
+  {
+    "name": "哈巴尼亚教练机",
+    "text": "部署，若敌方控制前线，获得闪击。",
+    "ref": "iraq",
+    "history": "1941 年 5 月，驻伊拉克哈巴尼亚基地的英军教练机也投入了战斗。",
+    "art": "west/0",
+    "rule": {
+      "id": "levant.trainer",
+      "faction": "levant",
+      "kind": "fighter",
+      "cost": 1,
+      "rarity": "standard",
+      "attack": 1,
+      "health": 2,
+      "operation": 1,
+      "script": "on deploy { if foe.front { grant(self,\"blitz\"); } }\n"
+    }
+  },
+  {
+    "name": "亚述基地守备队",
+    "text": "守护。",
+    "ref": "iraq",
+    "history": "由亚述人等组成的伊拉克征募部队参加哈巴尼亚防守。",
+    "art": "west/1",
+    "rule": {
+      "id": "levant.levies",
+      "faction": "levant",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 1,
+      "health": 4,
+      "operation": 1,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "沙漠装甲汽车队",
+    "text": "闪击。",
+    "ref": "iraq",
+    "history": "英军装甲汽车从外约旦方向经沙漠增援伊拉克。",
+    "art": "west/2",
+    "rule": {
+      "id": "levant.armour",
+      "faction": "levant",
+      "kind": "tank",
+      "cost": 3,
+      "rarity": "limited",
+      "attack": 3,
+      "health": 2,
+      "operation": 0,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "外约旦沙漠巡逻队",
+    "text": "部署，获得情报 1。",
+    "ref": "legion",
+    "history": "阿拉伯军团的沙漠部队为横穿沙漠的援军侦察道路。",
+    "art": "west/3",
+    "rule": {
+      "id": "levant.patrol",
+      "faction": "levant",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "limited",
+      "attack": 2,
+      "health": 2,
+      "operation": 0,
+      "keywords": {
+        "apEchelon": 1
+      },
+      "script": "on deploy { intel(me,1); }\n"
+    }
+  },
+  {
+    "name": "费卢杰桥头",
+    "text": "使 1 个友军 +1/+2。若其在前线，获得守护和伏击。",
+    "ref": "iraq",
+    "history": "幼发拉底河上的费卢杰大桥连接西岸通道与巴格达方向的道路。",
+    "art": "west/4",
+    "rule": {
+      "id": "levant.bridge",
+      "faction": "levant",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { buff(target,1,2); if target.front { grant(target,\"guard\"); grant(target,\"ambush\"); } }\n"
+    }
+  },
+  {
+    "name": "自由法国东方旅",
+    "text": "亡计，抽 1 张牌。",
+    "ref": "syria",
+    "history": "1941 年，自由法国部队参加了对维希当局控制下叙利亚的进攻。",
+    "art": "west/5",
+    "rule": {
+      "id": "levant.french",
+      "faction": "levant",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "special",
+      "attack": 3,
+      "health": 4,
+      "operation": 1,
+      "keywords": {
+        "apRelief": 1
+      },
+      "script": "on death { draw(me,1); }\n"
+    }
+  },
+  {
+    "name": "黎巴嫩海岸纵队",
+    "text": "山地。",
+    "ref": "syria",
+    "history": "澳大利亚第 7 师沿地中海东岸向黎巴嫩推进。",
+    "art": "west/6",
+    "rule": {
+      "id": "levant.coast",
+      "faction": "levant",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "attack": 3,
+      "health": 3,
+      "operation": 1,
+      "traits": [
+        "mountain"
+      ],
+      "keywords": {
+        "apEchelon": 1
+      }
+    }
+  },
+  {
+    "name": "大马士革外围",
+    "text": "敌军攻击己方总部时，取消攻击并召唤亚述基地守备队。",
+    "ref": "syria",
+    "history": "来自外约旦方向的盟军部队在大马士革南面展开争夺。",
+    "art": "west/7",
+    "rule": {
+      "id": "levant.damascus",
+      "faction": "levant",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "special",
+      "script": "on enemyAttack when target.hq { cancel(); summon(me,\"levant.levies\"); }\n"
+    }
+  },
+  {
+    "name": "霍拉姆沙赫尔港务队",
+    "text": "部署，若敌方点槽更多，补充 1 点指挥点。",
+    "ref": "iran",
+    "history": "霍拉姆沙赫尔港是波斯湾援苏物资的卸载点之一。",
+    "art": "west/8",
+    "rule": {
+      "id": "corridor.port",
+      "faction": "corridor",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "attack": 1,
+      "health": 2,
+      "operation": 0,
+      "script": "on deploy when foe.slots>me.slots { credits(me,1); }\n"
+    }
+  },
+  {
+    "name": "波斯湾装卸营",
+    "text": "守护。",
+    "ref": "persian",
+    "history": "装卸人员在码头将整船货物分配给公路和铁路运输。",
+    "art": "west/9",
+    "rule": {
+      "id": "corridor.dock",
+      "faction": "corridor",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 3,
+      "operation": 1,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "安迪梅什克装配厂",
+    "text": "烟幕。部署，若有友方坦克，抽 1 张牌。回合开始时，补充 1 点指挥点。",
+    "ref": "persian",
+    "history": "美方在伊朗南部建立车辆组装设施，将散件组装成可行驶的卡车。",
+    "art": "west/10",
+    "rule": {
+      "id": "corridor.assembly",
+      "faction": "corridor",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "special",
+      "attack": 1,
+      "health": 5,
+      "operation": 1,
+      "traits": [
+        "smoke"
+      ],
+      "script": "on deploy { for u in others { if u.kind==\"tank\" { draw(me,1); break; } } }\non turnStart { credits(me,1); }\n"
+    }
+  },
+  {
+    "name": "阿巴丹航空装配站",
+    "text": "使 1 个友军 +2/+2。若为飞机，额外抽 1 张牌。",
+    "ref": "iran",
+    "history": "在阿巴丹组装的飞机经由伊朗北送，交付苏联接收人员。",
+    "art": "west/11",
+    "rule": {
+      "id": "corridor.abadan",
+      "faction": "corridor",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { buff(target,2,2); if target.air { draw(me,1); } }\n"
+    }
+  },
+  {
+    "name": "伊朗纵贯铁路",
+    "text": "增加 1 个空指挥点槽，抽 1 张牌。若有非隐蔽山地友军，补充 1 点指挥点。",
+    "ref": "iranrail",
+    "history": "铁路从波斯湾通往里海，沿途翻越扎格罗斯和厄尔布尔士山脉。",
+    "art": "west/12",
+    "rule": {
+      "id": "corridor.rail",
+      "faction": "corridor",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { slots(me,1); draw(me,1); if count(allies,\"mountain\")>0 { credits(me,1); } }\n"
+    }
+  },
+  {
+    "name": "扎格罗斯卡车纵队",
+    "text": "山地。部署，若己方点槽不少于 6，抽 1 张牌。",
+    "ref": "iran",
+    "history": "山间公路与铁路共同承担从伊朗南部港口向北运输的任务。",
+    "art": "west/13",
+    "rule": {
+      "id": "corridor.trucks",
+      "faction": "corridor",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 1,
+      "health": 3,
+      "operation": 0,
+      "traits": [
+        "mountain"
+      ],
+      "script": "on deploy { if me.slots>=6 { draw(me,1); } }\n"
+    }
+  },
+  {
+    "name": "转运站疏解",
+    "text": "敌方增加指挥点槽时，己方增加 1 个空指挥点槽，抽 1 张牌。",
+    "ref": "iran",
+    "history": "波斯走廊的转运站协调铁路与公路运输，缓解港口拥堵。",
+    "art": "west/14",
+    "rule": {
+      "id": "corridor.railhead",
+      "faction": "corridor",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "limited",
+      "script": "on enemyGrowth { slots(me,1); draw(me,1); }\n"
+    }
+  },
+  {
+    "name": "德黑兰交接",
+    "text": "增加 1 个已填充的指挥点槽。非隐蔽友军各 +1 防御。抽 1 张牌。",
+    "ref": "iran",
+    "history": "援苏物资在伊朗境内由盟国分段管理和接收。",
+    "art": "west/15",
+    "rule": {
+      "id": "corridor.tehran",
+      "faction": "corridor",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "special",
+      "script": "on deploy { filledSlots(me,1); for u in allies { heal(u,1); } draw(me,1); }\n"
+    }
+  }
+]

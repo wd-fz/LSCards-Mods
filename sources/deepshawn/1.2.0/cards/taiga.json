@@ -1,0 +1,273 @@
+[
+  {
+    "name": "诺门罕 I-16",
+    "text": "闪击。",
+    "ref": "nomonhan",
+    "history": "1939 年，苏蒙部队在哈拉哈河上空与日军争夺制空权。",
+    "art": "taiga/0",
+    "rule": {
+      "id": "fareast.i16",
+      "faction": "fareast",
+      "kind": "fighter",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 2,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "远东歼击航空兵",
+    "text": "闪击。",
+    "ref": "soviet",
+    "history": "1945 年，歼击航空兵掩护苏军纵队和机场。",
+    "art": "taiga/1",
+    "rule": {
+      "id": "fareast.yak",
+      "faction": "fareast",
+      "kind": "fighter",
+      "cost": 4,
+      "rarity": "limited",
+      "attack": 4,
+      "health": 4,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "伊尔-2 强击机",
+    "text": "重甲 1。部署，若有友方坦克，压制 1 个随机敌军。",
+    "ref": "soviet",
+    "history": "苏军强击航空兵协助地面部队压制防御阵地。",
+    "art": "taiga/2",
+    "rule": {
+      "id": "fareast.sturmovik",
+      "faction": "fareast",
+      "kind": "bomber",
+      "cost": 4,
+      "rarity": "limited",
+      "attack": 3,
+      "health": 5,
+      "operation": 1,
+      "armor": 1,
+      "traits": [
+        "armor"
+      ],
+      "script": "on deploy { for u in others { if u.kind==\"tank\" { pin(pick(enemies)); break; } } }\n"
+    }
+  },
+  {
+    "name": "佩-2 俯冲轰炸机",
+    "text": "部署，若敌方指挥点槽更多，摧毁敌方 1 个点槽。",
+    "ref": "soviet",
+    "history": "双发轰炸机攻击铁路、机场和后方交通线。",
+    "art": "taiga/3",
+    "rule": {
+      "id": "fareast.pe2",
+      "faction": "fareast",
+      "kind": "bomber",
+      "cost": 5,
+      "rarity": "special",
+      "attack": 5,
+      "health": 4,
+      "operation": 1,
+      "script": "on deploy { if foe.slots>me.slots { slots(foe,-1); } }\n"
+    }
+  },
+  {
+    "name": "里-2 空运燃料",
+    "text": "非隐蔽友方坦克行动费归零。抽 1 张牌。",
+    "ref": "khingan",
+    "history": "1945 年 8 月，运输航空兵为快速推进的装甲部队运送燃料。",
+    "art": "taiga/4",
+    "rule": {
+      "id": "fareast.petrol",
+      "faction": "fareast",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "limited",
+      "script": "on deploy { for u in allies { if u.kind==\"tank\" { setOperation(u,0); } } draw(me,1); }\n"
+    }
+  },
+  {
+    "name": "太平洋舰队陆战队",
+    "text": "闪击。",
+    "ref": "soviet",
+    "history": "苏联太平洋舰队陆战部队在朝鲜半岛北部沿海等地登陆。",
+    "art": "taiga/5",
+    "rule": {
+      "id": "fareast.naval",
+      "faction": "fareast",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "attack": 3,
+      "health": 3,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "apBeach": 1
+      }
+    }
+  },
+  {
+    "name": "阿穆尔河炮舰",
+    "text": "部署，若有前线友军，对 1 个随机敌军造成 3 点伤害。",
+    "ref": "amur",
+    "history": "苏联阿穆尔河区舰队沿松花江配合陆上进攻。",
+    "art": "taiga/6",
+    "rule": {
+      "id": "fareast.monitor",
+      "faction": "fareast",
+      "kind": "artillery",
+      "cost": 4,
+      "rarity": "special",
+      "attack": 4,
+      "health": 4,
+      "operation": 1,
+      "script": "on deploy { if me.front { damage(pick(enemies),3); } }\n"
+    }
+  },
+  {
+    "name": "南萨哈林登陆",
+    "text": "召唤太平洋舰队陆战队。若无前线友军，补充 2 点指挥点。",
+    "ref": "sakhalin",
+    "history": "苏军在南萨哈林西岸实施登陆，配合从北向南的陆上部队。",
+    "art": "taiga/7",
+    "rule": {
+      "id": "fareast.sakhalin",
+      "faction": "fareast",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { summon(me,\"fareast.naval\"); if !me.front { credits(me,2); } }\n"
+    }
+  },
+  {
+    "name": "西伯利亚大铁路",
+    "text": "增加 1 个已填充的指挥点槽，抽 1 张牌。",
+    "ref": "rail",
+    "history": "欧洲战事结束后，大批苏军乘火车调往远东。",
+    "art": "taiga/8",
+    "rule": {
+      "id": "fareast.transsib",
+      "faction": "fareast",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "standard",
+      "script": "on deploy { filledSlots(me,1); draw(me,1); }\n"
+    }
+  },
+  {
+    "name": "戈壁油料纵队",
+    "text": "使 1 个友军 +1/+2。若为坦克，补充 1 点指挥点并获得闪击。",
+    "ref": "khingan",
+    "history": "向东延伸的补给线与缺水地段限制了油罐车队的周转速度。",
+    "art": "taiga/9",
+    "rule": {
+      "id": "fareast.tankers",
+      "faction": "fareast",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { buff(target,1,2); if target.kind==\"tank\" { credits(me,1); grant(target,\"blitz\"); } }\n"
+    }
+  },
+  {
+    "name": "铺木军路",
+    "text": "使 1 个友军获得纵进和 +1 防御。抽 1 张牌。",
+    "ref": "manchu",
+    "history": "在多雨的边境地带，部队铺设木料加固通路。",
+    "art": "taiga/10",
+    "rule": {
+      "id": "fareast.corduroy",
+      "faction": "fareast",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { grant(target,\"apDrive\"); heal(target,1); draw(me,1); }\n"
+    }
+  },
+  {
+    "name": "越过大兴安岭",
+    "text": "依次召唤 BT-7 快速坦克与远东军 T-34-85。若己方至少有 9 个点槽，使后者获得闪击。",
+    "ref": "khingan",
+    "history": "近卫坦克第六集团军从蒙古方向越过大兴安岭，进入东北平原。",
+    "art": "taiga/11",
+    "rule": {
+      "id": "fareast.khingan",
+      "faction": "fareast",
+      "kind": "order",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on deploy { summon(me,\"fareast.bt7\"); let lead=summon(me,\"fareast.t34\"); if me.slots>=9 { grant(lead,\"blitz\"); } }\n"
+    }
+  },
+  {
+    "name": "突破筑垒地域",
+    "text": "抑制并消灭 1 个敌军。若目标原有守护，抽 1 张牌。",
+    "ref": "manchu",
+    "history": "远东第一方面军从滨海方向进攻，面对山地与筑垒地域。",
+    "art": "taiga/12",
+    "rule": {
+      "id": "fareast.fort",
+      "faction": "fareast",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "special",
+      "script": "target enemy;\non deploy { let fortified=has(target,\"guard\"); suppress(target); destroy(target); if fortified { draw(me,1); } }\n"
+    }
+  },
+  {
+    "name": "夜间前哨",
+    "text": "敌军进入前线时，压制它并对其造成 2 点伤害。",
+    "ref": "manchu",
+    "history": "苏军先遣队利用夜色和恶劣天气穿过部分边境阵地。",
+    "art": "taiga/13",
+    "rule": {
+      "id": "fareast.searchlight",
+      "faction": "fareast",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on enemyMarch { pin(source); damage(source,2); }\n"
+    }
+  },
+  {
+    "name": "方面军协同",
+    "text": "非隐蔽友方坦克各 +1/+1。若至少有 2 辆，抽 2 张牌，否则抽 1 张。",
+    "ref": "manchu",
+    "history": "外贝加尔方面军与远东第一、第二方面军从不同方向推进。",
+    "art": "taiga/14",
+    "rule": {
+      "id": "fareast.hqMap",
+      "faction": "fareast",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { var n=0; for u in allies { if u.kind==\"tank\" { buff(u,1,1); n=n+1; } } if n>=2 { draw(me,2); } else { draw(me,1); } }\n"
+    }
+  },
+  {
+    "name": "占守岛海雾",
+    "text": "敌军攻击时，取消攻击。若攻击者在前线，将其撤退。",
+    "ref": "kurils",
+    "history": "1945 年 8 月，占守岛登陆行动在浓雾中展开。",
+    "art": "taiga/15",
+    "rule": {
+      "id": "fareast.shumshu",
+      "faction": "fareast",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "special",
+      "script": "on enemyAttack { cancel(); if source.front { retreat(source); } }\n"
+    }
+  }
+]
