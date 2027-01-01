@@ -3307,15 +3307,14 @@
   {
     "no": 87,
     "name": "存储器",
-    "text": "取回此前己方回合结束时积存的指挥点，最多持有 24 点。",
+    "text": "仅限基金会主国（SITE-01）。取回此前己方回合结束时积存的指挥点，重新累计。最多持有 24 点。",
     "rule": {
       "id": "scp.c087",
       "faction": "foundation",
       "kind": "order",
       "cost": 0,
-      "rarity": "special",
-      "script": "on deploy { credits(me,get(me,\"结余\")); set(me,\"结余\",0); }\n",
-      "exile": "site00"
+      "rarity": "elite",
+      "script": "on deploy { credits(me,get(me,\"结余\")); set(me,\"结余\",0); }\n"
     },
     "source": {
       "line": 198,
@@ -3323,7 +3322,8 @@
       "entry": "⚠ 存储器｜花费 0K｜类型：指令｜稀有度：特殊（2格） 〔图5〕",
       "effect": "获得每个回合剩余的指挥点，使用后重新统计。"
     },
-    "art": "scp-06/6"
+    "art": "scp-06/6",
+    "adaptation": "原稿为特殊。改为基金会精英，确保主国总部能记录结余。"
   },
   {
     "no": 88,
@@ -3512,7 +3512,8 @@
       "entry": "⚠ SCP-3K（指令·0K版）｜花费 0K｜类型：指令｜稀有度：无标记/看不到 〔图7〕",
       "effect": "友方总部血量设为40，每增加一点，对敌方总部造成1点伤害。"
     },
-    "art": "scp-06/14"
+    "art": "scp-06/14",
+    "adaptation": "保留手稿记录，不可组牌，信仰不提供此牌。"
   },
   {
     "no": 96,
@@ -4105,7 +4106,7 @@
   {
     "no": 110,
     "name": "信仰",
-    "text": "抉择，获得破碎之神（指令）或SCP-3K · 归零或评估。",
+    "text": "抉择，从「黑暗森林」（三体）和「魔戒」中选一张开发牌加入手牌。",
     "rule": {
       "id": "scp.c110",
       "faction": "foundation",
@@ -4117,7 +4118,7 @@
           "program": {
             "trigger": "deploy",
             "branch": "choice",
-            "skill": "破碎之神（指令）"
+            "skill": "黑暗森林"
           },
           "effects": [
             {
@@ -4125,7 +4126,7 @@
               "selector": {
                 "target": "self"
               },
-              "token": "scp.c153"
+              "token": "scp.c163"
             }
           ]
         },
@@ -4133,7 +4134,7 @@
           "program": {
             "trigger": "deploy",
             "branch": "choice",
-            "skill": "SCP-3K · 归零"
+            "skill": "魔戒"
           },
           "effects": [
             {
@@ -4141,23 +4142,7 @@
               "selector": {
                 "target": "self"
               },
-              "token": "scp.c095"
-            }
-          ]
-        },
-        {
-          "program": {
-            "trigger": "deploy",
-            "branch": "choice",
-            "skill": "评估"
-          },
-          "effects": [
-            {
-              "type": "create",
-              "selector": {
-                "target": "self"
-              },
-              "token": "scp.c097"
+              "token": "scp.c218"
             }
           ]
         }
@@ -4170,7 +4155,7 @@
       "entry": "■ 信仰｜花费 2K｜类型：指令｜稀有度：普通（4格） 〔图1,2,5〕",
       "effect": "开发一张信仰。"
     },
-    "adaptation": "信仰池按手稿的神性、评估与恢复效果补齐。",
+    "adaptation": "手选一张开发牌，按原花费打出后再选择其下一级。",
     "art": "scp-07/13"
   },
   {
@@ -6448,7 +6433,7 @@
   {
     "no": 184,
     "name": "二向箔",
-    "text": "抑制所有单位，设为 1/1，并赋予降维，亡计消灭同线邻军。",
+    "text": "将双方所有可见单位转化为 1/1 的降维残影。亡计，消灭同一阵线的相邻友军。",
     "rule": {
       "id": "scp.c184",
       "faction": "foundation",
@@ -6456,7 +6441,22 @@
       "cost": 6,
       "rarity": "standard",
       "token": true,
-      "script": "on deploy { for u in board { suppress(u); setAttack(u,1); setDefense(u,1); grant(u,\"foilDeath\"); } }\n"
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy"
+          },
+          "effects": [
+            {
+              "type": "convert",
+              "selector": {
+                "target": "all"
+              },
+              "token": "scp.foil"
+            }
+          ]
+        }
+      ]
     },
     "source": {
       "line": 392,
@@ -6464,8 +6464,39 @@
       "entry": "■ 二向箔｜花费 6K｜类型：指令｜稀有度：无标记/看不到 〔图6〕",
       "effect": "抑制所有单位，将所有单位设为1/1，并获得“亡计：消灭相邻单位”。"
     },
-    "adaptation": "同线以阵位距离判定相邻。",
-    "art": "scp-12/7"
+    "adaptation": "转化保留站位，清除原能力。按阵亡前的相邻位置结算新亡计。",
+    "art": "scp-12/7",
+    "forms": [
+      {
+        "name": "降维残影",
+        "text": "亡计，消灭同一阵线的相邻友军。",
+        "rule": {
+          "id": "scp.foil",
+          "faction": "foundation",
+          "kind": "infantry",
+          "token": true,
+          "cost": 1,
+          "operation": 1,
+          "attack": 1,
+          "health": 1,
+          "abilities": [
+            {
+              "program": {
+                "trigger": "death"
+              },
+              "effects": [
+                {
+                  "type": "destroy",
+                  "selector": {
+                    "target": "adjacent"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
   },
   {
     "no": 185,
@@ -6708,7 +6739,7 @@
   {
     "no": 192,
     "name": "病毒",
-    "text": "消灭一个单位及场上同名单位，将一张同名复制加入手牌。",
+    "text": "消灭双方场上所有与目标同名的可见单位。将一张目标的复制加入手牌。",
     "rule": {
       "id": "scp.c192",
       "faction": "foundation",
@@ -6733,16 +6764,11 @@
                 "target": "self"
               },
               "origin": "chosen"
-            },
-            {
-              "type": "destroy",
-              "selector": {
-                "target": "matching"
-              }
             }
           ]
         }
-      ]
+      ],
+      "script": "on deploy { let id=target.id; for u in board { if u.id==id { destroy(u); } } }\n"
     },
     "source": {
       "line": 408,
@@ -7430,7 +7456,7 @@
   {
     "no": 210,
     "name": "收容",
-    "text": "移除一个单位和所有同名单位，将其 +1/+1 的复制洗入己方牌库。",
+    "text": "移除双方场上所有与目标同名的可见单位。将一张目标的 +1/+1 复制洗入己方牌库。",
     "rule": {
       "id": "scp.c210",
       "faction": "foundation",
@@ -7469,7 +7495,8 @@
             }
           ]
         }
-      ]
+      ],
+      "script": "on deploy { let id=target.id; for u in board { if u.id==id { convert(u,\"scp.sealed\"); damage(u,1); } } }\n"
     },
     "source": {
       "line": 444,
@@ -7477,8 +7504,39 @@
       "entry": "■ 收容｜花费 8K｜类型：指令｜稀有度：无标记/看不到 〔图6〕",
       "effect": "将一个单位及其同名单位移出战场，加入友方卡组，使其获得+1+1，洗切卡组。"
     },
-    "adaptation": "每次收容洗入一张复制。",
-    "art": "scp-14/1"
+    "adaptation": "目标一侧直接移除。另一侧的同名单位先转化为收容舱，再触发移除。双方都不触发亡计。",
+    "art": "scp-14/1",
+    "forms": [
+      {
+        "name": "收容舱",
+        "text": "受伤后，移除本单位。",
+        "rule": {
+          "id": "scp.sealed",
+          "faction": "foundation",
+          "kind": "infantry",
+          "token": true,
+          "cost": 1,
+          "operation": 1,
+          "attack": 0,
+          "health": 2,
+          "abilities": [
+            {
+              "program": {
+                "trigger": "hurt"
+              },
+              "effects": [
+                {
+                  "type": "erase",
+                  "selector": {
+                    "target": "self"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
   },
   {
     "no": 211,

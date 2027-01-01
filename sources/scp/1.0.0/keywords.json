@@ -66,12 +66,6 @@
     "source": "on turnEnd { immune(hq); }"
   },
   {
-    "id": "foilDeath",
-    "name": "降维",
-    "description": "亡计，消灭相邻单位。",
-    "source": "on death { for u in allies { if u.front==self.front && abs(u.slot-self.slot)<=1 { destroy(u); } } }"
-  },
-  {
     "id": "borrowed",
     "name": "临时控制",
     "description": "己方回合结束时，返回当前控制者手牌。",

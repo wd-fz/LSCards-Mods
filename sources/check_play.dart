@@ -3,11 +3,14 @@ import 'dart:io';
 
 import 'package:lscards/ai/opponent.dart';
 import 'package:lscards/core/core.dart';
+import 'package:lscards/deck/deck.dart';
 import 'package:lscards/deck/presets.dart';
 import 'package:lscards/network/envelope.dart';
 import 'package:lscards/pack/kpack.dart';
 
 import 'build_packs.dart' show check, version;
+
+part 'check_effects.dart';
 
 KPack read(String path) => KPack.decode(File(path).readAsBytesSync());
 
@@ -64,7 +67,10 @@ void exercise(KPack mod, KPack pack) {
   final rules = pack.rules;
   final engine = GameEngine(rules);
   final choices = <int, List<int>>{
+    110: [163, 218],
     127: [91, 186],
+    163: [185, 184],
+    218: [365, 241],
     186: [92, 214],
     214: [93, 239],
     239: [94, 240, 103],
@@ -84,7 +90,7 @@ void exercise(KPack mod, KPack pack) {
   int moves = 0;
   for (final card in mod.rules.cards.values) {
     if (card.kind == CardKind.headquarters) continue;
-    final index = int.parse(card.id.split('.c').last);
+    final index = int.tryParse(card.id.split('.c').last);
     var state = table(rules, card);
     if (index == 212) {
       state = state.copyWith(
@@ -235,6 +241,7 @@ void main(List<String> args) {
   for (final id in ['mc', 'scp']) {
     final mod = read('mods/$id/$version.kpack');
     final combined = base.withMod(mod);
+    checkEffects(mod, combined.rules);
     exercise(mod, combined);
     runStarters(mod, combined);
   }

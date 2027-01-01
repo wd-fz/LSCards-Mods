@@ -77,6 +77,23 @@ KPack build(String id, Set<int> seen) {
     text['name.' + card.id] = item['name'] as String;
     text['text.' + card.id] = item['text'] as String;
     cards.add(card);
+    // Generated board forms reuse the source card's picture. They have no
+    // manuscript number, cannot enter decks and have their own triggers.
+    for (final entry in (item['forms'] as List? ?? const []).map(asJson)) {
+      final form = CardDef.fromJson(asJson(entry['rule']));
+      check(
+        form.id.startsWith('$id.') &&
+            !styles.containsKey(form.id) &&
+            form.token &&
+            form.kind.isUnit &&
+            form.faction == card.faction,
+        'Invalid generated form for ' + card.id,
+      );
+      styles[form.id] = styles[card.id]!;
+      text['name.' + form.id] = entry['name'] as String;
+      text['text.' + form.id] = entry['text'] as String;
+      cards.add(form);
+    }
   }
   for (final deck in decks) {
     text[deck['name'] as String] = deck.remove('title') as String;

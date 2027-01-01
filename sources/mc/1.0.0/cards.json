@@ -8,7 +8,7 @@
       "faction": "overworld",
       "kind": "headquarters",
       "health": 20,
-      "script": "on allyDeath when source.id==\"mc.c268\" { add(me,\"村民阵亡\",1); }\non turnEnd when get(me,\"创造\")>0 { immune(hq); add(me,\"创造\",-1); }\n"
+      "script": "on allyDeath when source.id==\"mc.c268\" { add(me,\"村民阵亡\",1); }\non turnEnd when get(me,\"创造\")>0 { immune(hq); add(me,\"创造\",-1); }\non allyOrder when playedId==\"mc.c337\" { for u in shuffle(allies) { if has(u,\"covert\") { remove(u,\"covert\"); buff(u,2,3); break; } } }\n"
     },
     "source": {
       "line": 30,
@@ -64,7 +64,7 @@
   {
     "no": 269,
     "name": "信标",
-    "text": "烟幕。回合开始，获得 2 指挥点。其他友军部署时获得 +1/+1，友方指令花费减 1。",
+    "text": "烟幕。部署，本回合下一张友方指令花费减 1。回合开始，获得 2 指挥点。其他友军部署时获得 +1/+1。",
     "rule": {
       "id": "mc.c269",
       "faction": "overworld",
@@ -100,7 +100,7 @@
       "entry": "⚠ 信标｜花费 1K｜行动花费 4K｜类型：单位·步兵｜攻/防 0/4｜稀有度：精英（徽章） 〔图2〕",
       "effect": "烟幕。友方使用每一张卡牌时有-1花费；回合开始时额外获得2个指挥点；友方单位在场上时获得+1+1。"
     },
-    "adaptation": "用指令折扣和部署强化代替全牌型光环。",
+    "adaptation": "部署折扣只生效一次，回合结束时失效。友军在部署时获得强化。",
     "art": "mc-01/2"
   },
   {
@@ -897,7 +897,7 @@
   {
     "no": 297,
     "name": "Gazz",
-    "text": "烟幕。无法被手选。总部受伤后，恢复等量防御并由本单位承担伤害。受伤后 +5 防御。",
+    "text": "烟幕。无法被手选。总部受伤后，恢复等量防御并由本单位承担伤害。每次受伤后若存活，+5 防御。",
     "rule": {
       "id": "mc.c297",
       "faction": "overworld",
@@ -910,7 +910,7 @@
       "traits": [
         "smoke"
       ],
-      "script": "on hqHurt { heal(hq,value); damage(self,value); }\n",
+      "script": "on hqHurt { heal(hq,value); damage(self,value); }\non hurt { buff(self,0,5); }\n",
       "abilities": [
         {
           "program": {
@@ -2088,14 +2088,14 @@
   {
     "no": 337,
     "name": "曝光",
-    "text": "使一个友军失去隐蔽并 +2/+3。随机压制一个敌军。",
+    "text": "随机揭示一个隐蔽友军，使其 +2/+3。随机压制一个可见敌军。",
     "rule": {
       "id": "mc.c337",
       "faction": "overworld",
       "kind": "order",
       "cost": 6,
       "rarity": "elite",
-      "script": "target ally;\non deploy { remove(target,\"covert\"); buff(target,2,3); pin(pick(enemies)); }\n"
+      "script": "on deploy { pin(pick(enemies)); }\n"
     },
     "source": {
       "line": 716,
@@ -2103,7 +2103,7 @@
       "entry": "■ 曝光｜花费 6K｜类型：指令｜稀有度：精英（徽章） 〔图2〕",
       "effect": "使一个隐蔽单位揭示；若为敌方，反制其揭示；若为友方，使其+2+3。"
     },
-    "adaptation": "隐蔽敌军不可手选。",
+    "adaptation": "由 HOME 在该指令结算后揭示友军。没有隐蔽友军时只尝试压制可见敌军。",
     "art": "mc-05/6"
   },
   {
