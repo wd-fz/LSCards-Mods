@@ -16,12 +16,12 @@ OUT = Path("draft/collection")
 OUT.mkdir(exist_ok=True, parents=True)
 
 MANIFEST = {
-    "scp": ("SCP", "1.2.0", "mods/scp/1.1.0.kpack"),
-    "mc": ("MC", "1.2.0", "mods/mc/1.1.0.kpack"),
-    "wwii": ("WWII", "1.3.0", "mods/deepshawn/1.2.0.kpack"),
-    "wwi": ("WWI", "1.0.0", ""),
-    "wwiii": ("WWIII", "1.0.0", ""),
-    "three": ("三体", "1.0.0", ""),
+    "scp": ("SCP", "1.2.1", "mods/scp/1.1.0.kpack"),
+    "mc": ("MC", "1.2.1", "mods/mc/1.1.0.kpack"),
+    "wwii": ("WWII", "1.3.1", "mods/deepshawn/1.2.0.kpack"),
+    "wwi": ("WWI", "1.0.1", ""),
+    "wwiii": ("WWIII", "1.0.1", ""),
+    "three": ("三体", "1.0.1", ""),
 }
 TRAITS = {
     "guard": "守护",
@@ -1311,6 +1311,7 @@ def write(key):
             "three": "以三体系列等十四本科幻作品为灵感的非官方扩展。",
         }[key]
     )
+    p["summary"] = "油画版 · " + p["summary"]
     (OUT / (key + ".json")).write_text(
         json.dumps(p, ensure_ascii=False, separators=(",", ":"))
     )

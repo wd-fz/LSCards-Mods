@@ -7,11 +7,11 @@ async function make() {
   const result = {}
   for (const [name, cols, rows] of sheets) {
     const image = await loadImage(fs.readFileSync(base + 'plates/' + name))
-    const canvas = createCanvas(96 * cols, 72 * rows)
+    const canvas = createCanvas(144 * cols, 108 * rows)
     const ctx = canvas.getContext('2d')
     ctx.imageSmoothingQuality = 'high'
     ctx.drawImage(image, 0, 0, canvas.width, canvas.height)
-    result[name] = [cols, rows, canvas.encodeSync('webp', 58).toString('base64')]
+    result[name] = [cols, rows, canvas.encodeSync('webp', 68).toString('base64')]
   }
   fs.writeFileSync(base + 'thumbs.json', JSON.stringify(result))
 }

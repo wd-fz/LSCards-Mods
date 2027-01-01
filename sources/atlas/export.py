@@ -15,7 +15,7 @@ ROOT = Path(__file__).parent
 client = Path(sys.argv[1]).resolve()
 dest = OUT / "export"
 dest.mkdir(exist_ok=True)
-prefix = "LSCards-Atlas"
+prefix = "LSCards-Oils"
 packs = {}
 for key, (title, version, path) in MANIFEST.items():
     name = ("ThreeBody" if title == "三体" else title) + "-" + version + ".kpack"
@@ -61,7 +61,7 @@ html = (ROOT / "album.html").read_text()
 html = html.replace("__CARDS__", raw.replace("<", "\\u003c")).replace(
     "__PLATES__", plates
 )
-(dest / "LSCards-Atlas.html").write_text(html)
+(dest / (prefix + ".html")).write_text(html)
 save_csv(
     "cards.csv",
     [
@@ -81,6 +81,43 @@ save_csv(
         "词条说明",
     ],
     (c[:14] for c in rows),
+)
+
+
+def artwork_sources():
+    cards = {c[1]: c for c in rows}
+    seen = set()
+    for key in MANIFEST:
+        oil = json.loads((OUT / f"{key}.oil.json").read_text())
+        with ZipFile(packs[key]) as z:
+            for i, sheet in enumerate(oil["sheets"]):
+                image = z.read(f"assets/art/{key}-oil-{i:03}.webp")
+                assert hashlib.sha256(image).hexdigest() == sheet["sha"]
+        for cell in oil["cells"]:
+            card_id = cell["id"]
+            assert card_id not in seen
+            seen.add(card_id)
+            plate, cell_id = cell["motif"].split(":")
+            source = f"{plate}.png"
+            assert (ROOT / "oils" / source).is_file()
+            y, x = divmod(int(cell_id), 6)
+            assert 0 <= y < 6
+            yield [
+                *cards[card_id][:3],
+                source,
+                y + 1,
+                x + 1,
+                cell["mood"],
+                cell["zoom"],
+                "是" if cell["flip"] else "否",
+            ]
+    assert seen == cards.keys()
+
+
+save_csv(
+    "illustrations.csv",
+    ["模组", "内部编号", "名称", "原稿", "行", "列", "氛围", "取景倍率", "镜像"],
+    artwork_sources(),
 )
 
 
@@ -194,7 +231,13 @@ with ZipFile(dest / (prefix + "-local.zip"), "w", ZIP_DEFLATED, compresslevel=6)
     for file in packs.values():
         z.write(file, "mods/" + file.name, compress_type=ZIP_STORED)
     z.write(checklist, "mods/" + checklist.name)
-    for file in ("cards.csv", "projects.csv", "SCP-names.csv", "SCP-legacy.csv"):
+    for file in (
+        "cards.csv",
+        "illustrations.csv",
+        "projects.csv",
+        "SCP-names.csv",
+        "SCP-legacy.csv",
+    ):
         z.write(dest / file, "tables/" + file)
     z.write(ROOT / "serve.py", "serve.py")
     z.write(ROOT / "START.txt", "开始使用.txt")
@@ -214,7 +257,11 @@ with ZipFile(dest / (prefix + "-local.zip"), "w", ZIP_DEFLATED, compresslevel=6)
         if file.is_file() and not set(file.parts).intersection(
             ["__pycache__", "node_modules"]
         ):
-            z.write(file, "source/sources/atlas/" + str(file.relative_to(ROOT)))
+            z.write(
+                file,
+                "source/sources/atlas/" + str(file.relative_to(ROOT)),
+                compress_type=ZIP_STORED if file.suffix == ".png" else ZIP_DEFLATED,
+            )
     web = client / "build/web"
     assert (web / "main.dart.wasm").is_file() and (web / "main.dart.js").is_file()
     for file in sorted(web.rglob("*")):
@@ -231,6 +278,9 @@ with ZipFile(dest / (prefix + "-local.zip"), "w", ZIP_DEFLATED, compresslevel=6)
     capture = client / "build/review/atlas.png"
     if capture.is_file():
         z.write(capture, "搜索实测.png")
+    poster = client / "build/review/oil-cards.png"
+    if poster.is_file():
+        z.write(poster, "油画版卡面.png")
 with ZipFile(dest / (prefix + "-local.zip")) as z:
     assert z.testzip() is None
     for file in packs.values():
@@ -245,7 +295,7 @@ with ZipFile(dest / (prefix + "-local.zip")) as all_files:
             (
                 "mods/",
                 "tables/",
-                "source/sources/",
+                "油画版卡面.png",
                 "资料来源.md",
                 "README.md",
                 "开始使用.txt",

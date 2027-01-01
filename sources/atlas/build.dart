@@ -36,7 +36,9 @@ KPack build(String key, {required bool art}) {
   final assets = <String, Uint8List>{
     if (old != null)
       for (final e in old.files.entries)
-        if (e.key.startsWith('assets/') && e.key != 'assets/appearance.json')
+        if (e.key.startsWith('assets/') &&
+            e.key != 'assets/appearance.json' &&
+            !e.key.startsWith('assets/art/'))
           e.key: e.value,
   };
   if (key == 'scp') {
@@ -109,32 +111,12 @@ KPack build(String key, {required bool art}) {
               )
             : c,
   ];
-  var cell = 0;
-  void picture(CardDef c) {
-    if (!art) return;
-    final file = '$key-v${(cell ~/ 64).toString().padLeft(3, '0')}.webp';
-    assets.putIfAbsent(
-      'assets/art/$file',
-      () => File('$out/$file').readAsBytesSync(),
-    );
-    styles[c.id] = Appearance(
-      art: file,
-      columns: 8,
-      rows: 8,
-      index: cell % 64,
-      zoom: 1.02,
-      foil: c.rarity == Rarity.elite,
-    );
-    cell++;
-  }
-
   for (final row in (p['cards'] as List).map(asJson)) {
     final c = CardDef.fromJson(asJson(row['rule']));
     cards.add(c);
     locales['name.${c.id}'] = row['name'] as String;
     locales['text.${c.id}'] = row['text'] as String;
     locales['alias.${c.id}'] = row['alias'] as String;
-    picture(c);
   }
   const colors = [
     0x405c78,
@@ -170,7 +152,6 @@ KPack build(String key, {required bool art}) {
       health: 20,
     );
     cards.add(card);
-    picture(card);
     if (art) {
       assets['assets/insignia/$id.png'] = File('$out/$id.png')
           .readAsBytesSync();
@@ -189,6 +170,67 @@ KPack build(String key, {required bool art}) {
       ...(p['keywords'] as List).map((k) => ScriptKeyword.fromJson(asJson(k))),
     ],
   );
+  // Include the entire inherited roster, even noncollectible forms and HQs.
+  // The original engine is the source of truth for card identity and order.
+  final plan = [
+    for (final c in cards)
+      {
+        'id': c.id,
+        'name': locales['name.${c.id}'],
+        'alias': locales['alias.${c.id}'] ?? '',
+        'faction': c.faction,
+        'kind': c.kind.name,
+        'rarity': c.rarity.name,
+        'cost': c.cost,
+        'text': locales['text.${c.id}'] ?? '',
+      },
+  ];
+  if (!art) {
+    for (final c in cards) {
+      styles.remove(c.id);
+    }
+    File('$out/$key.paint.json').writeAsBytesSync(jsonBytes(plan));
+  } else {
+    final input = File('$out/$key.paint.json').readAsBytesSync();
+    require(
+      hashBytes(input) == hashBytes(jsonBytes(plan)),
+      'Stale card list: $key',
+    );
+    final index = asJson(
+      jsonDecode(File('$out/$key.oil.json').readAsStringSync()),
+    );
+    final cells = (index['cells'] as List).map(asJson).toList();
+    final sheets = (index['sheets'] as List).map(asJson).toList();
+    require(
+      index['source'] == hashBytes(input) && cells.length == cards.length,
+      'Stale atlas: $key',
+    );
+    for (final (i, c) in cards.indexed) {
+      final sheet = i ~/ 64;
+      final file = '$key-oil-${sheet.toString().padLeft(3, '0')}.webp';
+      require(
+        cells[i]['id'] == c.id && cells[i]['motif'] != null,
+        'Wrong cell: ${c.id}',
+      );
+      assets.putIfAbsent('assets/art/$file', () {
+        final bytes = File('$out/$file').readAsBytesSync();
+        require(
+          sheets[sheet]['sha'] == hashBytes(bytes),
+          'Wrong illustration sheet: $file',
+        );
+        return bytes;
+      });
+      styles[c.id] = Appearance(
+        art: file,
+        columns: 8,
+        rows: 8,
+        index: i % 64,
+        zoom: 1.015,
+        vignette: 0.11,
+        foil: styles[c.id]?.foil ?? c.rarity == Rarity.elite,
+      );
+    }
+  }
   final pack = KPack.create(
     id: profile.id,
     rules: rules,
@@ -210,6 +252,7 @@ void main(List<String> args) {
     stdout.writeln('building $key');
     final result = build(key, art: art);
     final bytes = result.encode();
+    require(bytes.length <= 24 * 1024 * 1024, 'Archive above 24 MiB: $key');
     final pack = KPack.decode(bytes);
     stdout.writeln(
       '$key ${pack.rules.cards.length} cards, ${presets(pack, strict: true).length} decks, ${bytes.length} bytes',
