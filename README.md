@@ -7,6 +7,23 @@
 | 模组 | 作者 | 可组牌 | 内容 | 下载 |
 |---|---|---:|---|---|
 | 中国与日本 | DeepShawn | 528 | 亚洲战场 · 6 个主阵营、10 个纯盟国、25 套预组 | [版本与截图](https://cards-mods.wd-fz.org/#deepshawn) |
+| SCP · 收容失效 | DeepShawn | 218 | 8 个总部，52 张衍生牌，2 种转化形态，8 套预组 | [卡包](mods/scp/1.0.0.kpack) · [图鉴与截图](docs/SCP.md) |
+| MC · 红石纪元 | DeepShawn | 78 | HOME 总部，11 张衍生牌，3 套预组 | [卡包](mods/mc/1.0.0.kpack) · [图鉴与截图](docs/MC.md) |
+
+修订 7 新增 SCP 和 MC 两个独立模组。修订 4 下架的旧模组仍可从本机使用。
+
+## SCP 和 MC 1.0.0
+
+两个包可以分别安装，客户端 1.19.0 起支持同时启用。基础卡牌与预组仍可使用。联机双方请启用相同的模组和版本。在「卡组构筑」复制预组即可开局。SCP 可先试「异常档案」，MC 可从「红石工坊」开始。
+
+[SCP 源文件](sources/scp/1.0.0) 和 [MC 源文件](sources/mc/1.0.0) 共保留 368 条手稿记录。每条记录都含原文、行号、实装卡面、规则及图集位置。两份图鉴逐牌列出了原文和实装效果，包含手稿存疑标记、特殊效果适配与素材署名。
+
+准备好下文的 `.validator` 后，在仓库根目录执行以下命令。第一条逐字节比对两个包并检查与基础牌库的兼容性，第二条测试出牌、手选研发、转化、预组对战和动作回放。其中[专项用例](sources/check_effects.dart)覆盖「信仰」的原预组开局、同名单位结算、隐蔽保护和费用变化等场景。
+
+```sh
+dart --packages=.validator/.dart_tool/package_config.json sources/build_packs.dart
+dart --packages=.validator/.dart_tool/package_config.json sources/check_play.dart
+```
 
 ## 中国与日本 1.2.0 · 亚洲战场
 
@@ -25,7 +42,7 @@
 - **1.1.0 日本篇**保留在版本列表里。中日各 130 张可组牌。[日本篇图鉴](docs/JAPAN.md)和[旧版对战数据](docs/JAPAN_BALANCE.md)仍按当时的规则展示。
 - **1.0.1 和 1.0.0** 共用原规则及进度。继续「第一簇火」「刀锋开路」「空中补给」三关追加训练时请启用其中一版。
 
-官方目录自修订 4 起只提供中日合包。已安装的旧模组仍可从本机使用。历史发布材料保留在 [修订 3 的 Git 快照](https://github.com/wd-fz/LSCards-Mods/tree/31f2043f5ae855ad0d4a446e5bdf89c6372cc3843de72b661bc7d1612ceeb7b1)，不会打入新站点。请保留自己需要的旧副本。
+历史发布材料保留在 [修订 3 的 Git 快照](https://github.com/wd-fz/LSCards-Mods/tree/31f2043f5ae855ad0d4a446e5bdf89c6372cc3843de72b661bc7d1612ceeb7b1)，不会打入新站点。请保留自己需要的旧副本。
 
 ### 验证合包
 

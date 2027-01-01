@@ -1,0 +1,19 @@
+{
+  "id": "scp",
+  "title": "SCP · 收容失效",
+  "author": "DeepShawn",
+  "summary": "218 张可组牌，八个总部和八套预组。派出机动特遣队收容异常，推进基金会与 GOC 科技，守护破碎之神的机械残躯。",
+  "category": "合集",
+  "license": "CC BY-SA 3.0（SCP 衍生内容） / AGPL-3.0-only（程序）",
+  "screenshots": [
+    "battle.webp",
+    "cards.webp"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "minClient": "1.18.0",
+      "notes": "首发。收录基金会、GOC、破碎之神和 7 张未标阵营牌，共 278 条手稿，另有两种战场转化形态。「信仰」可手选「黑暗森林」或「魔戒」。联机双方需启用相同版本。"
+    }
+  ]
+}

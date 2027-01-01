@@ -1,0 +1,58 @@
+[
+  {
+    "id": "foundation",
+    "hq": "scp.c001",
+    "name": "SCP基金会",
+    "theme": "异常项目与多级研发",
+    "color": 2708073
+  },
+  {
+    "id": "goc",
+    "hq": "scp.c007",
+    "name": "超自然联盟 GOC",
+    "theme": "志愿军与奇术研发",
+    "color": 3233673
+  },
+  {
+    "id": "mekhane",
+    "hq": "scp.c006",
+    "name": "破碎之神",
+    "theme": "守护机械残躯，等待复苏",
+    "color": 8410415
+  },
+  {
+    "id": "site00",
+    "hq": "scp.c000",
+    "name": "零号站点",
+    "theme": "指挥点与资源调度",
+    "color": 4543589
+  },
+  {
+    "id": "site03",
+    "hq": "scp.c002",
+    "name": "机动特遣队",
+    "theme": "机动特遣队的协同进攻",
+    "color": 8144949
+  },
+  {
+    "id": "site19",
+    "hq": "scp.c003",
+    "name": "收容部",
+    "theme": "守卫与隔离",
+    "color": 5006170
+  },
+  {
+    "id": "insurgency",
+    "hq": "scp.c004",
+    "name": "混沌分裂者",
+    "theme": "扰乱对方手牌与阵线",
+    "color": 7947589
+  },
+  {
+    "id": "site89",
+    "hq": "scp.c005",
+    "name": "研究部",
+    "theme": "研究员与科技发展",
+    "color": 4281450
+  }
+]
