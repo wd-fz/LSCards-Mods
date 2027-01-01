@@ -1,0 +1,53 @@
+# Formation | unit | deployment resolution | combat script
+wwi.fr|马恩出租车队|抽 1 张牌。若前线有友军，将其各修复至满防|draw(me,1); for u in allies { if u.front && u.wounded { heal(u,u.maxDefense-u.defense); } }
+wwi.de|东线穿插营|若己方占领前线，压制支援线所有敌军。否则自身获得闪击|if me.front { for u in enemies { if !u.front { pin(u); } } } else { grant(self,"blitz"); }
+wwi.uk|蒙斯徐进炮组|随机对两个不同的敌军各造成 2 伤害|var n=0; for u in shuffle(enemies) { damage(u,2); n=n+1; if n>=2 { break; } }
+wwi.ru|彼得格勒后备队|每有一名受伤友军抽 1 张，最多 2 张|var n=0; for u in allies { if u.wounded { n=n+1; } } draw(me,min(n,2));
+wwi.us|圣米耶勒桥梁队|每有一名前线友军，获得 1 指挥点。总部 +2 防御|for u in allies { if u.front { credits(me,1); } } heal(hq,2);
+wwi.it|伊松佐山地救护队|相邻友军获得守护和 +2 防御|for u in neighbors(self) { grant(u,"guard"); heal(u,2); }
+wwi.at|双城联络组|随机一个其他友军 +2 攻击，自身 +2 防御|buff(pick(others),2,0); heal(self,2);
+wwi.tr|海峡守备旅|若没有前线友军，总部 +5 防御。否则抽 1 张|if !me.front { heal(hq,5); } else { draw(me,1); }
+wwi.be|伊瑟河闸门队|压制所有前线敌军，自己本回合也被压制|for u in enemies { if u.front { pin(u); } } pin(self);
+wwi.rs|塞尔山预备团|每有一名阵亡友军，自身 +1 攻击，最多 +4|buff(self,min(me.losses,4),0);
+wwii.china|淞沪守城营|友方抵抗单位各 +1 防御。若敌方主国是日本，另抽 1 张|for u in allies { if has(u,"resistance") { heal(u,1); } } if foe.nation=="japan" { draw(me,1); }
+wwii.japan|横须贺海航整备队|空军友军行动费用归零，获得情报 2|for u in allies { if u.air { setOperation(u,0); } } intel(me,2);
+wwii.us|诺曼底滩头工兵|前线友军各 +1/+1，否则总部 +3 防御|if me.front { for u in allies { if u.front { buff(u,1,1); } } } else { heal(hq,3); }
+wwii.uk|敦刻尔克撤收队|撤回所有受伤的友军，抽 1 张牌|for u in others { if u.wounded { recall(u); } } draw(me,1);
+wwii.su|伏尔加渡河队|手牌比对手少时抽 2 张。否则获得 2 指挥点|if me.handSize<foe.handSize { draw(me,2); } else { credits(me,2); }
+wwii.de|东普鲁士调度班|所有友军坦克行动费归零并 +1 攻击|for u in allies { if u.kind=="tank" { setOperation(u,0); buff(u,1,0); } }
+wwii.fr|马奇诺掩体组|其他支援线友军各 +2 防御|for u in others { if !u.front { heal(u,2); } }
+wwii.it|山麓炮兵联络队|令友军火炮各 +2 攻击。若没有火炮，抽 1 张|var n=0; for u in allies { if u.kind=="artillery" { buff(u,2,0); n=n+1; } } if n==0 { draw(me,1); }
+wwii.pl|但泽接应站|友军每阵亡两名，总部 +1 防御，最多 +6|heal(hq,min(6,me.losses/2));
+wwii.ca|迪耶普登陆队|若敌方控制前线，随机撤回一个前线敌军。否则自身 +2/+1|if foe.front { for u in shuffle(enemies) { if u.front { recall(u); break; } } } else { buff(self,2,1); }
+wwii.br|纳塔尔航线地勤|每有一名空军友军抽 1 张，最多 2 张|var n=0; for u in allies { if u.air { n=n+1; } } draw(me,min(2,n));
+wwii.fi|卡累利阿滑雪队|随机压制一个敌军。每有一名被压制的敌军，自身 +1 攻击|pin(pick(enemies)); for u in enemies { if u.pinned { buff(self,1,0); } }
+wwiii.cn|渤海联合保障队|若有其他友军，所有友军 +1 防御。否则增加 1 个空点槽|if others.empty { slots(me,1); } else { for u in allies { heal(u,1); } }
+wwiii.jp|北海道海上巡护队|压制敌方所有空军，获得情报 1|for u in enemies { if u.air { pin(u); } } intel(me,1);
+wwiii.us|加州快速空运队|一名随机其他友军重置行动并获得闪击|for u in shuffle(others) { ready(u); grant(u,"blitz"); break; }
+wwiii.gb|海峡交通管制组|双方前线单位各 -2 攻击，抽 1 张|for u in allies { if u.front { buff(u,-2,0); } } for u in enemies { if u.front { buff(u,-2,0); } } draw(me,1);
+wwiii.fr|塞纳轮值小队|所有受伤友军各修复 2 点，不超过最大防御|for u in allies { if u.wounded { heal(u,min(2,u.maxDefense-u.defense)); } }
+wwiii.de|巴伐利亚工程营|随机另一名地面友军 +2/+2 并获得守护|for u in shuffle(others) { if u.ground { buff(u,2,2); grant(u,"guard"); break; } }
+wwiii.in|高原救护分队|每有一名受伤友军，总部 +2 防御。获得情报 1|for u in allies { if u.wounded { heal(hq,2); } } intel(me,1);
+wwiii.au|达尔文海上搜救队|随机撤回一个受伤友军，增加 1 个空点槽|for u in shuffle(others) { if u.wounded { recall(u); break; } } slots(me,1);
+wwiii.ca|极地通信站|前线敌军各 -1 攻击，获得情报 3|for u in enemies { if u.front { buff(u,-1,0); } } intel(me,3);
+wwiii.br|亚马孙河巡逻队|相邻友军各获得隐蔽。若没有相邻友军，抽 1 张|if neighbors(self).empty { draw(me,1); } for u in neighbors(self) { grant(u,"covert"); }
+wwiii.kr|仁川空情中心|每有一名敌方空军获得 2 情报。抽 1 张|for u in enemies { if u.air { intel(me,2); } } draw(me,1);
+wwiii.tr|海峡联合哨所|若敌军多于友军，对所有敌军造成 2 伤害。否则随机对一个敌军造成 3 伤害|if enemies.length>allies.length { blast(enemies,2); } else { damage(pick(enemies),3); }
+wwiii.es|伊比利亚护航队|所有友方战斗机 +1/+2，自身获得隐蔽|for u in allies { if u.kind=="fighter" { buff(u,1,2); } } grant(self,"covert");
+wwiii.eg|苏伊士护航站|若有友军驻守前线，抽 1 张并获得 2 指挥点。否则获得守护|if me.front { draw(me,1); credits(me,2); } else { grant(self,"guard"); }
+wwiii.za|好望角远行队|若牌库中少于 20 张牌，抽 2 张。否则增加 1 个空点槽|if me.deckSize<20 { draw(me,2); } else { slots(me,1); }
+wwiii.se|北境分散哨|若左右均无友军，获得 +3/+3。否则相邻单位各 +1/+1|if neighbors(self).empty { buff(self,3,3); } else { for u in neighbors(self) { buff(u,1,1); } }
+three.cosmos|红岸监听站|获得情报 3。若敌方手牌多于己方，令其随机弃 1 张|intel(me,3); if foe.handSize>me.handSize { discard(foe); }
+three.dark|黑暗森林广播站|若前线有人，双方总部各受 3 伤害。否则自己获得隐蔽|if me.front || foe.front { damage(enemyHQ,3); damage(hq,3); } else { grant(self,"covert"); }
+three.death|二维跌落边界|将所有前线单位的攻击设为 1|for u in allies { if u.front { setAttack(u,1); } } for u in enemies { if u.front { setAttack(u,1); } }
+three.wander|行星发动机组|增加 1 个空点槽。若点槽不少于 8，额外获得 2 指挥点|slots(me,1); if me.slots>=8 { credits(me,2); }
+three.ball|宏电子云团|随机对一个敌军和其相邻单位各造成 2 伤害|for u in shuffle(enemies) { blast(neighbors(u),2); damage(u,2); break; }
+three.sun|轨道反射镜组|总部 +2 防御。另一个随机友军获得 +2 攻击并重置行动|heal(hq,2); for u in shuffle(others) { buff(u,2,0); ready(u); break; }
+three.nova|星光城交接班|己方阵亡单位有 3 名以上时抽 2 张，否则其他友军各 +1 攻击|if me.losses>=3 { draw(me,2); } else { for u in others { buff(u,1,0); } }
+three.teacher|山村课堂|攻击不超过 2 的其他友军各 +1/+2，抽 1 张|for u in others { if u.attack<=2 { buff(u,1,2); } } draw(me,1);
+three.eyes|地层感知小组|每有一名受伤友军获得 1 情报，恢复该单位至满防|for u in allies { if u.wounded { intel(me,1); heal(u,u.maxDefense-u.defense); } }
+three.cannon|地心隧道列车|随机撤回一名前线敌军，再将自身行动费设为 0|for u in shuffle(enemies) { if u.front { recall(u); break; } } setOperation(self,0);
+three.poem|诗云演算核心|抽 3 张牌，再随机弃 2 张|draw(me,3); discard(me); discard(me);
+three.micro|微城培育舱|其他单位每有一名防御为 1，自身 +1/+1|for u in others { if u.defense==1 { buff(self,1,1); } } for u in enemies { if u.defense==1 { buff(self,1,1); } }
+three.morning|真理祭坛|抽 2 张，若手牌超过 5 张则自伤 3 点|draw(me,2); if me.handSize>5 { damage(self,3); }
+three.silence|日冕干扰阵列|压制双方所有空军。若敌方没有空军，获得情报 3|for u in allies { if u.air { pin(u); } } var n=0; for u in enemies { if u.air { pin(u); n=n+1; } } if n==0 { intel(me,3); }

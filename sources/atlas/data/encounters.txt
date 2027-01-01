@@ -1,0 +1,46 @@
+# SCP number or species.stage (1–4) | event | outcome | combat script
+008|kill|其他异常友军各 +1 攻击|for u in others { if has(u,"anomaly") { buff(u,1,0); } }
+009|hurt|随机压制一个未被压制的敌军|for u in shuffle(enemies) { if !u.pinned { pin(u); break; } }
+010|deploy|随机将一名地面敌军的攻击设为 1|for u in shuffle(enemies) { if u.ground { setAttack(u,1); break; } }
+012|turnEnd|若有受伤的友军，抽 1 张牌并对己方总部造成 1 点伤害|for u in allies { if u.wounded { draw(me,1); damage(hq,1); break; } }
+013|death|令一名随机友军获得烟幕|grant(pick(others),"smoke");
+015|allyDeploy|若新友军与自己相邻，双方各 +1 防御|if adjacent(self,source) { heal(source,1); heal(self,1); }
+016|hurt|自己 +1/+1。若攻击已达 7，再获得闪击|buff(self,1,1); if self.attack>=7 { grant(self,"blitz"); }
+018|afterAttack|随机对一个敌军造成 2 伤害，再对另一个随机友军造成 1 伤害|damage(pick(enemies),2); damage(pick(others),1);
+019|turnStart|若友军少于敌军，抽 1 张并获得 2 指挥点|if allies.length<enemies.length { draw(me,1); credits(me,2); }
+020|enemyMarch|使该敌军及其相邻单位各 -1/-1|for u in neighbors(source) { buff(u,-1,-1); } buff(source,-1,-1);
+021|deploy|使相邻的友军各获得 +1 攻击|for u in neighbors(self) { buff(u,1,0); }
+024|deploy|双方各抽 1 张。若对手手牌更多，自身 +2 攻击|draw(me,1); draw(foe,1); if foe.handSize>me.handSize { buff(self,2,0); }
+028|deploy|若手牌不多于 2 张，获得情报 2，否则获得 1 指挥点|if me.handSize<=2 { intel(me,2); } else { credits(me,1); }
+033|deploy|将一个随机攻击为奇数的敌军攻击减半，向下取整|for u in shuffle(enemies) { if u.attack%2==1 { setAttack(u,u.attack/2); break; } }
+035|deploy|将自己的攻击设为己方和敌方场上单位中的最高值|var n=self.attack; for u in allies { n=max(n,u.attack); } for u in enemies { n=max(n,u.attack); } setAttack(self,n);
+037|turnEnd|对双方前线单位各造成 1 伤害|for u in enemies { if u.front { damage(u,1); } } for u in allies { if u.front { damage(u,1); } }
+052|turnStart|若我方占领前线，随机撤回一个受伤友军并抽 1 张|if me.front { for u in shuffle(others) { if u.wounded { recall(u); draw(me,1); break; } } }
+087|enemyMarch|将踏入前线的单位攻击降至最多 2|setAttack(source,min(2,source.attack));
+093|deploy|随机选择一个敌军。若已受伤则撤回，否则压制|for u in shuffle(enemies) { if u.wounded { recall(u); } else { pin(u); } break; }
+1048|allyDeath|自身 +1 防御。若阵亡者是异常，额外 +1 攻击|heal(self,1); if has(source,"anomaly") { buff(self,1,0); }
+北极熊.4|allyDeploy|每当相邻友方单位入场，使其获得守护|if adjacent(self,source) { grant(source,"guard"); }
+狐狸.2|afterAttack|若防御不高于 2，返回手牌|if self.defense<=2 { recall(self); }
+兔子.1|deploy|若没有其他友军，获得闪击和 +1 攻击|if others.empty { grant(self,"blitz"); buff(self,1,0); }
+海龟.4|deploy|随机一个受伤友军恢复至满防并获得守护|for u in shuffle(others) { if u.wounded { heal(u,u.maxDefense-u.defense); grant(u,"guard"); break; } }
+河豚.2|hurt|随机对一个前线敌军造成 2 伤害|for u in shuffle(enemies) { if u.front { damage(u,2); break; } }
+美西螈.3|turnEnd|若受伤则修复 2 点，至多恢复到满防|if self.wounded { heal(self,min(2,self.maxDefense-self.defense)); }
+烈焰人.3|afterAttack|对敌方总部造成 1 伤害。若敌军有空军，再造成 1 伤害|damage(enemyHQ,1); for u in enemies { if u.air { damage(enemyHQ,1); break; } }
+岩浆怪.4|death|对所有前线敌军各造成 2 伤害|for u in enemies { if u.front { damage(u,2); } }
+炽足兽.2|enterFront|令一名随机其他友军的行动费归零|setOperation(pick(others),0);
+末影龙.4|deploy|将前线所有敌军撤回手牌|for u in enemies { if u.front { recall(u); } }
+末地蜻蜓.2|deploy|获得情报 2，若敌方没有空军，自身获得闪击|intel(me,2); var n=0; for u in enemies { if u.air { n=n+1; } } if n==0 { grant(self,"blitz"); }
+虚空蠕虫.4|deploy|抑制一名随机前线敌军及其相邻单位|for u in shuffle(enemies) { if u.front { for v in neighbors(u) { suppress(v); } suppress(u); break; } }
+娜迦.2|afterAttack|每有一名友方暮色单位，自身 +1 防御，最多 +3|heal(self,min(3,count(allies,"eco3")));
+渡鸦.2|deploy|获得情报 1，若场上有其他暮色单位，再抽 1 张|intel(me,1); if count(others,"eco3")>0 { draw(me,1); }
+红帽工兵.3|death|随机消灭一个防御不大于 3 的敌军|for u in shuffle(enemies) { if u.defense<=3 { destroy(u); break; } }
+蚊群.4|turnEnd|每有一名受伤敌军，友方总部 +1 防御|for u in enemies { if u.wounded { heal(hq,1); } }
+乌鸦.1|deploy|若有其他友军，随机一个友军获得隐蔽|grant(pick(others),"covert");
+切叶蚁.3|allyMarch|该友军若有迁徙，自身与它各 +1 攻击|if has(source,"eco4") { buff(self,1,0); buff(source,1,0); }
+虎鲸.4|kill|所有友方迁徙单位各 +1/+1|for u in allies { if has(u,"eco4") { buff(u,1,1); } }
+火龙.4|deploy|对所有敌军造成 2 伤害。每有一名受伤敌军，获得 1 情报|blast(enemies,2); for u in enemies { if u.wounded { intel(me,1); } }
+冰龙.4|deploy|压制所有地面敌军，随机对一名空军敌军造成 3 伤害|for u in enemies { if u.ground { pin(u); } } for u in shuffle(enemies) { if u.air { damage(u,3); break; } }
+电龙.4|deploy|随机对一名敌军造成 4 伤害，对其相邻单位各造成 2 伤害|for u in shuffle(enemies) { blast(neighbors(u),2); damage(u,4); break; }
+海蟒.4|kill|若有其他友军，令一名随机友军重置行动并 +2 攻击|for u in shuffle(others) { ready(u); buff(u,2,0); break; }
+塞壬.2|deploy|随机压制一名攻击至少 3 的敌军|for u in shuffle(enemies) { if u.attack>=3 { pin(u); break; } }
+大西洋鳕鱼.4|turnEnd|若有至少两名鱼群友军，抽 1 张牌|if count(allies,"eco6")>=2 { draw(me,1); }

@@ -1,0 +1,89 @@
+// Temporarily place under test/widgets in the client. See README.md.
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lscards/pack/kpack.dart';
+import 'package:lscards/deck/presets.dart';
+import 'package:lscards/state/desk.dart';
+import 'package:lscards/state/pack_shelf.dart';
+import 'package:lscards/state/store.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'harness.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late GameResources data;
+  const source = String.fromEnvironment('PACKS');
+  setUpAll(() async {
+    await prepareUi();
+    final repo = PackRepository(MemoryShelf());
+    await repo.read(builtIn: base);
+    for (final key in ['scp', 'mc', 'wwii', 'wwi', 'wwiii', 'three']) {
+      final bytes = File('$source/$key.kpack').readAsBytesSync();
+      final mod = KPack.decode(bytes);
+      final entry = await repo.add(mod);
+      final joined = await repo.enable(entry.slot, base);
+      stdout.writeln('$key -> ${joined.rules.cards.length}');
+    }
+    data = await GameResources.load(
+      base,
+      MemoryStore(),
+      repository: PackRepository(repo.shelf),
+    );
+    expect(data.restoreFailed, isFalse);
+    expect(data.repository.enabled.length, 6);
+    expect(data.initial.pack.lookup('alias.scp.c047'), contains('亚伯'));
+    expect(data.initial.pack.rules.cards.length, 17944);
+    expect(presets(data.initial.pack, strict: true).length, 126);
+  });
+  testWidgets('cold start, search by ID, team, old title and species', (
+    t,
+  ) async {
+    await mount(t, null, data: data, viewport: const Size(390, 844));
+    await t.ensureVisible(by('home-decks'));
+    await click(t, 'home-decks');
+    await click(t, 'new-blank');
+    final field = by('find-card');
+    await t.tap(field);
+    await t.pumpAndSettle();
+    addTearDown(t.view.resetViewInsets);
+    t.view.viewInsets = const FakeViewPadding(bottom: 340);
+    await t.pumpAndSettle();
+    for (final e in {
+      'SCP-005': 'case.005',
+      '万能钥匙': 'case.005',
+      'MTF Zeta-9': 'response.9',
+      '暮色松鼠': 'fauna.26.4.1',
+      'Null-7': 'scp.c023',
+      '淞沪·侦察班': 'wwii.china.u001',
+    }.entries) {
+      expect(t.testTextInput.isVisible, isTrue);
+      t.testTextInput.enterText(e.key);
+      await t.pumpAndSettle();
+      stdout.writeln('search ${e.key}');
+      expect(by('add-${e.value}'), findsOneWidget);
+      expect(t.takeException(), isNull);
+    }
+    t.view.resetViewInsets();
+    t.testTextInput.enterText('MTF');
+    await t.pumpAndSettle();
+    await t.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 800));
+    });
+    await t.pumpAndSettle();
+    await t.runAsync(() async {
+      final target = t.renderObject<RenderRepaintBoundary>(
+        find.byKey(frameKey),
+      );
+      final img = await target.toImage(pixelRatio: 2);
+      final png = await img.toByteData(format: ui.ImageByteFormat.png);
+      final file = File('build/review/atlas.png');
+      file.parent.createSync(recursive: true);
+      file.writeAsBytesSync(png!.buffer.asUint8List());
+      img.dispose();
+    });
+  }, timeout: const Timeout(Duration(minutes: 3)));
+}
