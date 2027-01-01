@@ -89,60 +89,132 @@ void main() {
   }, timeout: const Timeout(Duration(minutes: 3)));
   testWidgets('six oil sets in the real card frame', (t) async {
     final pack = data.initial.pack;
-    const ids = [
-      'wwi.fr.u001',
-      'china.sabre',
-      'wwiii.cn.u029',
-      'case.005',
-      'fauna.15.1.1',
-      'three.cosmos.u013',
-      'wwi.fr.u056',
-      'china.tigers',
-      'wwiii.cn.u058',
-      'scp.c018',
-      'fauna.26.4.1',
-      'three.wander.u013',
-    ];
-    final scene = Scaffold(
-      backgroundColor: const Color(0xff132022),
-      body: Center(
-        child: Wrap(
-          spacing: 16,
-          runSpacing: 18,
-          children: [
-            for (final id in ids)
-              SizedBox(
-                width: 200,
-                height: 280,
-                child: BattleCardWidget(
-                  pack: pack,
-                  card: pack.rules.cards[id]!,
-                  tilt: false,
-                  hoverTilt: false,
+    const samples = {
+      'oil-cards': [
+        'wwi.fr.u001',
+        'china.sabre',
+        'wwiii.cn.u029',
+        'case.005',
+        'fauna.15.1.1',
+        'three.cosmos.u013',
+        'wwi.fr.u056',
+        'china.tigers',
+        'wwiii.cn.u058',
+        'scp.c018',
+        'fauna.26.4.1',
+        'three.wander.u013',
+      ],
+      'wwi': [
+        'wwi.fr.u001',
+        'wwi.fr.u013',
+        'wwi.fr.u018',
+        'wwi.fr.u056',
+        'wwi.fr.r01',
+        'wwi.de.u008',
+        'wwi.fr.u048',
+        'wwi.fr.base',
+      ],
+      'wwii': [
+        'china.sabre',
+        'china.tigers',
+        'japan.chiHa',
+        'japan.zero',
+        'wwii.china.u013',
+        'wwii.de.u025',
+        'wwii.uk.r01',
+        'china.hq',
+      ],
+      'wwiii': [
+        'wwiii.cn.u029',
+        'wwiii.cn.u058',
+        'wwiii.cn.u060',
+        'wwiii.cn.u052',
+        'wwiii.cn.u001',
+        'wwiii.jp.u049',
+        'wwiii.us.r01',
+        'wwiii.cn.base',
+      ],
+      'three': [
+        'three.cosmos.u013',
+        'three.wander.u013',
+        'three.death.u013',
+        'three.teacher.u013',
+        'three.cosmos.u017',
+        'three.ball.u013',
+        'three.cosmos.r01',
+        'three.cosmos.base',
+      ],
+      'mc': [
+        'fauna.15.1.1',
+        'fauna.26.4.1',
+        'fauna.33.10.1',
+        'fauna.38.3.1',
+        'mc.c292',
+        'mc.pulse.29',
+        'mc.reef.31',
+        'mc.c008',
+      ],
+      'scp': [
+        'case.005',
+        'scp.c053',
+        'scp.c054',
+        'scp.c124',
+        'scp.c018',
+        'response.9',
+        'scp.c052',
+        'scp.c000',
+      ],
+    };
+    for (final sample in samples.entries) {
+      final ids = sample.value;
+      final scene = Scaffold(
+        backgroundColor: const Color(0xff132022),
+        body: Center(
+          child: Wrap(
+            spacing: 16,
+            runSpacing: 18,
+            children: [
+              for (final id in ids)
+                SizedBox(
+                  width: 200,
+                  height: 280,
+                  child: BattleCardWidget(
+                    pack: pack,
+                    card: pack.rules.cards[id]!,
+                    tilt: false,
+                    hoverTilt: false,
+                  ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
-      ),
-    );
-    await mount(t, scene, data: data, viewport: const Size(1320, 618));
-    final context = t.element(find.byType(Scaffold).first);
-    await t.runAsync(() async {
-      for (final id in ids) {
-        await precacheImage(MemoryImage(pack.artwork(id)!), context);
-      }
-      await Future<void>.delayed(const Duration(milliseconds: 150));
-    });
-    await t.pumpAndSettle();
-    expect(t.takeException(), isNull);
-    await t.runAsync(() async {
-      final area = t.renderObject<RenderRepaintBoundary>(find.byKey(frameKey));
-      final img = await area.toImage(pixelRatio: 2);
-      final png = await img.toByteData(format: ui.ImageByteFormat.png);
-      final file = File('build/review/oil-cards.png');
-      file.parent.createSync(recursive: true);
-      file.writeAsBytesSync(png!.buffer.asUint8List());
-      img.dispose();
-    });
-  });
+      );
+      await mount(
+        t,
+        scene,
+        data: data,
+        viewport: Size(ids.length == 12 ? 1320 : 888, 618),
+      );
+      final context = t.element(find.byType(Scaffold).first);
+      await t.runAsync(() async {
+        for (final id in ids) {
+          await precacheImage(MemoryImage(pack.artwork(id)!), context);
+        }
+        await Future<void>.delayed(const Duration(milliseconds: 150));
+      });
+      await t.pumpAndSettle();
+      expect(t.takeException(), isNull);
+      await t.runAsync(() async {
+        final area = t.renderObject<RenderRepaintBoundary>(
+          find.byKey(frameKey),
+        );
+        final img = await area.toImage(pixelRatio: 2);
+        final png = await img.toByteData(format: ui.ImageByteFormat.png);
+        final file = File('build/review/${sample.key}.png');
+        file.parent.createSync(recursive: true);
+        file.writeAsBytesSync(png!.buffer.asUint8List());
+        img.dispose();
+      });
+    }
+  }, timeout: const Timeout(Duration(minutes: 3)));
 }

@@ -212,6 +212,10 @@ def digest(file):
 
 checklist = dest / "SHA256SUMS.txt"
 checklist.write_text("".join(f"{digest(f)}  {f.name}\n" for f in packs.values()))
+# Include the tested client patch even when the reviewer used git apply
+# --index in a clean checkout without creating a local commit.
+subprocess.run(["git", "-C", client, "diff", "--quiet"], check=True)
+tree = subprocess.check_output(["git", "-C", client, "write-tree"], text=True).strip()
 source = dest / "client-source.zip"
 subprocess.run(
     [
@@ -223,7 +227,7 @@ subprocess.run(
         "--prefix=LSCards/",
         "-o",
         source.resolve(),
-        "HEAD",
+        tree,
     ],
     check=True,
 )

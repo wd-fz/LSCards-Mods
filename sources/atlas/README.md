@@ -1,6 +1,6 @@
 # LSCards 六模组油画版
 
-本目录按 DeepShawn 署名生成六个独立安装文件。它们使用本地扩容客户端，不参与正式目录的打包或签名。旧模组文件及其版本记录保持原样。安装步骤见 [START.txt](START.txt)，资料和署名见 [SOURCES.md](SOURCES.md)。
+本目录按 DeepShawn 署名生成六个独立安装文件。它们使用本地扩容客户端，不参与正式目录的打包或签名。原有安装包内容保持原样。试用步骤见[候选包说明](../../candidates/atlas/README.md)，导出后的离线包用法见 [START.txt](START.txt)，资料和署名见 [SOURCES.md](SOURCES.md)。
 
 | 模组 | 本地版本 | 新增可组牌 | 可组牌合计 | 新增预组 | 全部预组 |
 |---|---|---:|---:|---:|---:|
@@ -35,7 +35,7 @@
 
 ## 本地重建
 
-从 LSCards-Mods 的仓库根目录运行。原始包来自提交 89c5348 的 mods/scp/1.1.0.kpack、mods/mc/1.1.0.kpack、mods/deepshawn/1.2.0.kpack。使用 Python 3.12、Node.js 24、Flutter 3.50 和本地 LSCards 客户端提交 1297bec（基于 ba448c4）。请将环境变量 CLIENT 指向扩容客户端的绝对路径。
+从 LSCards-Mods 的仓库根目录运行。原始包来自提交 89c5348 的 mods/scp/1.1.0.kpack、mods/mc/1.1.0.kpack、mods/deepshawn/1.2.0.kpack。使用 Python 3.12、Node.js 24、Flutter 3.50 和应用了 [client.patch](client.patch) 的 LSCards。先按照[试用步骤](../../candidates/atlas/README.md)在独立检出中使用 git apply --index 应用测试补丁并设置 CLIENT。导出脚本根据该检出的 Git 暂存区打包客户端源码。
 
 ~~~sh
 (cd "$CLIENT" && flutter pub get)
@@ -46,6 +46,7 @@ dart --packages="$config" sources/atlas/build.dart --probe
 node sources/atlas/art.cjs
 node sources/atlas/audit.cjs
 dart --packages="$config" sources/atlas/build.dart
+python3 sources/atlas/review.py --client "$CLIENT" --compare
 dart --packages="$config" sources/atlas/check.dart "$CLIENT" --play
 dart --packages="$config" sources/atlas/index.dart
 node sources/atlas/thumbs.cjs
@@ -55,7 +56,7 @@ python3 sources/atlas/export.py "$CLIENT"
 
 输出目录为 draft/collection/export。校验程序将六个独立包和基础包组合，检测逆序网络规则、旧卡组分享码、单位命名、所有新增卡与专属产物的合法打出方式、反制触发与开发分支。传入 --play 还会运行 121 场自动对战，对动作序列进行序列化并由第二个引擎重演。
 
-下面的可选测试在客户端中逐个安装、启用并冷启动，模拟手机键盘出现后搜索中文、英文、编号与旧名。另用客户端组件渲染十二张跨包卡面，图片存至客户端 build/review 目录。测试脚本临时放在客户端，完成后删除。
+下面的可选测试在客户端中逐个安装、启用并冷启动，模拟手机键盘出现后搜索中文、英文、编号与旧名。另用客户端组件渲染十二张跨包卡面和六张各包示例图，图片存至客户端 build/review 目录。测试脚本临时放在客户端，完成后删除。
 
 ~~~sh
 set -eu
@@ -63,7 +64,7 @@ directory="$PWD/draft/collection"
 path="$CLIENT/test/widgets/atlas_local_test.dart"
 test ! -e "$path"
 cp sources/atlas/client_test.dart.in "$path"
-trap 'rm -f "$path"' EXIT
+trap 'rm -- "$path"' EXIT
 (cd "$CLIENT" && flutter test --timeout=10m --dart-define=PACKS="$directory" test/widgets/atlas_local_test.dart)
 ~~~
 

@@ -1,0 +1,18 @@
+{
+  "id": "wwi",
+  "title": "WWI",
+  "author": "DeepShawn",
+  "summary": "一战战场。10 个国家、2,500 张可组牌、10 套预组和 20 条开发路线。",
+  "category": "合集",
+  "license": "AGPL-3.0-only",
+  "screenshots": [
+    "cards.webp"
+  ],
+  "versions": [
+    {
+      "version": "1.0.1",
+      "minClient": "1.20.0",
+      "notes": "油画版。一战战场。10 个国家、2,500 张可组牌、10 套预组和 20 条开发路线。 此为未签名候选，需使用附带补丁的客户端。"
+    }
+  ]
+}

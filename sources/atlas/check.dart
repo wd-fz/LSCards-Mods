@@ -58,6 +58,12 @@ void main(List<String> args) {
       require(full.name(c.id) == mod.name(c.id), 'Wrong title ${c.id}');
       require(probe || full.artwork(c.id) != null, 'No art ${c.id}');
     }
+    for (final entry in mod.appearances.entries) {
+      require(
+        entry.value.art.isEmpty || mod.artwork(entry.key) != null,
+        'Missing appearance for ${entry.key} in $key',
+      );
+    }
     final newCards = (p['cards'] as List)
         .map((item) => rules[asJson(asJson(item)['rule'])['id'] as String])
         .toList();

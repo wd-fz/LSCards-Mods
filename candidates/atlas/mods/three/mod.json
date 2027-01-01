@@ -1,0 +1,18 @@
+{
+  "id": "three",
+  "title": "三体",
+  "author": "DeepShawn",
+  "summary": "14 组刘慈欣科幻题材、3,500 张可组牌、14 套预组和 28 条开发路线。",
+  "category": "合集",
+  "license": "AGPL-3.0-only",
+  "screenshots": [
+    "cards.webp"
+  ],
+  "versions": [
+    {
+      "version": "1.0.1",
+      "minClient": "1.20.0",
+      "notes": "油画版。14 组刘慈欣科幻题材、3,500 张可组牌、14 套预组和 28 条开发路线。 此为未签名候选，需使用附带补丁的客户端。"
+    }
+  ]
+}

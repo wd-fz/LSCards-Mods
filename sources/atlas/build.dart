@@ -231,6 +231,16 @@ KPack build(String key, {required bool art}) {
       );
     }
   }
+  // Faction portraits in the original China/Japan release refer to sheets
+  // replaced above. Use each HQ cell, keeping the faction's original tint.
+  for (final f in factions) {
+    final portrait = styles[f.id];
+    if (portrait == null || portrait.art.isEmpty) continue;
+    final hq = styles[f.hq];
+    styles[f.id] = hq == null
+        ? Appearance(color: portrait.color)
+        : hq.copyWith(color: portrait.color, foil: portrait.foil);
+  }
   final pack = KPack.create(
     id: profile.id,
     rules: rules,

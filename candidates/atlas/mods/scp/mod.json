@@ -1,0 +1,18 @@
+{
+  "id": "scp",
+  "title": "SCP",
+  "author": "DeepShawn",
+  "summary": "2,130 张可组牌，22 套预组。新增 1,500 个编号项目、92 支机动特遣队。可按旧名、编号和队名检索。",
+  "category": "合集",
+  "license": "CC BY-SA 3.0（SCP 衍生内容） / AGPL-3.0-only（程序）",
+  "screenshots": [
+    "cards.webp"
+  ],
+  "versions": [
+    {
+      "version": "1.2.1",
+      "minClient": "1.20.0",
+      "notes": "油画版。2,130 张可组牌，22 套预组。新增 1,500 个编号项目、92 支机动特遣队。可按旧名、编号和队名检索。 此为未签名候选，需使用附带补丁的客户端。"
+    }
+  ]
+}
