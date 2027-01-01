@@ -1,0 +1,122 @@
+[
+  {
+    "id": "pulse",
+    "title": "双脉冲工厂",
+    "faction": "overworld",
+    "theme": "红石自动化",
+    "concept": "用低费指令点亮铜线，叠到第二次脉冲打击敌军。",
+    "tip": "把「拉杆复位」和「跳线短路」留在同一回合，触发脉冲后再让轨道炮攻击。",
+    "project": "mc.pulse.32",
+    "keyword": "mc_pulse"
+  },
+  {
+    "id": "bell",
+    "title": "集市保卫战",
+    "faction": "overworld",
+    "theme": "村庄商队",
+    "concept": "鸣钟集结守护单位，利用交易换来下一波援军。",
+    "tip": "先用低费守卫守住集市，再部署商队。留出两个支援位给「跨村盟约」。",
+    "project": "mc.bell.32",
+    "keyword": "mc_bell"
+  },
+  {
+    "id": "dig",
+    "title": "陶片复原",
+    "faction": "overworld",
+    "theme": "古迹考古",
+    "concept": "让低费发掘单位在交换中补牌，再利用累计阵亡数打出伤害。",
+    "tip": "通过陶片和低费发掘单位保持手牌，手牌过多时先打出指令，再交换单位。",
+    "project": "mc.dig.32",
+    "keyword": "mc_dig"
+  },
+  {
+    "id": "reef",
+    "title": "潮心守望",
+    "faction": "overworld",
+    "theme": "海底遗迹",
+    "concept": "通过海晶和潮涌保护前线，相邻站位可以让修复效果交叠。",
+    "tip": "把潮涌单位放在两名守卫中间，用「暗流牵引」把一名敌军赶回支援线，再发动空袭。",
+    "project": "mc.reef.32",
+    "keyword": "mc_reef"
+  },
+  {
+    "id": "gold",
+    "title": "玄武岩金路",
+    "faction": "overworld",
+    "theme": "下界堡垒",
+    "concept": "以金锭交换战利品，主动舍弃卡牌换取节奏。",
+    "tip": "先打出手里想留下的牌，再部署易货单位。用金甲和灵魂疾行掩护反攻。",
+    "project": "mc.gold.32",
+    "keyword": "mc_gold"
+  },
+  {
+    "id": "rift",
+    "title": "折跃群岛",
+    "faction": "overworld",
+    "theme": "末地远航",
+    "concept": "折跃让突击队打完撤回，反复利用部署。",
+    "tip": "用折跃单位换取部署收益。手牌快满时先花掉珍珠，不要让返回的单位溢出。",
+    "project": "mc.rift.32",
+    "keyword": "mc_rift"
+  },
+  {
+    "id": "echo",
+    "title": "古城静默",
+    "faction": "overworld",
+    "theme": "深暗之域",
+    "concept": "让敌方指令触发回响，在对手行动时积攒攻击。",
+    "tip": "先伏下回响单位，等待对手打出指令。至少有两名友军时，先用「幽匿蔓延」再用「暗夜索敌」能压制全场敌军。",
+    "project": "mc.echo.32",
+    "keyword": "mc_echo"
+  },
+  {
+    "id": "vault",
+    "title": "试炼密库",
+    "faction": "overworld",
+    "theme": "试炼大厅",
+    "concept": "击毁目标取得下一轮的资源，把风弹和铜门留给高攻目标。",
+    "tip": "用风弹先压低敌军防御，再让试炼单位击毁。需要立刻站场时选铜门宝库。",
+    "project": "mc.vault.32",
+    "keyword": "mc_vault"
+  },
+  {
+    "id": "brew",
+    "title": "药水接力",
+    "faction": "overworld",
+    "theme": "酿造工坊",
+    "concept": "指令触发药效，持续为调制队伍补充防御。",
+    "tip": "先部署「萤石粉工匠」回收指挥点，再出「浓缩调配师」。每张低费药液都能强化酿造单位并追加一次随机伤害。",
+    "project": "mc.brew.32",
+    "keyword": "mc_brew"
+  },
+  {
+    "id": "frost",
+    "title": "细雪隘口",
+    "faction": "overworld",
+    "theme": "雪岭山地",
+    "concept": "先压制再集火，在山地保护下持续伏击。",
+    "tip": "先用冻足压制，再让追寒单位攻击。长冬能清掉被压制的敌军，别急着打掉这些目标。",
+    "project": "mc.frost.32",
+    "keyword": "mc_frost"
+  },
+  {
+    "id": "rail",
+    "title": "环线快运",
+    "faction": "overworld",
+    "theme": "铁轨运输",
+    "concept": "运载车到达前线时返还补给，借此部署第二梯队。",
+    "tip": "箱装矿车和平板矿车先到站，靠返还的指挥点继续铺场。多名友军占领前线时再用「装卸站」补牌。",
+    "project": "mc.rail.32",
+    "keyword": "mc_rail"
+  },
+  {
+    "id": "rune",
+    "title": "书架回廊",
+    "faction": "overworld",
+    "theme": "附魔书库",
+    "concept": "在附魔台周围布置书架，靠相邻站位把经验传给下一位。",
+    "tip": "先放「书架匠」，在它两侧部署友军。用「书架围阵」让位于中间的单位获得两份加成。",
+    "project": "mc.rune.32",
+    "keyword": "mc_rune"
+  }
+]

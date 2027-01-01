@@ -1,0 +1,74 @@
+[
+  {
+    "id": "mc_pulse",
+    "name": "脉冲",
+    "description": "己方每打出两张指令，随机对一个敌军造成 2 伤害。",
+    "source": "on allyOrder { add(self,\"红石\",1); if get(self,\"红石\")>=2 { set(self,\"红石\",0); damage(pick(enemies),2); } }"
+  },
+  {
+    "id": "mc_bell",
+    "name": "集市",
+    "description": "另一名友军部署时，若本单位在支援线，总部 +1 防御。",
+    "source": "on allyDeploy when !self.front { heal(hq,1); }"
+  },
+  {
+    "id": "mc_dig",
+    "name": "发掘",
+    "description": "亡计，若己方手牌不超过 5 张，抽 1 张牌。",
+    "source": "on death when me.handSize<=5 { draw(me,1); }"
+  },
+  {
+    "id": "mc_reef",
+    "name": "潮涌",
+    "description": "己方回合结束时，相邻受伤友军各恢复 2 防御，不超过上限。",
+    "source": "on turnEnd { for u in neighbors(self) { if u.wounded { heal(u,min(2,u.maxDefense-u.defense)); } } }"
+  },
+  {
+    "id": "mc_gold",
+    "name": "易货",
+    "description": "部署时，若手中有牌，随机弃 1 张再抽 2 张。",
+    "source": "on deploy when me.handSize>0 { discard(me); draw(me,2); }"
+  },
+  {
+    "id": "mc_rift",
+    "name": "折跃",
+    "description": "主动攻击后若存活，回到己方手牌。",
+    "source": "on afterAttack { recall(self); }"
+  },
+  {
+    "id": "mc_echo",
+    "name": "回响",
+    "description": "每当对手使用指令，自身 +2 攻击。",
+    "source": "on enemyOrder { buff(self,2,0); }"
+  },
+  {
+    "id": "mc_vault",
+    "name": "试炼",
+    "description": "击毁单位后，抽 1 张牌且自身 +1/+1。",
+    "source": "on kill { draw(me,1); buff(self,1,1); }"
+  },
+  {
+    "id": "mc_brew",
+    "name": "酿造",
+    "description": "每当己方使用指令，自身 +1 防御。",
+    "source": "on allyOrder { heal(self,1); }"
+  },
+  {
+    "id": "mc_frost",
+    "name": "追寒",
+    "description": "主动攻击被压制的目标后，自身 +1/+2。",
+    "source": "on afterAttack when target.pinned { buff(self,1,2); }"
+  },
+  {
+    "id": "mc_rail",
+    "name": "到站",
+    "description": "进入前线时，获得 2 指挥点。",
+    "source": "on enterFront { credits(me,2); }"
+  },
+  {
+    "id": "mc_rune",
+    "name": "传习",
+    "description": "其他友军在相邻位置部署时，令它 +1/+1。",
+    "source": "on allyDeploy when adjacent(self,source) { buff(source,1,1); }"
+  }
+]

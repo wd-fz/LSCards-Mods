@@ -1,0 +1,6249 @@
+[
+  {
+    "name": "进料口值班员",
+    "text": "精加工。部署，总部 +1 防御。",
+    "art": "scp-x01/0",
+    "rule": {
+      "id": "scp.clock.01",
+      "faction": "foundation",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on deploy { heal(hq,1); }",
+      "operation": 0,
+      "attack": 1,
+      "health": 3,
+      "keywords": {
+        "scp_clock": 1
+      }
+    }
+  },
+  {
+    "name": "齿轮验收员",
+    "text": "闪击。亡计，获得 1 指挥点。",
+    "art": "scp-x01/1",
+    "rule": {
+      "id": "scp.clock.02",
+      "faction": "foundation",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on death { credits(me,1); }",
+      "operation": 0,
+      "attack": 2,
+      "health": 2,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "黄铜样件",
+    "text": "SCP、精加工。",
+    "art": "scp-x01/2",
+    "rule": {
+      "id": "scp.clock.03",
+      "faction": "foundation",
+      "kind": "tank",
+      "cost": 2,
+      "rarity": "standard",
+      "operation": 1,
+      "attack": 2,
+      "health": 4,
+      "keywords": {
+        "anomaly": 1,
+        "scp_clock": 1
+      }
+    }
+  },
+  {
+    "name": "有机物审查员",
+    "text": "守护。部署，获得情报 1。",
+    "art": "scp-x01/3",
+    "rule": {
+      "id": "scp.clock.04",
+      "faction": "foundation",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { intel(me,1); }",
+      "operation": 1,
+      "attack": 2,
+      "health": 4,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "白板实验员",
+    "text": "精加工。部署，获得「倒转刻度」。",
+    "art": "scp-x01/4",
+    "rule": {
+      "id": "scp.clock.05",
+      "faction": "foundation",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { create(me,\"scp.clock.23\"); }",
+      "operation": 1,
+      "attack": 2,
+      "health": 3,
+      "keywords": {
+        "scp_clock": 1
+      }
+    }
+  },
+  {
+    "name": "校准机械臂",
+    "text": "精加工。部署，随机对一个敌军造成 2 伤害。",
+    "art": "scp-x01/5",
+    "rule": {
+      "id": "scp.clock.06",
+      "faction": "foundation",
+      "kind": "artillery",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { damage(pick(enemies),2); }",
+      "operation": 2,
+      "attack": 3,
+      "health": 3,
+      "keywords": {
+        "scp_clock": 1
+      }
+    }
+  },
+  {
+    "name": "事故应答人",
+    "text": "伏击。亡计，抽 1 张牌。",
+    "art": "scp-x01/6",
+    "rule": {
+      "id": "scp.clock.07",
+      "faction": "foundation",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on death { draw(me,1); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 4,
+      "traits": [
+        "ambush"
+      ]
+    }
+  },
+  {
+    "name": "铜管巡线队",
+    "text": "重甲 1、守护。",
+    "art": "scp-x01/7",
+    "rule": {
+      "id": "scp.clock.08",
+      "faction": "foundation",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "operation": 1,
+      "attack": 3,
+      "health": 6,
+      "armor": 1,
+      "traits": [
+        "armor",
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "进料输送车",
+    "text": "精加工。进入前线时，获得 2 指挥点。",
+    "art": "scp-x01/8",
+    "rule": {
+      "id": "scp.clock.09",
+      "faction": "foundation",
+      "kind": "tank",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enterFront { credits(me,2); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 5,
+      "keywords": {
+        "scp_clock": 1
+      }
+    }
+  },
+  {
+    "name": "拆解助手",
+    "text": "冲击。部署，随机抑制一个敌军。",
+    "art": "scp-x01/9",
+    "rule": {
+      "id": "scp.clock.10",
+      "faction": "foundation",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { suppress(pick(enemies)); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 3,
+      "traits": [
+        "shock"
+      ]
+    }
+  },
+  {
+    "name": "粗加工重锤",
+    "text": "闪击。部署，己方总部受到 1 伤害。",
+    "art": "scp-x01/10",
+    "rule": {
+      "id": "scp.clock.11",
+      "faction": "foundation",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { damage(hq,1); }",
+      "operation": 0,
+      "attack": 5,
+      "health": 5,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "一比一复制架",
+    "text": "SCP、精加工。部署，召唤「进料口值班员」。",
+    "art": "scp-x01/11",
+    "rule": {
+      "id": "scp.clock.12",
+      "faction": "foundation",
+      "kind": "artillery",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { summon(me,\"scp.clock.01\"); }",
+      "operation": 2,
+      "attack": 2,
+      "health": 5,
+      "keywords": {
+        "anomaly": 1,
+        "scp_clock": 1
+      }
+    }
+  },
+  {
+    "name": "精密仪表师",
+    "text": "精加工。其他友军部署时，相邻友军 +1 防御。",
+    "art": "scp-x01/12",
+    "rule": {
+      "id": "scp.clock.13",
+      "faction": "foundation",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on allyDeploy { for u in neighbors(self) { buff(u,0,1); } }",
+      "operation": 1,
+      "attack": 4,
+      "health": 5,
+      "keywords": {
+        "scp_clock": 1
+      }
+    }
+  },
+  {
+    "name": "异常器材车",
+    "text": "守护、SCP。友方总部受伤后，获得 1 指挥点。",
+    "art": "scp-x01/13",
+    "rule": {
+      "id": "scp.clock.14",
+      "faction": "foundation",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on hqHurt { credits(me,1); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 6,
+      "traits": [
+        "guard"
+      ],
+      "keywords": {
+        "anomaly": 1
+      }
+    }
+  },
+  {
+    "name": "热压舱机组",
+    "text": "精加工。己方使用指令后，总部 +2 防御。",
+    "art": "scp-x01/14",
+    "rule": {
+      "id": "scp.clock.15",
+      "faction": "foundation",
+      "kind": "infantry",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on allyOrder { heal(hq,2); }",
+      "operation": 2,
+      "attack": 5,
+      "health": 6,
+      "keywords": {
+        "scp_clock": 1
+      }
+    }
+  },
+  {
+    "name": "精钢飞梭",
+    "text": "闪击、冲击。部署，获得情报 2。",
+    "art": "scp-x01/15",
+    "rule": {
+      "id": "scp.clock.16",
+      "faction": "foundation",
+      "kind": "fighter",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { intel(me,2); }",
+      "operation": 1,
+      "attack": 5,
+      "health": 5,
+      "traits": [
+        "blitz",
+        "shock"
+      ]
+    }
+  },
+  {
+    "name": "失衡摆轮",
+    "text": "SCP、精加工。攻击后，对所有敌军造成 2 伤害。",
+    "art": "scp-x02/0",
+    "rule": {
+      "id": "scp.clock.17",
+      "faction": "foundation",
+      "kind": "artillery",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on afterAttack { blast(enemies,2); }",
+      "operation": 3,
+      "attack": 6,
+      "health": 4,
+      "keywords": {
+        "anomaly": 1,
+        "scp_clock": 1
+      }
+    }
+  },
+  {
+    "name": "发条装甲组",
+    "text": "重甲 1。部署，获得「抛光刀口」。",
+    "art": "scp-x02/1",
+    "rule": {
+      "id": "scp.clock.18",
+      "faction": "foundation",
+      "kind": "tank",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on deploy { create(me,\"scp.clock.26\"); }",
+      "operation": 2,
+      "attack": 6,
+      "health": 7,
+      "armor": 1,
+      "traits": [
+        "armor"
+      ]
+    }
+  },
+  {
+    "name": "输出舱监管员",
+    "text": "守护、精加工。部署，抽 2 张牌。",
+    "art": "scp-x02/2",
+    "rule": {
+      "id": "scp.clock.19",
+      "faction": "foundation",
+      "kind": "infantry",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on deploy { draw(me,2); }",
+      "operation": 2,
+      "attack": 6,
+      "health": 8,
+      "traits": [
+        "guard"
+      ],
+      "keywords": {
+        "scp_clock": 1
+      }
+    }
+  },
+  {
+    "name": "自律工坊",
+    "text": "重甲 2、SCP。回合开始，召唤「黄铜样件」。",
+    "art": "scp-x02/3",
+    "rule": {
+      "id": "scp.clock.20",
+      "faction": "foundation",
+      "kind": "tank",
+      "cost": 8,
+      "rarity": "elite",
+      "script": "on turnStart { summon(me,\"scp.clock.03\"); }",
+      "operation": 3,
+      "attack": 7,
+      "health": 8,
+      "armor": 2,
+      "traits": [
+        "armor"
+      ],
+      "keywords": {
+        "anomaly": 1
+      }
+    }
+  },
+  {
+    "name": "静电分解塔",
+    "text": "精加工。部署，抑制所有敌军。",
+    "art": "scp-x02/4",
+    "rule": {
+      "id": "scp.clock.21",
+      "faction": "foundation",
+      "kind": "artillery",
+      "cost": 9,
+      "rarity": "elite",
+      "script": "on deploy { for u in enemies { suppress(u); } }",
+      "operation": 4,
+      "attack": 8,
+      "health": 7,
+      "keywords": {
+        "scp_clock": 1
+      }
+    }
+  },
+  {
+    "name": "巨型发条引擎",
+    "text": "重甲 1、精加工、SCP。部署，召唤「校准机械臂」，召唤「精密仪表师」。",
+    "art": "scp-x02/5",
+    "rule": {
+      "id": "scp.clock.22",
+      "faction": "foundation",
+      "kind": "tank",
+      "cost": 12,
+      "rarity": "elite",
+      "script": "on deploy { summon(me,\"scp.clock.06\"); summon(me,\"scp.clock.13\"); }",
+      "operation": 4,
+      "attack": 10,
+      "health": 12,
+      "armor": 1,
+      "traits": [
+        "armor"
+      ],
+      "keywords": {
+        "scp_clock": 1,
+        "anomaly": 1
+      }
+    }
+  },
+  {
+    "name": "倒转刻度",
+    "text": "一个友军 +1 攻击，抽 1 张牌。",
+    "art": "scp-x02/6",
+    "rule": {
+      "id": "scp.clock.23",
+      "faction": "foundation",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { buff(target,1,0); draw(me,1); }"
+    }
+  },
+  {
+    "name": "入场检查",
+    "text": "获得情报 2，压制一个敌军。",
+    "art": "scp-x02/7",
+    "rule": {
+      "id": "scp.clock.24",
+      "faction": "foundation",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "target enemy;\non deploy { intel(me,2); pin(target); }"
+    }
+  },
+  {
+    "name": "安全试投",
+    "text": "一名友军获得精加工，并获得 +2/+1。",
+    "art": "scp-x02/8",
+    "rule": {
+      "id": "scp.clock.25",
+      "faction": "foundation",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { grant(target,\"scp_clock\"); buff(target,2,1); }"
+    }
+  },
+  {
+    "name": "抛光刀口",
+    "text": "一个友军 +2/+1，并获得伏击。",
+    "art": "scp-x02/9",
+    "rule": {
+      "id": "scp.clock.26",
+      "faction": "foundation",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { buff(target,2,1); grant(target,\"ambush\"); }"
+    }
+  },
+  {
+    "name": "一比一换位",
+    "text": "将一个友军撤回手牌，召唤「黄铜样件」，抽 1 张牌。",
+    "art": "scp-x02/10",
+    "rule": {
+      "id": "scp.clock.27",
+      "faction": "foundation",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { recall(target); summon(me,\"scp.clock.03\"); draw(me,1); }"
+    }
+  },
+  {
+    "name": "关闭排气阀",
+    "text": "抑制一个敌军，对其造成 3 伤害。",
+    "art": "scp-x02/11",
+    "rule": {
+      "id": "scp.clock.28",
+      "faction": "foundation",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target enemy;\non deploy { suppress(target); damage(target,3); }"
+    }
+  },
+  {
+    "name": "投入原料",
+    "text": "消灭一个友军，抽 3 张牌，获得 2 指挥点。",
+    "art": "scp-x02/12",
+    "rule": {
+      "id": "scp.clock.29",
+      "faction": "foundation",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { destroy(target); draw(me,3); credits(me,2); }"
+    }
+  },
+  {
+    "name": "超粗模式",
+    "text": "消灭一个敌军，随机弃掉己方一张手牌，抽 2 张牌。",
+    "art": "scp-x02/13",
+    "rule": {
+      "id": "scp.clock.30",
+      "faction": "foundation",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "target enemy;\non deploy { destroy(target); discard(me); draw(me,2); }"
+    }
+  },
+  {
+    "name": "黄铜传动",
+    "text": "所有友军 +1/+1，所有友军获得精加工。",
+    "art": "scp-x02/14",
+    "rule": {
+      "id": "scp.clock.31",
+      "faction": "foundation",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { for u in allies { buff(u,1,1); } for u in allies { grant(u,\"scp_clock\"); } }"
+    }
+  },
+  {
+    "name": "黄灯待机",
+    "text": "压制所有敌军，总部 +4 防御。",
+    "art": "scp-x02/15",
+    "rule": {
+      "id": "scp.clock.32",
+      "faction": "foundation",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { for u in enemies { pin(u); } heal(hq,4); }"
+    }
+  },
+  {
+    "name": "清空输出室",
+    "text": "对支援线敌军造成 5 伤害，抽 1 张牌。",
+    "art": "scp-x03/0",
+    "rule": {
+      "id": "scp.clock.33",
+      "faction": "foundation",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on deploy { for u in enemies { if !u.front { damage(u,5); } } draw(me,1); }"
+    }
+  },
+  {
+    "name": "翻修生产线",
+    "text": "召唤一个黄铜样件，然后令所有精加工友军 +3/+4。",
+    "art": "scp-x03/1",
+    "rule": {
+      "id": "scp.clock.34",
+      "faction": "foundation",
+      "kind": "order",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on deploy { summon(me,\"scp.clock.03\"); for u in allies { if has(u,\"scp_clock\") { buff(u,3,4); } } }"
+    }
+  },
+  {
+    "name": "极限扭矩",
+    "text": "所有友军 +4 攻击，所有友军行动费减 1，压制所有敌军。",
+    "art": "scp-x03/2",
+    "rule": {
+      "id": "scp.clock.35",
+      "faction": "foundation",
+      "kind": "order",
+      "cost": 9,
+      "rarity": "elite",
+      "script": "on deploy { for u in allies { buff(u,4,0); } for u in allies { setOperation(u,u.operation-1); } for u in enemies { pin(u); } }"
+    }
+  },
+  {
+    "name": "试验中断",
+    "text": "敌方打出单位时，取消该行动，随机弃掉己方一张手牌。",
+    "art": "scp-x03/3",
+    "rule": {
+      "id": "scp.clock.36",
+      "faction": "foundation",
+      "kind": "counter",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on enemyPlay when playedKind!=\"order\" { cancel(); discard(me); }"
+    }
+  },
+  {
+    "name": "咬合故障",
+    "text": "敌军攻击时，抑制攻击者，对攻击者造成 3 伤害。",
+    "art": "scp-x03/4",
+    "rule": {
+      "id": "scp.clock.37",
+      "faction": "foundation",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on enemyAttack { suppress(source); damage(source,3); }"
+    }
+  },
+  {
+    "name": "弹簧回弹",
+    "text": "敌军攻击单位时，将攻击者撤回手牌，随机对一个敌军造成 2 伤害。",
+    "art": "scp-x03/5",
+    "rule": {
+      "id": "scp.clock.38",
+      "faction": "foundation",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enemyAttack when !target.hq { recall(source); damage(pick(enemies),2); }"
+    }
+  },
+  {
+    "name": "产线封锁",
+    "text": "敌方打出指令时，取消该行动，召唤「校准机械臂」。",
+    "art": "scp-x03/6",
+    "rule": {
+      "id": "scp.clock.39",
+      "faction": "foundation",
+      "kind": "counter",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on enemyPlay when playedKind==\"order\" { cancel(); summon(me,\"scp.clock.06\"); }"
+    }
+  },
+  {
+    "name": "914 档位开发",
+    "text": "开发，选择「精加工输出箱」或「超精加工开发」加入手牌。",
+    "art": "scp-x03/7",
+    "rule": {
+      "id": "scp.clock.40",
+      "faction": "foundation",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "精加工输出箱"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "scp.clock.41"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "超精加工开发"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "scp.clock.42"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "精加工输出箱",
+    "text": "一个友军 +3/+3，并获得精加工，抽 1 张牌。",
+    "art": "scp-x03/8",
+    "rule": {
+      "id": "scp.clock.41",
+      "faction": "foundation",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "standard",
+      "token": true,
+      "script": "target ally;\non deploy { buff(target,3,3); grant(target,\"scp_clock\"); draw(me,1); }"
+    }
+  },
+  {
+    "name": "超精加工开发",
+    "text": "开发，选择「全自动校准矩阵」或「超精扭矩场」加入手牌。",
+    "art": "scp-x03/9",
+    "rule": {
+      "id": "scp.clock.42",
+      "faction": "foundation",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "standard",
+      "token": true,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "全自动校准矩阵"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "scp.clock.43"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "超精扭矩场"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "scp.clock.44"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "全自动校准矩阵",
+    "text": "重甲 2、精加工、SCP。己方使用指令后，所有友军 +1/+1。",
+    "art": "scp-x03/10",
+    "rule": {
+      "id": "scp.clock.43",
+      "faction": "foundation",
+      "kind": "tank",
+      "cost": 6,
+      "rarity": "standard",
+      "token": true,
+      "script": "on allyOrder { for u in allies { buff(u,1,1); } }",
+      "operation": 2,
+      "attack": 6,
+      "health": 8,
+      "armor": 2,
+      "traits": [
+        "armor"
+      ],
+      "keywords": {
+        "scp_clock": 1,
+        "anomaly": 1
+      }
+    }
+  },
+  {
+    "name": "超精扭矩场",
+    "text": "所有友军 +3/+3，友军全体获得闪击，所有友军行动费减 1。",
+    "art": "scp-x03/11",
+    "rule": {
+      "id": "scp.clock.44",
+      "faction": "foundation",
+      "kind": "order",
+      "cost": 7,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { for u in allies { buff(u,3,3); } for u in allies { grant(u,\"blitz\"); } for u in allies { setOperation(u,u.operation-1); } }"
+    }
+  },
+  {
+    "name": "议事厅速记员",
+    "text": "审议。部署，获得情报 2。",
+    "art": "scp-x03/12",
+    "rule": {
+      "id": "scp.mandate.01",
+      "faction": "site00",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on deploy { intel(me,2); }",
+      "operation": 0,
+      "attack": 1,
+      "health": 2,
+      "keywords": {
+        "scp_mandate": 1
+      }
+    }
+  },
+  {
+    "name": "密函跑腿员",
+    "text": "MTF。亡计，获得 2 指挥点。",
+    "art": "scp-x03/13",
+    "rule": {
+      "id": "scp.mandate.02",
+      "faction": "site00",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on death { credits(me,2); }",
+      "operation": 0,
+      "attack": 2,
+      "health": 1,
+      "keywords": {
+        "mtf": 1
+      }
+    }
+  },
+  {
+    "name": "帐目保管人",
+    "text": "守护、审议。",
+    "art": "scp-x03/14",
+    "rule": {
+      "id": "scp.mandate.03",
+      "faction": "site00",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "operation": 1,
+      "attack": 2,
+      "health": 4,
+      "traits": [
+        "guard"
+      ],
+      "keywords": {
+        "scp_mandate": 1
+      }
+    }
+  },
+  {
+    "name": "闭门哨兵",
+    "text": "守护。部署，己方总部受到 1 伤害。",
+    "art": "scp-x03/15",
+    "rule": {
+      "id": "scp.mandate.04",
+      "faction": "site00",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { damage(hq,1); }",
+      "operation": 1,
+      "attack": 2,
+      "health": 5,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "联络直升机",
+    "text": "闪击。部署，获得情报 2。",
+    "art": "scp-x04/0",
+    "rule": {
+      "id": "scp.mandate.05",
+      "faction": "site00",
+      "kind": "fighter",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { intel(me,2); }",
+      "operation": 0,
+      "attack": 2,
+      "health": 2,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "随行观察员",
+    "text": "烟幕。回合结束，总部 +2 防御。",
+    "art": "scp-x04/1",
+    "rule": {
+      "id": "scp.mandate.06",
+      "faction": "site00",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on turnEnd { heal(hq,2); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 4,
+      "traits": [
+        "smoke"
+      ]
+    }
+  },
+  {
+    "name": "夜间书记官",
+    "text": "审议。敌方使用指令后，获得情报 2。",
+    "art": "scp-x04/2",
+    "rule": {
+      "id": "scp.mandate.07",
+      "faction": "site00",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enemyOrder { intel(me,2); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 4,
+      "keywords": {
+        "scp_mandate": 1
+      }
+    }
+  },
+  {
+    "name": "密件装甲车",
+    "text": "重甲 1。亡计，总部 +1 防御。",
+    "art": "scp-x04/3",
+    "rule": {
+      "id": "scp.mandate.08",
+      "faction": "site00",
+      "kind": "tank",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on death { heal(hq,1); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 6,
+      "armor": 1,
+      "traits": [
+        "armor"
+      ]
+    }
+  },
+  {
+    "name": "委员会审计员",
+    "text": "审议。部署，抽 1 张牌。",
+    "art": "scp-x04/4",
+    "rule": {
+      "id": "scp.mandate.09",
+      "faction": "site00",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { draw(me,1); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 3,
+      "keywords": {
+        "scp_mandate": 1
+      }
+    }
+  },
+  {
+    "name": "加密信标车",
+    "text": "审议。回合开始，获得 1 指挥点。",
+    "art": "scp-x04/5",
+    "rule": {
+      "id": "scp.mandate.10",
+      "faction": "site00",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on turnStart { credits(me,1); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 6,
+      "keywords": {
+        "scp_mandate": 1
+      }
+    }
+  },
+  {
+    "name": "表决计票员",
+    "text": "审议。友方总部受伤后，总部 +2 防御。",
+    "art": "scp-x04/6",
+    "rule": {
+      "id": "scp.mandate.11",
+      "faction": "site00",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on hqHurt { heal(hq,2); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 5,
+      "keywords": {
+        "scp_mandate": 1
+      }
+    }
+  },
+  {
+    "name": "站点静默组",
+    "text": "隐蔽、MTF。敌军进入前线时，随机压制一个敌军。",
+    "art": "scp-x04/7",
+    "rule": {
+      "id": "scp.mandate.12",
+      "faction": "site00",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on enemyMarch { pin(pick(enemies)); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 4,
+      "traits": [
+        "covert"
+      ],
+      "keywords": {
+        "mtf": 1
+      }
+    }
+  },
+  {
+    "name": "直辖卫队",
+    "text": "守护、MTF。部署，总部 +2 防御。",
+    "art": "scp-x04/8",
+    "rule": {
+      "id": "scp.mandate.13",
+      "faction": "site00",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { heal(hq,2); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 6,
+      "traits": [
+        "guard"
+      ],
+      "keywords": {
+        "mtf": 1
+      }
+    }
+  },
+  {
+    "name": "安保指挥艇",
+    "text": "伏击、审议。部署，随机压制至多 2 个敌军。",
+    "art": "scp-x04/9",
+    "rule": {
+      "id": "scp.mandate.14",
+      "faction": "site00",
+      "kind": "fighter",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { var n=0; for u in shuffle(enemies) { if n>=2 { break; } pin(u); n+=1; } }",
+      "operation": 2,
+      "attack": 5,
+      "health": 5,
+      "traits": [
+        "ambush"
+      ],
+      "keywords": {
+        "scp_mandate": 1
+      }
+    }
+  },
+  {
+    "name": "帷幕巡视员",
+    "text": "烟幕、审议。回合结束，抽 1 张牌。",
+    "art": "scp-x04/10",
+    "rule": {
+      "id": "scp.mandate.15",
+      "faction": "site00",
+      "kind": "infantry",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on turnEnd { draw(me,1); }",
+      "operation": 2,
+      "attack": 4,
+      "health": 6,
+      "traits": [
+        "smoke"
+      ],
+      "keywords": {
+        "scp_mandate": 1
+      }
+    }
+  },
+  {
+    "name": "非常设代表",
+    "text": "闪击。亡计，增加 1 个空点槽。",
+    "art": "scp-x04/11",
+    "rule": {
+      "id": "scp.mandate.16",
+      "faction": "site00",
+      "kind": "infantry",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on death { slots(me,1); }",
+      "operation": 1,
+      "attack": 5,
+      "health": 5,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "行动预算官",
+    "text": "审议。部署，增加 2 个空点槽。",
+    "art": "scp-x04/12",
+    "rule": {
+      "id": "scp.mandate.17",
+      "faction": "site00",
+      "kind": "infantry",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on deploy { slots(me,2); }",
+      "operation": 2,
+      "attack": 5,
+      "health": 7,
+      "keywords": {
+        "scp_mandate": 1
+      }
+    }
+  },
+  {
+    "name": "制衡火力组",
+    "text": "审议。攻击后，对前线敌军造成 3 伤害。",
+    "art": "scp-x04/13",
+    "rule": {
+      "id": "scp.mandate.18",
+      "faction": "site00",
+      "kind": "artillery",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on afterAttack { for u in enemies { if u.front { damage(u,3); } } }",
+      "operation": 3,
+      "attack": 5,
+      "health": 5,
+      "keywords": {
+        "scp_mandate": 1
+      }
+    }
+  },
+  {
+    "name": "黑色专列",
+    "text": "守护、重甲 2。部署，获得情报 3。",
+    "art": "scp-x04/14",
+    "rule": {
+      "id": "scp.mandate.19",
+      "faction": "site00",
+      "kind": "tank",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on deploy { intel(me,3); }",
+      "operation": 2,
+      "attack": 7,
+      "health": 8,
+      "armor": 2,
+      "traits": [
+        "guard",
+        "armor"
+      ]
+    }
+  },
+  {
+    "name": "议长护航队",
+    "text": "闪击、冲击。部署，总部 +5 防御。",
+    "art": "scp-x04/15",
+    "rule": {
+      "id": "scp.mandate.20",
+      "faction": "site00",
+      "kind": "fighter",
+      "cost": 8,
+      "rarity": "elite",
+      "script": "on deploy { heal(hq,5); }",
+      "operation": 2,
+      "attack": 8,
+      "health": 6,
+      "traits": [
+        "blitz",
+        "shock"
+      ]
+    }
+  },
+  {
+    "name": "决议执行部",
+    "text": "重甲 2、审议。部署，获得情报 4，对所有敌军造成 3 伤害。",
+    "art": "scp-x05/0",
+    "rule": {
+      "id": "scp.mandate.21",
+      "faction": "site00",
+      "kind": "tank",
+      "cost": 9,
+      "rarity": "elite",
+      "script": "on deploy { intel(me,4); blast(enemies,3); }",
+      "operation": 3,
+      "attack": 8,
+      "health": 9,
+      "armor": 2,
+      "traits": [
+        "armor"
+      ],
+      "keywords": {
+        "scp_mandate": 1
+      }
+    }
+  },
+  {
+    "name": "无记名裁决",
+    "text": "审议。部署，随机消灭至多 2 个敌军。",
+    "art": "scp-x05/1",
+    "rule": {
+      "id": "scp.mandate.22",
+      "faction": "site00",
+      "kind": "bomber",
+      "cost": 10,
+      "rarity": "elite",
+      "script": "on deploy { var n=0; for u in shuffle(enemies) { if n>=2 { break; } destroy(u); n+=1; } }",
+      "operation": 3,
+      "attack": 9,
+      "health": 7,
+      "keywords": {
+        "scp_mandate": 1
+      }
+    }
+  },
+  {
+    "name": "临时通行证",
+    "text": "一个友军获得闪击，获得情报 1。",
+    "art": "scp-x05/2",
+    "rule": {
+      "id": "scp.mandate.23",
+      "faction": "site00",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { grant(target,\"blitz\"); intel(me,1); }"
+    }
+  },
+  {
+    "name": "保密津贴",
+    "text": "总部 +2 防御，获得 2 指挥点。",
+    "art": "scp-x05/3",
+    "rule": {
+      "id": "scp.mandate.24",
+      "faction": "site00",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on deploy { heal(hq,2); credits(me,2); }"
+    }
+  },
+  {
+    "name": "预算冻结",
+    "text": "敌方失去 1 点槽，获得情报 1。",
+    "art": "scp-x05/4",
+    "rule": {
+      "id": "scp.mandate.25",
+      "faction": "site00",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { slots(foe,-1); intel(me,1); }"
+    }
+  },
+  {
+    "name": "缩短会期",
+    "text": "抽 1 张牌，使一个友军行动费归零。",
+    "art": "scp-x05/5",
+    "rule": {
+      "id": "scp.mandate.26",
+      "faction": "site00",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { draw(me,1); setOperation(target,0); }"
+    }
+  },
+  {
+    "name": "议题公开",
+    "text": "获得情报 6，抽 2 张牌。",
+    "art": "scp-x05/6",
+    "rule": {
+      "id": "scp.mandate.27",
+      "faction": "site00",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { intel(me,6); draw(me,2); }"
+    }
+  },
+  {
+    "name": "闭门会议",
+    "text": "随机弃掉敌方一张手牌，总部 +4 防御。",
+    "art": "scp-x05/7",
+    "rule": {
+      "id": "scp.mandate.28",
+      "faction": "site00",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { discard(foe); heal(hq,4); }"
+    }
+  },
+  {
+    "name": "待决提案",
+    "text": "抽两张牌。打出后若仍有至少 2 指挥点，再令所有友军 +2/+1。",
+    "art": "scp-x05/8",
+    "rule": {
+      "id": "scp.mandate.29",
+      "faction": "site00",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { draw(me,2); if me.credits>=2 { for u in allies { buff(u,2,1); } } }"
+    }
+  },
+  {
+    "name": "预算转移",
+    "text": "敌方失去 1 点槽，增加 1 个空点槽，抽 1 张牌。",
+    "art": "scp-x05/9",
+    "rule": {
+      "id": "scp.mandate.30",
+      "faction": "site00",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { slots(foe,-1); slots(me,1); draw(me,1); }"
+    }
+  },
+  {
+    "name": "监督听证",
+    "text": "抑制一个敌军，将一个敌军撤回手牌，随机弃掉敌方一张手牌。",
+    "art": "scp-x05/10",
+    "rule": {
+      "id": "scp.mandate.31",
+      "faction": "site00",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "target enemy;\non deploy { suppress(target); recall(target); discard(foe); }"
+    }
+  },
+  {
+    "name": "压倒多数",
+    "text": "所有友军 +2/+1，获得情报 3，抽 1 张牌。",
+    "art": "scp-x05/11",
+    "rule": {
+      "id": "scp.mandate.32",
+      "faction": "site00",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { for u in allies { buff(u,2,1); } intel(me,3); draw(me,1); }"
+    }
+  },
+  {
+    "name": "紧急仲裁",
+    "text": "对一个敌军造成 8 伤害，总部 +6 防御。",
+    "art": "scp-x05/12",
+    "rule": {
+      "id": "scp.mandate.33",
+      "faction": "site00",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "special",
+      "script": "target enemy;\non deploy { damage(target,8); heal(hq,6); }"
+    }
+  },
+  {
+    "name": "席位增补",
+    "text": "召唤「帐目保管人」，召唤「委员会审计员」，召唤「表决计票员」。",
+    "art": "scp-x05/13",
+    "rule": {
+      "id": "scp.mandate.34",
+      "faction": "site00",
+      "kind": "order",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on deploy { summon(me,\"scp.mandate.03\"); summon(me,\"scp.mandate.09\"); summon(me,\"scp.mandate.11\"); }"
+    }
+  },
+  {
+    "name": "绝密授权",
+    "text": "尝试控制一个敌军，所有友军 +2/+2。",
+    "art": "scp-x05/14",
+    "rule": {
+      "id": "scp.mandate.35",
+      "faction": "site00",
+      "kind": "order",
+      "cost": 9,
+      "rarity": "elite",
+      "script": "target enemy;\non deploy { control(target); for u in allies { buff(u,2,2); } }"
+    }
+  },
+  {
+    "name": "休会提议",
+    "text": "敌方获得点槽时，敌方失去 1 点槽，总部 +2 防御。",
+    "art": "scp-x05/15",
+    "rule": {
+      "id": "scp.mandate.36",
+      "faction": "site00",
+      "kind": "counter",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on enemyGrowth { slots(foe,-1); heal(hq,2); }"
+    }
+  },
+  {
+    "name": "否决动议",
+    "text": "敌方打出指令时，取消该行动，获得情报 3。",
+    "art": "scp-x06/0",
+    "rule": {
+      "id": "scp.mandate.37",
+      "faction": "site00",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on enemyPlay when playedKind==\"order\" { cancel(); intel(me,3); }"
+    }
+  },
+  {
+    "name": "撤回命令",
+    "text": "敌方打出单位时，取消该行动，抽 1 张牌。",
+    "art": "scp-x06/1",
+    "rule": {
+      "id": "scp.mandate.38",
+      "faction": "site00",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enemyPlay when playedKind!=\"order\" { cancel(); draw(me,1); }"
+    }
+  },
+  {
+    "name": "保全议长",
+    "text": "敌军攻击总部时，取消该行动，总部 +6 防御。",
+    "art": "scp-x06/2",
+    "rule": {
+      "id": "scp.mandate.39",
+      "faction": "site00",
+      "kind": "counter",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on enemyAttack when target.hq { cancel(); heal(hq,6); }"
+    }
+  },
+  {
+    "name": "理事会议程开发",
+    "text": "开发，选择「追加特别预算」或「全票通过」加入手牌。",
+    "art": "scp-x06/3",
+    "rule": {
+      "id": "scp.mandate.40",
+      "faction": "site00",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "追加特别预算"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "scp.mandate.41"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "全票通过"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "scp.mandate.42"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "追加特别预算",
+    "text": "增加 3 个空点槽，获得 4 指挥点。",
+    "art": "scp-x06/4",
+    "rule": {
+      "id": "scp.mandate.41",
+      "faction": "site00",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { slots(me,3); credits(me,4); }"
+    }
+  },
+  {
+    "name": "全票通过",
+    "text": "所有友军 +3/+3，抽 2 张牌。",
+    "art": "scp-x06/5",
+    "rule": {
+      "id": "scp.mandate.42",
+      "faction": "site00",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { for u in allies { buff(u,3,3); } draw(me,2); }"
+    }
+  },
+  {
+    "name": "Alpha-4 邮务侦察",
+    "text": "闪击、MTF。亡计，获得情报 2。",
+    "art": "scp-x06/6",
+    "rule": {
+      "id": "scp.spear.01",
+      "faction": "site03",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on death { intel(me,2); }",
+      "operation": 0,
+      "attack": 2,
+      "health": 1,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "mtf": 1
+      }
+    }
+  },
+  {
+    "name": "先遣破障员",
+    "text": "守护、MTF、接应。",
+    "art": "scp-x06/7",
+    "rule": {
+      "id": "scp.spear.02",
+      "faction": "site03",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "operation": 0,
+      "attack": 1,
+      "health": 3,
+      "traits": [
+        "guard"
+      ],
+      "keywords": {
+        "mtf": 1,
+        "scp_spear": 1
+      }
+    }
+  },
+  {
+    "name": "特勤标绘组",
+    "text": "接应、MTF。部署，抽 1 张牌。",
+    "art": "scp-x06/8",
+    "rule": {
+      "id": "scp.spear.03",
+      "faction": "site03",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { draw(me,1); }",
+      "operation": 1,
+      "attack": 2,
+      "health": 3,
+      "keywords": {
+        "scp_spear": 1,
+        "mtf": 1
+      }
+    }
+  },
+  {
+    "name": "暗巷接应人",
+    "text": "伏击、MTF。",
+    "art": "scp-x06/9",
+    "rule": {
+      "id": "scp.spear.04",
+      "faction": "site03",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "operation": 1,
+      "attack": 3,
+      "health": 3,
+      "traits": [
+        "ambush"
+      ],
+      "keywords": {
+        "mtf": 1
+      }
+    }
+  },
+  {
+    "name": "低空引路机",
+    "text": "闪击、MTF。进入前线时，总部 +2 防御。",
+    "art": "scp-x06/10",
+    "rule": {
+      "id": "scp.spear.05",
+      "faction": "site03",
+      "kind": "fighter",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on enterFront { heal(hq,2); }",
+      "operation": 0,
+      "attack": 3,
+      "health": 2,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "mtf": 1
+      }
+    }
+  },
+  {
+    "name": "Psi-7 工程班",
+    "text": "守护、MTF。部署，总部 +3 防御。",
+    "art": "scp-x06/11",
+    "rule": {
+      "id": "scp.spear.06",
+      "faction": "site03",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { heal(hq,3); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 5,
+      "traits": [
+        "guard"
+      ],
+      "keywords": {
+        "mtf": 1
+      }
+    }
+  },
+  {
+    "name": "Mu-13 追踪员",
+    "text": "接应、MTF。部署，随机抑制一个敌军。",
+    "art": "scp-x06/12",
+    "rule": {
+      "id": "scp.spear.07",
+      "faction": "site03",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { suppress(pick(enemies)); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 4,
+      "keywords": {
+        "scp_spear": 1,
+        "mtf": 1
+      }
+    }
+  },
+  {
+    "name": "Eta-11 监听组",
+    "text": "烟幕、MTF。敌军进入前线时，随机对一个敌军造成 2 伤害。",
+    "art": "scp-x06/13",
+    "rule": {
+      "id": "scp.spear.08",
+      "faction": "site03",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enemyMarch { damage(pick(enemies),2); }",
+      "operation": 1,
+      "attack": 2,
+      "health": 5,
+      "traits": [
+        "smoke"
+      ],
+      "keywords": {
+        "mtf": 1
+      }
+    }
+  },
+  {
+    "name": "山区机降组",
+    "text": "山地、MTF。进入前线时，随机压制一个敌军。",
+    "art": "scp-x06/14",
+    "rule": {
+      "id": "scp.spear.09",
+      "faction": "site03",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enterFront { pin(pick(enemies)); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 3,
+      "traits": [
+        "mountain"
+      ],
+      "keywords": {
+        "mtf": 1
+      }
+    }
+  },
+  {
+    "name": "盾墙轻战车",
+    "text": "守护、重甲 1、接应、MTF。",
+    "art": "scp-x06/15",
+    "rule": {
+      "id": "scp.spear.10",
+      "faction": "site03",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "limited",
+      "operation": 1,
+      "attack": 4,
+      "health": 5,
+      "armor": 1,
+      "traits": [
+        "guard",
+        "armor"
+      ],
+      "keywords": {
+        "scp_spear": 1,
+        "mtf": 1
+      }
+    }
+  },
+  {
+    "name": "夜间投送机",
+    "text": "闪击、MTF。部署，召唤「Alpha-4 邮务侦察」。",
+    "art": "scp-x07/0",
+    "rule": {
+      "id": "scp.spear.11",
+      "faction": "site03",
+      "kind": "fighter",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { summon(me,\"scp.spear.01\"); }",
+      "operation": 0,
+      "attack": 4,
+      "health": 4,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "mtf": 1
+      }
+    }
+  },
+  {
+    "name": "信号中转组",
+    "text": "接应、MTF。其他友军进入前线时，获得 2 指挥点。",
+    "art": "scp-x07/1",
+    "rule": {
+      "id": "scp.spear.12",
+      "faction": "site03",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on allyMarch { credits(me,2); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 5,
+      "keywords": {
+        "scp_spear": 1,
+        "mtf": 1
+      }
+    }
+  },
+  {
+    "name": "Mu-4 取证员",
+    "text": "隐蔽、MTF。部署，获得情报 4。",
+    "art": "scp-x07/2",
+    "rule": {
+      "id": "scp.spear.13",
+      "faction": "site03",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { intel(me,4); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 5,
+      "traits": [
+        "covert"
+      ],
+      "keywords": {
+        "mtf": 1
+      }
+    }
+  },
+  {
+    "name": "掩护炮班",
+    "text": "MTF。其他友军进入前线时，随机对一个敌军造成 2 伤害。",
+    "art": "scp-x07/3",
+    "rule": {
+      "id": "scp.spear.14",
+      "faction": "site03",
+      "kind": "artillery",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on allyMarch { damage(pick(enemies),2); }",
+      "operation": 2,
+      "attack": 4,
+      "health": 3,
+      "keywords": {
+        "mtf": 1
+      }
+    }
+  },
+  {
+    "name": "正面突入组",
+    "text": "闪击、冲击、MTF。进入前线时，对敌方总部造成 2 伤害。",
+    "art": "scp-x07/4",
+    "rule": {
+      "id": "scp.spear.15",
+      "faction": "site03",
+      "kind": "infantry",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on enterFront { damage(enemyHQ,2); }",
+      "operation": 1,
+      "attack": 6,
+      "health": 4,
+      "traits": [
+        "blitz",
+        "shock"
+      ],
+      "keywords": {
+        "mtf": 1
+      }
+    }
+  },
+  {
+    "name": "分队救援车",
+    "text": "守护、接应、MTF。其他友军阵亡时，总部 +2 防御。",
+    "art": "scp-x07/5",
+    "rule": {
+      "id": "scp.spear.16",
+      "faction": "site03",
+      "kind": "tank",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on allyDeath { heal(hq,2); }",
+      "operation": 2,
+      "attack": 4,
+      "health": 6,
+      "traits": [
+        "guard"
+      ],
+      "keywords": {
+        "scp_spear": 1,
+        "mtf": 1
+      }
+    }
+  },
+  {
+    "name": "战术空中哨",
+    "text": "闪击、伏击、接应、MTF。击毁单位时，抽 1 张牌。",
+    "art": "scp-x07/6",
+    "rule": {
+      "id": "scp.spear.17",
+      "faction": "site03",
+      "kind": "fighter",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on kill { draw(me,1); }",
+      "operation": 1,
+      "attack": 5,
+      "health": 6,
+      "traits": [
+        "blitz",
+        "ambush"
+      ],
+      "keywords": {
+        "scp_spear": 1,
+        "mtf": 1
+      }
+    }
+  },
+  {
+    "name": "重装压制车",
+    "text": "重甲 2、接应、MTF。进入前线时，对前线敌军造成 2 伤害。",
+    "art": "scp-x07/7",
+    "rule": {
+      "id": "scp.spear.18",
+      "faction": "site03",
+      "kind": "tank",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on enterFront { for u in enemies { if u.front { damage(u,2); } } }",
+      "operation": 2,
+      "attack": 6,
+      "health": 7,
+      "armor": 2,
+      "traits": [
+        "armor"
+      ],
+      "keywords": {
+        "scp_spear": 1,
+        "mtf": 1
+      }
+    }
+  },
+  {
+    "name": "纵深穿插群",
+    "text": "闪击、冲击、MTF。部署，所有友军行动费减 1。",
+    "art": "scp-x07/8",
+    "rule": {
+      "id": "scp.spear.19",
+      "faction": "site03",
+      "kind": "infantry",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on deploy { for u in allies { setOperation(u,u.operation-1); } }",
+      "operation": 1,
+      "attack": 7,
+      "health": 6,
+      "traits": [
+        "blitz",
+        "shock"
+      ],
+      "keywords": {
+        "mtf": 1
+      }
+    }
+  },
+  {
+    "name": "Nu-7 工程装甲连",
+    "text": "重甲 2、守护、MTF。部署，召唤「先遣破障员」。",
+    "art": "scp-x07/9",
+    "rule": {
+      "id": "scp.spear.20",
+      "faction": "site03",
+      "kind": "tank",
+      "cost": 8,
+      "rarity": "elite",
+      "script": "on deploy { summon(me,\"scp.spear.02\"); }",
+      "operation": 3,
+      "attack": 8,
+      "health": 8,
+      "armor": 2,
+      "traits": [
+        "armor",
+        "guard"
+      ],
+      "keywords": {
+        "mtf": 1
+      }
+    }
+  },
+  {
+    "name": "机动指挥核心",
+    "text": "接应、MTF。部署，召唤「特勤标绘组」，召唤「低空引路机」。",
+    "art": "scp-x07/10",
+    "rule": {
+      "id": "scp.spear.21",
+      "faction": "site03",
+      "kind": "infantry",
+      "cost": 9,
+      "rarity": "elite",
+      "script": "on deploy { summon(me,\"scp.spear.03\"); summon(me,\"scp.spear.05\"); }",
+      "operation": 3,
+      "attack": 7,
+      "health": 9,
+      "keywords": {
+        "scp_spear": 1,
+        "mtf": 1
+      }
+    }
+  },
+  {
+    "name": "全域响应编队",
+    "text": "闪击、MTF、接应。部署，对所有敌军造成 4 伤害。",
+    "art": "scp-x07/11",
+    "rule": {
+      "id": "scp.spear.22",
+      "faction": "site03",
+      "kind": "bomber",
+      "cost": 10,
+      "rarity": "elite",
+      "script": "on deploy { blast(enemies,4); }",
+      "operation": 2,
+      "attack": 9,
+      "health": 8,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "mtf": 1,
+        "scp_spear": 1
+      }
+    }
+  },
+  {
+    "name": "清点人数",
+    "text": "抽 1 张牌，有 MTF 友军时改抽 2 张。",
+    "art": "scp-x07/12",
+    "rule": {
+      "id": "scp.spear.23",
+      "faction": "site03",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on deploy { draw(me,1+min(1,count(allies,\"mtf\"))); }"
+    }
+  },
+  {
+    "name": "前线接力",
+    "text": "一名友军获得接应，并获得 +1 攻击。",
+    "art": "scp-x07/13",
+    "rule": {
+      "id": "scp.spear.24",
+      "faction": "site03",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { grant(target,\"scp_spear\"); buff(target,1,0); }"
+    }
+  },
+  {
+    "name": "破窗突入",
+    "text": "对一个敌军造成 3 伤害，获得情报 2。",
+    "art": "scp-x07/14",
+    "rule": {
+      "id": "scp.spear.25",
+      "faction": "site03",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target enemy;\non deploy { damage(target,3); intel(me,2); }"
+    }
+  },
+  {
+    "name": "重新集结",
+    "text": "将一个友军撤回手牌，总部 +3 防御，获得 1 指挥点。",
+    "art": "scp-x07/15",
+    "rule": {
+      "id": "scp.spear.26",
+      "faction": "site03",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { recall(target); heal(hq,3); credits(me,1); }"
+    }
+  },
+  {
+    "name": "封锁路口",
+    "text": "压制前线敌军，随机压制一个敌军，抽 1 张牌。",
+    "art": "scp-x08/0",
+    "rule": {
+      "id": "scp.spear.27",
+      "faction": "site03",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { for u in enemies { if u.front { pin(u); } } pin(pick(enemies)); draw(me,1); }"
+    }
+  },
+  {
+    "name": "猎空许可",
+    "text": "对所有敌方空军造成 6 伤害，抽 1 张牌。",
+    "art": "scp-x08/1",
+    "rule": {
+      "id": "scp.spear.28",
+      "faction": "site03",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { for u in enemies { if u.air { damage(u,6); } } draw(me,1); }"
+    }
+  },
+  {
+    "name": "掩护推进",
+    "text": "所有友军 +1 防御，所有友军行动费减 1。",
+    "art": "scp-x08/2",
+    "rule": {
+      "id": "scp.spear.29",
+      "faction": "site03",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { for u in allies { buff(u,0,1); } for u in allies { setOperation(u,u.operation-1); } }"
+    }
+  },
+  {
+    "name": "夜视校正",
+    "text": "获得情报 3，对支援线敌军造成 3 伤害。",
+    "art": "scp-x08/3",
+    "rule": {
+      "id": "scp.spear.30",
+      "faction": "site03",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { intel(me,3); for u in enemies { if !u.front { damage(u,3); } } }"
+    }
+  },
+  {
+    "name": "协同战术",
+    "text": "所有 MTF 友军 +2/+2，其他友军 +1/+1。",
+    "art": "scp-x08/4",
+    "rule": {
+      "id": "scp.spear.31",
+      "faction": "site03",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { for u in allies { if has(u,\"mtf\") { buff(u,2,2); } else { buff(u,1,1); } } }"
+    }
+  },
+  {
+    "name": "撤离代号",
+    "text": "令前线敌军撤退，抽 2 张牌，总部 +2 防御。",
+    "art": "scp-x08/5",
+    "rule": {
+      "id": "scp.spear.32",
+      "faction": "site03",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { for u in enemies { if u.front { retreat(u); } } draw(me,2); heal(hq,2); }"
+    }
+  },
+  {
+    "name": "空中梯队",
+    "text": "召唤「低空引路机」，召唤「夜间投送机」。",
+    "art": "scp-x08/6",
+    "rule": {
+      "id": "scp.spear.33",
+      "faction": "site03",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on deploy { summon(me,\"scp.spear.05\"); summon(me,\"scp.spear.11\"); }"
+    }
+  },
+  {
+    "name": "火力校射",
+    "text": "对前线敌军造成 4 伤害，对支援线敌军造成 6 伤害。",
+    "art": "scp-x08/7",
+    "rule": {
+      "id": "scp.spear.34",
+      "faction": "site03",
+      "kind": "order",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on deploy { for u in enemies { if u.front { damage(u,4); } } for u in enemies { if !u.front { damage(u,6); } } }"
+    }
+  },
+  {
+    "name": "全线推进",
+    "text": "所有友军 +3/+2，所有友军行动费减 1，友军全体获得闪击。",
+    "art": "scp-x08/8",
+    "rule": {
+      "id": "scp.spear.35",
+      "faction": "site03",
+      "kind": "order",
+      "cost": 8,
+      "rarity": "elite",
+      "script": "on deploy { for u in allies { buff(u,3,2); } for u in allies { setOperation(u,u.operation-1); } for u in allies { grant(u,\"blitz\"); } }"
+    }
+  },
+  {
+    "name": "耳机降噪",
+    "text": "敌方打出指令时，获得情报 4，总部 +3 防御。",
+    "art": "scp-x08/9",
+    "rule": {
+      "id": "scp.spear.36",
+      "faction": "site03",
+      "kind": "counter",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on enemyPlay when playedKind==\"order\" { intel(me,4); heal(hq,3); }"
+    }
+  },
+  {
+    "name": "补位射击",
+    "text": "敌军进入前线时，对该单位造成 4 伤害。",
+    "art": "scp-x08/10",
+    "rule": {
+      "id": "scp.spear.37",
+      "faction": "site03",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on enemyMarch { damage(source,4); }"
+    }
+  },
+  {
+    "name": "快速拦截",
+    "text": "敌军攻击总部时，取消该行动，召唤「Alpha-4 邮务侦察」。",
+    "art": "scp-x08/11",
+    "rule": {
+      "id": "scp.spear.38",
+      "faction": "site03",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enemyAttack when target.hq { cancel(); summon(me,\"scp.spear.01\"); }"
+    }
+  },
+  {
+    "name": "先发打击",
+    "text": "敌方打出单位时，取消该行动，对敌方总部造成 3 伤害，获得情报 1。",
+    "art": "scp-x08/12",
+    "rule": {
+      "id": "scp.spear.39",
+      "faction": "site03",
+      "kind": "counter",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on enemyPlay when playedKind!=\"order\" { cancel(); damage(enemyHQ,3); intel(me,1); }"
+    }
+  },
+  {
+    "name": "联合编组开发",
+    "text": "开发，选择「夜幕突入小队」或「战术接力网」加入手牌。",
+    "art": "scp-x08/13",
+    "rule": {
+      "id": "scp.spear.40",
+      "faction": "site03",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "夜幕突入小队"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "scp.spear.41"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "战术接力网"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "scp.spear.42"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "夜幕突入小队",
+    "text": "闪击、冲击、MTF、接应。部署，随机压制一个敌军。",
+    "art": "scp-x08/14",
+    "rule": {
+      "id": "scp.spear.41",
+      "faction": "site03",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { pin(pick(enemies)); }",
+      "operation": 0,
+      "attack": 5,
+      "health": 4,
+      "traits": [
+        "blitz",
+        "shock"
+      ],
+      "keywords": {
+        "mtf": 1,
+        "scp_spear": 1
+      }
+    }
+  },
+  {
+    "name": "战术接力网",
+    "text": "所有友军 +2/+2，所有友军行动费减 1，所有友军获得接应。",
+    "art": "scp-x08/15",
+    "rule": {
+      "id": "scp.spear.42",
+      "faction": "site03",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { for u in allies { buff(u,2,2); } for u in allies { setOperation(u,u.operation-1); } for u in allies { grant(u,\"scp_spear\"); } }"
+    }
+  },
+  {
+    "name": "夜班门卫",
+    "text": "守护。亡计，总部 +2 防御。",
+    "art": "scp-x09/0",
+    "rule": {
+      "id": "scp.lock.01",
+      "faction": "site19",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on death { heal(hq,2); }",
+      "operation": 0,
+      "attack": 1,
+      "health": 4,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "应急灯组",
+    "text": "封控。亡计，随机压制一个敌军。",
+    "art": "scp-x09/1",
+    "rule": {
+      "id": "scp.lock.02",
+      "faction": "site19",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on death { pin(pick(enemies)); }",
+      "operation": 0,
+      "attack": 1,
+      "health": 2,
+      "keywords": {
+        "scp_lock": 1
+      }
+    }
+  },
+  {
+    "name": "监控摄像车",
+    "text": "封控。部署，获得情报 2。",
+    "art": "scp-x09/2",
+    "rule": {
+      "id": "scp.lock.03",
+      "faction": "site19",
+      "kind": "tank",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { intel(me,2); }",
+      "operation": 1,
+      "attack": 2,
+      "health": 3,
+      "keywords": {
+        "scp_lock": 1
+      }
+    }
+  },
+  {
+    "name": "防暴班",
+    "text": "守护、封控。",
+    "art": "scp-x09/3",
+    "rule": {
+      "id": "scp.lock.04",
+      "faction": "site19",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "operation": 1,
+      "attack": 2,
+      "health": 4,
+      "traits": [
+        "guard"
+      ],
+      "keywords": {
+        "scp_lock": 1
+      }
+    }
+  },
+  {
+    "name": "低温仓职员",
+    "text": "伏击、封控。",
+    "art": "scp-x09/4",
+    "rule": {
+      "id": "scp.lock.05",
+      "faction": "site19",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "operation": 1,
+      "attack": 3,
+      "health": 2,
+      "traits": [
+        "ambush"
+      ],
+      "keywords": {
+        "scp_lock": 1
+      }
+    }
+  },
+  {
+    "name": "独立气闸",
+    "text": "重甲 1、守护。回合结束，总部 +2 防御。",
+    "art": "scp-x09/5",
+    "rule": {
+      "id": "scp.lock.06",
+      "faction": "site19",
+      "kind": "tank",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on turnEnd { heal(hq,2); }",
+      "operation": 1,
+      "attack": 1,
+      "health": 6,
+      "armor": 1,
+      "traits": [
+        "armor",
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "清场警卫",
+    "text": "封控、MTF。",
+    "art": "scp-x09/6",
+    "rule": {
+      "id": "scp.lock.07",
+      "faction": "site19",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "operation": 1,
+      "attack": 4,
+      "health": 3,
+      "keywords": {
+        "scp_lock": 1,
+        "mtf": 1
+      }
+    }
+  },
+  {
+    "name": "屏蔽值班员",
+    "text": "守护。部署，随机抑制一个敌军。",
+    "art": "scp-x09/7",
+    "rule": {
+      "id": "scp.lock.08",
+      "faction": "site19",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { suppress(pick(enemies)); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 4,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "观察窗枪手",
+    "text": "封控。敌军进入前线时，随机压制一个敌军。",
+    "art": "scp-x09/8",
+    "rule": {
+      "id": "scp.lock.09",
+      "faction": "site19",
+      "kind": "artillery",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enemyMarch { pin(pick(enemies)); }",
+      "operation": 2,
+      "attack": 3,
+      "health": 3,
+      "keywords": {
+        "scp_lock": 1
+      }
+    }
+  },
+  {
+    "name": "应急密封车",
+    "text": "守护、封控。部署，总部 +3 防御。",
+    "art": "scp-x09/9",
+    "rule": {
+      "id": "scp.lock.10",
+      "faction": "site19",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { heal(hq,3); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 6,
+      "traits": [
+        "guard"
+      ],
+      "keywords": {
+        "scp_lock": 1
+      }
+    }
+  },
+  {
+    "name": "观察塔哨兵",
+    "text": "伏击、封控。回合结束，总部 +2 防御。",
+    "art": "scp-x09/10",
+    "rule": {
+      "id": "scp.lock.11",
+      "faction": "site19",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on turnEnd { heal(hq,2); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 5,
+      "traits": [
+        "ambush"
+      ],
+      "keywords": {
+        "scp_lock": 1
+      }
+    }
+  },
+  {
+    "name": "重门操作组",
+    "text": "守护。部署，相邻友军 +2 防御。",
+    "art": "scp-x09/11",
+    "rule": {
+      "id": "scp.lock.12",
+      "faction": "site19",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { for u in neighbors(self) { buff(u,0,2); } }",
+      "operation": 1,
+      "attack": 3,
+      "health": 7,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "隔离巡视机",
+    "text": "闪击、封控。",
+    "art": "scp-x09/12",
+    "rule": {
+      "id": "scp.lock.13",
+      "faction": "site19",
+      "kind": "fighter",
+      "cost": 4,
+      "rarity": "limited",
+      "operation": 0,
+      "attack": 4,
+      "health": 4,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "scp_lock": 1
+      }
+    }
+  },
+  {
+    "name": "双层收容箱",
+    "text": "重甲 2、守护、SCP。受伤后，总部 +2 防御。",
+    "art": "scp-x09/13",
+    "rule": {
+      "id": "scp.lock.14",
+      "faction": "site19",
+      "kind": "tank",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on hurt { heal(hq,2); }",
+      "operation": 2,
+      "attack": 2,
+      "health": 8,
+      "armor": 2,
+      "traits": [
+        "armor",
+        "guard"
+      ],
+      "keywords": {
+        "anomaly": 1
+      }
+    }
+  },
+  {
+    "name": "红区引导员",
+    "text": "封控、MTF。击毁单位时，随机压制一个敌军。",
+    "art": "scp-x09/14",
+    "rule": {
+      "id": "scp.lock.15",
+      "faction": "site19",
+      "kind": "infantry",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on kill { pin(pick(enemies)); }",
+      "operation": 2,
+      "attack": 5,
+      "health": 6,
+      "keywords": {
+        "scp_lock": 1,
+        "mtf": 1
+      }
+    }
+  },
+  {
+    "name": "自动警戒炮",
+    "text": "封控。敌军进入前线时，随机对一个敌军造成 3 伤害。",
+    "art": "scp-x09/15",
+    "rule": {
+      "id": "scp.lock.16",
+      "faction": "site19",
+      "kind": "artillery",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on enemyMarch { damage(pick(enemies),3); }",
+      "operation": 3,
+      "attack": 5,
+      "health": 5,
+      "keywords": {
+        "scp_lock": 1
+      }
+    }
+  },
+  {
+    "name": "大门警备队",
+    "text": "守护、重甲 1、封控。部署，总部 +3 防御。",
+    "art": "scp-x10/0",
+    "rule": {
+      "id": "scp.lock.17",
+      "faction": "site19",
+      "kind": "infantry",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on deploy { heal(hq,3); }",
+      "operation": 2,
+      "attack": 5,
+      "health": 8,
+      "armor": 1,
+      "traits": [
+        "guard",
+        "armor"
+      ],
+      "keywords": {
+        "scp_lock": 1
+      }
+    }
+  },
+  {
+    "name": "移动抑制器",
+    "text": "烟幕。部署，抑制所有敌军。",
+    "art": "scp-x10/1",
+    "rule": {
+      "id": "scp.lock.18",
+      "faction": "site19",
+      "kind": "artillery",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on deploy { for u in enemies { suppress(u); } }",
+      "operation": 3,
+      "attack": 5,
+      "health": 5,
+      "traits": [
+        "smoke"
+      ]
+    }
+  },
+  {
+    "name": "多重气闸",
+    "text": "重甲 2、守护、封控。亡计，召唤「防暴班」。",
+    "art": "scp-x10/2",
+    "rule": {
+      "id": "scp.lock.19",
+      "faction": "site19",
+      "kind": "tank",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on death { summon(me,\"scp.lock.04\"); }",
+      "operation": 2,
+      "attack": 4,
+      "health": 9,
+      "armor": 2,
+      "traits": [
+        "armor",
+        "guard"
+      ],
+      "keywords": {
+        "scp_lock": 1
+      }
+    }
+  },
+  {
+    "name": "不间断值守",
+    "text": "守护、封控。部署，召唤「屏蔽值班员」。",
+    "art": "scp-x10/3",
+    "rule": {
+      "id": "scp.lock.20",
+      "faction": "site19",
+      "kind": "infantry",
+      "cost": 8,
+      "rarity": "elite",
+      "script": "on deploy { summon(me,\"scp.lock.08\"); }",
+      "operation": 3,
+      "attack": 7,
+      "health": 8,
+      "traits": [
+        "guard"
+      ],
+      "keywords": {
+        "scp_lock": 1
+      }
+    }
+  },
+  {
+    "name": "逆压防线",
+    "text": "重甲 3、守护。友方总部受伤后，对所有敌军造成 2 伤害。",
+    "art": "scp-x10/4",
+    "rule": {
+      "id": "scp.lock.21",
+      "faction": "site19",
+      "kind": "tank",
+      "cost": 9,
+      "rarity": "elite",
+      "script": "on hqHurt { blast(enemies,2); }",
+      "operation": 3,
+      "attack": 6,
+      "health": 9,
+      "armor": 3,
+      "traits": [
+        "armor",
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "环形封闭区",
+    "text": "守护、重甲 2、封控。部署，压制所有敌军。",
+    "art": "scp-x10/5",
+    "rule": {
+      "id": "scp.lock.22",
+      "faction": "site19",
+      "kind": "tank",
+      "cost": 10,
+      "rarity": "elite",
+      "script": "on deploy { for u in enemies { pin(u); } }",
+      "operation": 3,
+      "attack": 8,
+      "health": 12,
+      "armor": 2,
+      "traits": [
+        "guard",
+        "armor"
+      ],
+      "keywords": {
+        "scp_lock": 1
+      }
+    }
+  },
+  {
+    "name": "临时加锁",
+    "text": "压制一个敌军，总部 +2 防御。",
+    "art": "scp-x10/6",
+    "rule": {
+      "id": "scp.lock.23",
+      "faction": "site19",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "target enemy;\non deploy { pin(target); heal(hq,2); }"
+    }
+  },
+  {
+    "name": "替换滤芯",
+    "text": "一个友军 +1/+2。",
+    "art": "scp-x10/7",
+    "rule": {
+      "id": "scp.lock.24",
+      "faction": "site19",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { buff(target,1,2); }"
+    }
+  },
+  {
+    "name": "门禁检查",
+    "text": "抑制一个敌军，并将其压制。",
+    "art": "scp-x10/8",
+    "rule": {
+      "id": "scp.lock.25",
+      "faction": "site19",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target enemy;\non deploy { suppress(target); pin(target); }"
+    }
+  },
+  {
+    "name": "移交安保",
+    "text": "一个友军获得守护，并获得 +1/+3。",
+    "art": "scp-x10/9",
+    "rule": {
+      "id": "scp.lock.26",
+      "faction": "site19",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { grant(target,\"guard\"); buff(target,1,3); }"
+    }
+  },
+  {
+    "name": "双重验证",
+    "text": "一个友军 +2/+4。随机压制一名攻击力不高于该友军的敌军。",
+    "art": "scp-x10/10",
+    "rule": {
+      "id": "scp.lock.27",
+      "faction": "site19",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { buff(target,2,4); for u in shuffle(enemies) { if u.attack<=target.attack { pin(u); break; } } }"
+    }
+  },
+  {
+    "name": "回收走廊",
+    "text": "将一个敌军撤回手牌，随机压制一个敌军。",
+    "art": "scp-x10/11",
+    "rule": {
+      "id": "scp.lock.28",
+      "faction": "site19",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target enemy;\non deploy { recall(target); pin(pick(enemies)); }"
+    }
+  },
+  {
+    "name": "气密测试",
+    "text": "对一个敌军造成 5 伤害，总部 +4 防御。",
+    "art": "scp-x10/12",
+    "rule": {
+      "id": "scp.lock.29",
+      "faction": "site19",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "target enemy;\non deploy { damage(target,5); heal(hq,4); }"
+    }
+  },
+  {
+    "name": "异常隔离带",
+    "text": "守护友军各 +1/+3，其他友军获得守护。",
+    "art": "scp-x10/13",
+    "rule": {
+      "id": "scp.lock.30",
+      "faction": "site19",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { for u in allies { if has(u,\"guard\") { buff(u,1,3); } else { grant(u,\"guard\"); } } }"
+    }
+  },
+  {
+    "name": "轮换岗哨",
+    "text": "召唤「应急灯组」，召唤「防暴班」，抽 1 张牌。",
+    "art": "scp-x10/14",
+    "rule": {
+      "id": "scp.lock.31",
+      "faction": "site19",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { summon(me,\"scp.lock.02\"); summon(me,\"scp.lock.04\"); draw(me,1); }"
+    }
+  },
+  {
+    "name": "红区断电",
+    "text": "压制所有敌军，随机弃掉敌方一张手牌。",
+    "art": "scp-x10/15",
+    "rule": {
+      "id": "scp.lock.32",
+      "faction": "site19",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { for u in enemies { pin(u); } discard(foe); }"
+    }
+  },
+  {
+    "name": "压差阀",
+    "text": "使一个敌军及其邻军受到 3 点伤害，对前线敌军造成 3 伤害。",
+    "art": "scp-x11/0",
+    "rule": {
+      "id": "scp.lock.33",
+      "faction": "site19",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "special",
+      "script": "target enemy;\non deploy { blast(neighbors(target),3); damage(target,3); for u in enemies { if u.front { damage(u,3); } } }"
+    }
+  },
+  {
+    "name": "紧急关闸",
+    "text": "令前线敌军撤退，压制所有敌军，抽 2 张牌。",
+    "art": "scp-x11/1",
+    "rule": {
+      "id": "scp.lock.34",
+      "faction": "site19",
+      "kind": "order",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on deploy { for u in enemies { if u.front { retreat(u); } } for u in enemies { pin(u); } draw(me,2); }"
+    }
+  },
+  {
+    "name": "最高警戒",
+    "text": "所有友军获得守护，所有友军 +2/+5，压制所有敌军。",
+    "art": "scp-x11/2",
+    "rule": {
+      "id": "scp.lock.35",
+      "faction": "site19",
+      "kind": "order",
+      "cost": 9,
+      "rarity": "elite",
+      "script": "on deploy { for u in allies { grant(u,\"guard\"); } for u in allies { buff(u,2,5); } for u in enemies { pin(u); } }"
+    }
+  },
+  {
+    "name": "应急门闩",
+    "text": "敌军攻击总部时，压制攻击者，总部 +3 防御。",
+    "art": "scp-x11/3",
+    "rule": {
+      "id": "scp.lock.36",
+      "faction": "site19",
+      "kind": "counter",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on enemyAttack when target.hq { pin(source); heal(hq,3); }"
+    }
+  },
+  {
+    "name": "封门",
+    "text": "敌军攻击单位时，取消该行动，压制攻击者。",
+    "art": "scp-x11/4",
+    "rule": {
+      "id": "scp.lock.37",
+      "faction": "site19",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on enemyAttack when !target.hq { cancel(); pin(source); }"
+    }
+  },
+  {
+    "name": "铁栏落下",
+    "text": "敌军进入前线时，压制前线敌军，总部 +4 防御。",
+    "art": "scp-x11/5",
+    "rule": {
+      "id": "scp.lock.38",
+      "faction": "site19",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enemyMarch { for u in enemies { if u.front { pin(u); } } heal(hq,4); }"
+    }
+  },
+  {
+    "name": "越界警报",
+    "text": "敌方打出单位时，取消该行动，压制所有敌军。",
+    "art": "scp-x11/6",
+    "rule": {
+      "id": "scp.lock.39",
+      "faction": "site19",
+      "kind": "counter",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on enemyPlay when playedKind!=\"order\" { cancel(); for u in enemies { pin(u); } }"
+    }
+  },
+  {
+    "name": "收容室开发",
+    "text": "开发，选择「模块隔离门」或「永久封存协议」加入手牌。",
+    "art": "scp-x11/7",
+    "rule": {
+      "id": "scp.lock.40",
+      "faction": "site19",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "模块隔离门"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "scp.lock.41"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "永久封存协议"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "scp.lock.42"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "模块隔离门",
+    "text": "守护、重甲 2、封控。亡计，总部 +5 防御。",
+    "art": "scp-x11/8",
+    "rule": {
+      "id": "scp.lock.41",
+      "faction": "site19",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "standard",
+      "token": true,
+      "script": "on death { heal(hq,5); }",
+      "operation": 1,
+      "attack": 2,
+      "health": 8,
+      "armor": 2,
+      "traits": [
+        "guard",
+        "armor"
+      ],
+      "keywords": {
+        "scp_lock": 1
+      }
+    }
+  },
+  {
+    "name": "永久封存协议",
+    "text": "先抑制再消灭所有被压制的敌军，抽 2 张牌。",
+    "art": "scp-x11/9",
+    "rule": {
+      "id": "scp.lock.42",
+      "faction": "site19",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { for u in enemies { if u.pinned { suppress(u); destroy(u); } } draw(me,2); }"
+    }
+  },
+  {
+    "name": "见习文员",
+    "text": "归档。部署，抽 1 张牌。",
+    "art": "scp-x11/10",
+    "rule": {
+      "id": "scp.archive.01",
+      "faction": "site89",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on deploy { draw(me,1); }",
+      "operation": 0,
+      "attack": 1,
+      "health": 2,
+      "keywords": {
+        "scp_archive": 1
+      }
+    }
+  },
+  {
+    "name": "预印本递送员",
+    "text": "闪击。进入前线时，获得情报 2。",
+    "art": "scp-x11/11",
+    "rule": {
+      "id": "scp.archive.02",
+      "faction": "site89",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on enterFront { intel(me,2); }",
+      "operation": 0,
+      "attack": 2,
+      "health": 2,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "夜校实习生",
+    "text": "归档。亡计，获得情报 3。",
+    "art": "scp-x11/12",
+    "rule": {
+      "id": "scp.archive.03",
+      "faction": "site89",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on death { intel(me,3); }",
+      "operation": 1,
+      "attack": 2,
+      "health": 4,
+      "keywords": {
+        "scp_archive": 1
+      }
+    }
+  },
+  {
+    "name": "纸档搬运车",
+    "text": "闪击、重甲 1。",
+    "art": "scp-x11/13",
+    "rule": {
+      "id": "scp.archive.04",
+      "faction": "site89",
+      "kind": "tank",
+      "cost": 2,
+      "rarity": "standard",
+      "operation": 0,
+      "attack": 3,
+      "health": 4,
+      "armor": 1,
+      "traits": [
+        "blitz",
+        "armor"
+      ]
+    }
+  },
+  {
+    "name": "外勤记录员",
+    "text": "归档。部署，获得情报 2。",
+    "art": "scp-x11/14",
+    "rule": {
+      "id": "scp.archive.05",
+      "faction": "site89",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { intel(me,2); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 4,
+      "keywords": {
+        "scp_archive": 1
+      }
+    }
+  },
+  {
+    "name": "SCP-294 咖啡机",
+    "text": "SCP、归档。回合结束，总部 +3 防御。",
+    "art": "scp-x11/15",
+    "rule": {
+      "id": "scp.archive.06",
+      "faction": "site89",
+      "kind": "tank",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on turnEnd { heal(hq,3); }",
+      "operation": 1,
+      "attack": 2,
+      "health": 5,
+      "keywords": {
+        "anomaly": 1,
+        "scp_archive": 1
+      }
+    }
+  },
+  {
+    "name": "样本绘图师",
+    "text": "闪击、归档。部署，获得「复写纸」。",
+    "art": "scp-x12/0",
+    "rule": {
+      "id": "scp.archive.07",
+      "faction": "site89",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { create(me,\"scp.archive.23\"); }",
+      "operation": 0,
+      "attack": 3,
+      "health": 4,
+      "keywords": {
+        "scp_archive": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "微缩胶片员",
+    "text": "烟幕。敌方使用指令后，获得情报 2。",
+    "art": "scp-x12/1",
+    "rule": {
+      "id": "scp.archive.08",
+      "faction": "site89",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enemyOrder { intel(me,2); }",
+      "operation": 0,
+      "attack": 3,
+      "health": 6,
+      "traits": [
+        "smoke"
+      ]
+    }
+  },
+  {
+    "name": "异物样品柜",
+    "text": "守护、SCP。亡计，抽 1 张牌。",
+    "art": "scp-x12/2",
+    "rule": {
+      "id": "scp.archive.09",
+      "faction": "site89",
+      "kind": "tank",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on death { draw(me,1); }",
+      "operation": 1,
+      "attack": 2,
+      "health": 6,
+      "traits": [
+        "guard"
+      ],
+      "keywords": {
+        "anomaly": 1
+      }
+    }
+  },
+  {
+    "name": "图像分析员",
+    "text": "伏击、归档。部署，获得情报 2。",
+    "art": "scp-x12/3",
+    "rule": {
+      "id": "scp.archive.10",
+      "faction": "site89",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { intel(me,2); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 5,
+      "traits": [
+        "ambush"
+      ],
+      "keywords": {
+        "scp_archive": 1
+      }
+    }
+  },
+  {
+    "name": "数据中继站",
+    "text": "闪击、烟幕、归档。回合结束，随机对一个敌军造成 2 伤害。",
+    "art": "scp-x12/4",
+    "rule": {
+      "id": "scp.archive.11",
+      "faction": "site89",
+      "kind": "artillery",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on turnEnd { damage(pick(enemies),2); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 5,
+      "traits": [
+        "blitz",
+        "smoke"
+      ],
+      "keywords": {
+        "scp_archive": 1
+      }
+    }
+  },
+  {
+    "name": "语言调查组",
+    "text": "MTF。部署，随机弃掉敌方一张手牌。",
+    "art": "scp-x12/5",
+    "rule": {
+      "id": "scp.archive.12",
+      "faction": "site89",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { discard(foe); }",
+      "operation": 0,
+      "attack": 4,
+      "health": 5,
+      "keywords": {
+        "mtf": 1
+      }
+    }
+  },
+  {
+    "name": "现场测绘车",
+    "text": "闪击、归档。部署，获得情报 2。",
+    "art": "scp-x12/6",
+    "rule": {
+      "id": "scp.archive.13",
+      "faction": "site89",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { intel(me,2); }",
+      "operation": 0,
+      "attack": 4,
+      "health": 7,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "scp_archive": 1
+      }
+    }
+  },
+  {
+    "name": "勘测无人机",
+    "text": "闪击、归档。部署，随机抑制一个敌军。",
+    "art": "scp-x12/7",
+    "rule": {
+      "id": "scp.archive.14",
+      "faction": "site89",
+      "kind": "fighter",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { suppress(pick(enemies)); }",
+      "operation": 1,
+      "attack": 5,
+      "health": 4,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "scp_archive": 1
+      }
+    }
+  },
+  {
+    "name": "封存录音机",
+    "text": "SCP、归档。部署，随机对一个敌军造成 3 伤害。",
+    "art": "scp-x12/8",
+    "rule": {
+      "id": "scp.archive.15",
+      "faction": "site89",
+      "kind": "artillery",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { damage(pick(enemies),3); }",
+      "operation": 2,
+      "attack": 5,
+      "health": 7,
+      "keywords": {
+        "anomaly": 1,
+        "scp_archive": 1
+      }
+    }
+  },
+  {
+    "name": "实验室主管",
+    "text": "归档。己方使用指令后，总部 +3 防御。",
+    "art": "scp-x12/9",
+    "rule": {
+      "id": "scp.archive.16",
+      "faction": "site89",
+      "kind": "infantry",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on allyOrder { heal(hq,3); }",
+      "operation": 2,
+      "attack": 4,
+      "health": 6,
+      "keywords": {
+        "scp_archive": 1
+      }
+    }
+  },
+  {
+    "name": "高空测量艇",
+    "text": "闪击、归档。部署，抽 2 张牌。",
+    "art": "scp-x12/10",
+    "rule": {
+      "id": "scp.archive.17",
+      "faction": "site89",
+      "kind": "bomber",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on deploy { draw(me,2); }",
+      "operation": 1,
+      "attack": 6,
+      "health": 5,
+      "keywords": {
+        "scp_archive": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "平行推演机",
+    "text": "SCP。回合开始，抽 1 张牌。",
+    "art": "scp-x12/11",
+    "rule": {
+      "id": "scp.archive.18",
+      "faction": "site89",
+      "kind": "tank",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on turnStart { draw(me,1); }",
+      "operation": 2,
+      "attack": 4,
+      "health": 7,
+      "keywords": {
+        "anomaly": 1
+      }
+    }
+  },
+  {
+    "name": "反向索引器",
+    "text": "归档。部署，随机将一个敌军撤回手牌，随机压制一个敌军。",
+    "art": "scp-x12/12",
+    "rule": {
+      "id": "scp.archive.19",
+      "faction": "site89",
+      "kind": "artillery",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on deploy { recall(pick(enemies)); pin(pick(enemies)); }",
+      "operation": 3,
+      "attack": 6,
+      "health": 6,
+      "keywords": {
+        "scp_archive": 1
+      }
+    }
+  },
+  {
+    "name": "地下图书库",
+    "text": "守护、重甲 2、归档。亡计，抽 3 张牌。",
+    "art": "scp-x12/13",
+    "rule": {
+      "id": "scp.archive.20",
+      "faction": "site89",
+      "kind": "tank",
+      "cost": 8,
+      "rarity": "elite",
+      "script": "on death { draw(me,3); }",
+      "operation": 3,
+      "attack": 5,
+      "health": 8,
+      "armor": 2,
+      "traits": [
+        "guard",
+        "armor"
+      ],
+      "keywords": {
+        "scp_archive": 1
+      }
+    }
+  },
+  {
+    "name": "非欧观测站",
+    "text": "SCP。回合开始，对所有敌军造成 3 伤害。",
+    "art": "scp-x12/14",
+    "rule": {
+      "id": "scp.archive.21",
+      "faction": "site89",
+      "kind": "artillery",
+      "cost": 9,
+      "rarity": "elite",
+      "script": "on turnStart { blast(enemies,3); }",
+      "operation": 4,
+      "attack": 7,
+      "health": 7,
+      "keywords": {
+        "anomaly": 1
+      }
+    }
+  },
+  {
+    "name": "文献保存方舟",
+    "text": "重甲 1、归档。部署，抽 3 张牌，获得 3 指挥点。",
+    "art": "scp-x12/15",
+    "rule": {
+      "id": "scp.archive.22",
+      "faction": "site89",
+      "kind": "bomber",
+      "cost": 10,
+      "rarity": "elite",
+      "script": "on deploy { draw(me,3); credits(me,3); }",
+      "operation": 3,
+      "attack": 8,
+      "health": 8,
+      "armor": 1,
+      "traits": [
+        "armor"
+      ],
+      "keywords": {
+        "scp_archive": 1
+      }
+    }
+  },
+  {
+    "name": "复写纸",
+    "text": "一名友军获得归档，获得情报 2。",
+    "art": "scp-x13/0",
+    "rule": {
+      "id": "scp.archive.23",
+      "faction": "site89",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { grant(target,\"scp_archive\"); intel(me,2); }"
+    }
+  },
+  {
+    "name": "归还借阅卡",
+    "text": "将一个友军撤回手牌，抽 1 张牌。",
+    "art": "scp-x13/1",
+    "rule": {
+      "id": "scp.archive.24",
+      "faction": "site89",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { recall(target); draw(me,1); }"
+    }
+  },
+  {
+    "name": "整理索引",
+    "text": "获得情报 4，抽 1 张牌。",
+    "art": "scp-x13/2",
+    "rule": {
+      "id": "scp.archive.25",
+      "faction": "site89",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { intel(me,4); draw(me,1); }"
+    }
+  },
+  {
+    "name": "记忆留痕",
+    "text": "抑制一个敌军，抽 1 张牌。",
+    "art": "scp-x13/3",
+    "rule": {
+      "id": "scp.archive.26",
+      "faction": "site89",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target enemy;\non deploy { suppress(target); draw(me,1); }"
+    }
+  },
+  {
+    "name": "微缩底片",
+    "text": "一个友军 +1/+1，并获得归档，获得情报 2。",
+    "art": "scp-x13/4",
+    "rule": {
+      "id": "scp.archive.27",
+      "faction": "site89",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { buff(target,1,1); grant(target,\"scp_archive\"); intel(me,2); }"
+    }
+  },
+  {
+    "name": "资料共享",
+    "text": "抽两张牌。场上有 SCP 友军则再获得 2 指挥点。",
+    "art": "scp-x13/5",
+    "rule": {
+      "id": "scp.archive.28",
+      "faction": "site89",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { draw(me,2); if count(allies,\"anomaly\")>0 { credits(me,2); } }"
+    }
+  },
+  {
+    "name": "双盲对照",
+    "text": "抽 3 张牌，随机弃掉己方一张手牌。",
+    "art": "scp-x13/6",
+    "rule": {
+      "id": "scp.archive.29",
+      "faction": "site89",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { draw(me,3); discard(me); }"
+    }
+  },
+  {
+    "name": "异界取样",
+    "text": "召唤「SCP-294 咖啡机」，获得情报 3。",
+    "art": "scp-x13/7",
+    "rule": {
+      "id": "scp.archive.30",
+      "faction": "site89",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { summon(me,\"scp.archive.06\"); intel(me,3); }"
+    }
+  },
+  {
+    "name": "档案解密",
+    "text": "所有归档友军 +2/+2，抽一张牌。",
+    "art": "scp-x13/8",
+    "rule": {
+      "id": "scp.archive.31",
+      "faction": "site89",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { for u in allies { if has(u,\"scp_archive\") { buff(u,2,2); } } draw(me,1); }"
+    }
+  },
+  {
+    "name": "夜间检索",
+    "text": "召唤「样本绘图师」，抽 2 张牌。",
+    "art": "scp-x13/9",
+    "rule": {
+      "id": "scp.archive.32",
+      "faction": "site89",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { summon(me,\"scp.archive.07\"); draw(me,2); }"
+    }
+  },
+  {
+    "name": "馆藏巡展",
+    "text": "召唤「异物样品柜」，召唤「数据中继站」。",
+    "art": "scp-x13/10",
+    "rule": {
+      "id": "scp.archive.33",
+      "faction": "site89",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on deploy { summon(me,\"scp.archive.09\"); summon(me,\"scp.archive.11\"); }"
+    }
+  },
+  {
+    "name": "平行观测",
+    "text": "对一个敌军造成等同于手牌数的伤害，然后抽三张牌。",
+    "art": "scp-x13/11",
+    "rule": {
+      "id": "scp.archive.34",
+      "faction": "site89",
+      "kind": "order",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "target enemy;\non deploy { damage(target,me.handSize); draw(me,3); }"
+    }
+  },
+  {
+    "name": "图书馆封门",
+    "text": "抑制所有敌军，压制所有敌军，抽 3 张牌。",
+    "art": "scp-x13/12",
+    "rule": {
+      "id": "scp.archive.35",
+      "faction": "site89",
+      "kind": "order",
+      "cost": 8,
+      "rarity": "elite",
+      "script": "on deploy { for u in enemies { suppress(u); } for u in enemies { pin(u); } draw(me,3); }"
+    }
+  },
+  {
+    "name": "手稿备份",
+    "text": "敌方打出指令时，抽 1 张牌，获得情报 2。",
+    "art": "scp-x13/13",
+    "rule": {
+      "id": "scp.archive.36",
+      "faction": "site89",
+      "kind": "counter",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on enemyPlay when playedKind==\"order\" { draw(me,1); intel(me,2); }"
+    }
+  },
+  {
+    "name": "审稿质疑",
+    "text": "敌方打出指令时，取消该行动，获得情报 1，抽 1 张牌。",
+    "art": "scp-x13/14",
+    "rule": {
+      "id": "scp.archive.37",
+      "faction": "site89",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on enemyPlay when playedKind==\"order\" { cancel(); intel(me,1); draw(me,1); }"
+    }
+  },
+  {
+    "name": "撤销入库",
+    "text": "敌方打出单位时，取消该行动，获得情报 4。",
+    "art": "scp-x13/15",
+    "rule": {
+      "id": "scp.archive.38",
+      "faction": "site89",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enemyPlay when playedKind!=\"order\" { cancel(); intel(me,4); }"
+    }
+  },
+  {
+    "name": "边境拦查",
+    "text": "敌军进入前线时，将该单位撤回手牌，抽 2 张牌。",
+    "art": "scp-x14/0",
+    "rule": {
+      "id": "scp.archive.39",
+      "faction": "site89",
+      "kind": "counter",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on enemyMarch { recall(source); draw(me,2); }"
+    }
+  },
+  {
+    "name": "异物图谱开发",
+    "text": "开发，选择「反常识索引」或「封存物重演」加入手牌。",
+    "art": "scp-x14/1",
+    "rule": {
+      "id": "scp.archive.40",
+      "faction": "site89",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "反常识索引"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "scp.archive.41"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "封存物重演"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "scp.archive.42"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "反常识索引",
+    "text": "获得情报 6，抽 2 张牌。",
+    "art": "scp-x14/2",
+    "rule": {
+      "id": "scp.archive.41",
+      "faction": "site89",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { intel(me,6); draw(me,2); }"
+    }
+  },
+  {
+    "name": "封存物重演",
+    "text": "召唤「SCP-294 咖啡机」，召唤「异物样品柜」，抽 1 张牌。",
+    "art": "scp-x14/3",
+    "rule": {
+      "id": "scp.archive.42",
+      "faction": "site89",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { summon(me,\"scp.archive.06\"); summon(me,\"scp.archive.09\"); draw(me,1); }"
+    }
+  },
+  {
+    "name": "外围接头人",
+    "text": "闪击、潜入。",
+    "art": "scp-x14/4",
+    "rule": {
+      "id": "scp.cell.01",
+      "faction": "insurgency",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "operation": 0,
+      "attack": 2,
+      "health": 1,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "scp_cell": 1
+      }
+    }
+  },
+  {
+    "name": "电台放哨人",
+    "text": "隐蔽。回合结束，获得情报 1。",
+    "art": "scp-x14/5",
+    "rule": {
+      "id": "scp.cell.02",
+      "faction": "insurgency",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on turnEnd { intel(me,1); }",
+      "operation": 0,
+      "attack": 1,
+      "health": 3,
+      "traits": [
+        "covert"
+      ]
+    }
+  },
+  {
+    "name": "矿区引路队",
+    "text": "山地、潜入。",
+    "art": "scp-x14/6",
+    "rule": {
+      "id": "scp.cell.03",
+      "faction": "insurgency",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "operation": 1,
+      "attack": 3,
+      "health": 3,
+      "traits": [
+        "mountain"
+      ],
+      "keywords": {
+        "scp_cell": 1
+      }
+    }
+  },
+  {
+    "name": "雇佣护卫",
+    "text": "守护。部署，己方总部受到 1 伤害。",
+    "art": "scp-x14/7",
+    "rule": {
+      "id": "scp.cell.04",
+      "faction": "insurgency",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { damage(hq,1); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 4,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "临时哨卡",
+    "text": "潜入、守护。亡计，对敌方总部造成 1 伤害。",
+    "art": "scp-x14/8",
+    "rule": {
+      "id": "scp.cell.05",
+      "faction": "insurgency",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on death { damage(enemyHQ,1); }",
+      "operation": 1,
+      "attack": 2,
+      "health": 4,
+      "traits": [
+        "guard"
+      ],
+      "keywords": {
+        "scp_cell": 1
+      }
+    }
+  },
+  {
+    "name": "突袭摩托队",
+    "text": "闪击、潜入。进入前线时，随机对一个敌军造成 2 伤害。",
+    "art": "scp-x14/9",
+    "rule": {
+      "id": "scp.cell.06",
+      "faction": "insurgency",
+      "kind": "tank",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enterFront { damage(pick(enemies),2); }",
+      "operation": 0,
+      "attack": 4,
+      "health": 3,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "scp_cell": 1
+      }
+    }
+  },
+  {
+    "name": "走私车队",
+    "text": "潜入。部署，获得情报 2。",
+    "art": "scp-x14/10",
+    "rule": {
+      "id": "scp.cell.07",
+      "faction": "insurgency",
+      "kind": "tank",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { intel(me,2); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 5,
+      "keywords": {
+        "scp_cell": 1
+      }
+    }
+  },
+  {
+    "name": "线人网络",
+    "text": "隐蔽。回合开始，获得情报 2。",
+    "art": "scp-x14/11",
+    "rule": {
+      "id": "scp.cell.08",
+      "faction": "insurgency",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on turnStart { intel(me,2); }",
+      "operation": 1,
+      "attack": 2,
+      "health": 3,
+      "traits": [
+        "covert"
+      ]
+    }
+  },
+  {
+    "name": "巷战特工",
+    "text": "隐蔽、伏击。击毁单位时，抽 1 张牌。",
+    "art": "scp-x14/12",
+    "rule": {
+      "id": "scp.cell.09",
+      "faction": "insurgency",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on kill { draw(me,1); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 4,
+      "traits": [
+        "covert",
+        "ambush"
+      ]
+    }
+  },
+  {
+    "name": "破帷尖兵",
+    "text": "闪击、冲击、潜入。",
+    "art": "scp-x14/13",
+    "rule": {
+      "id": "scp.cell.10",
+      "faction": "insurgency",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "operation": 0,
+      "attack": 5,
+      "health": 4,
+      "traits": [
+        "blitz",
+        "shock"
+      ],
+      "keywords": {
+        "scp_cell": 1
+      }
+    }
+  },
+  {
+    "name": "截获小队",
+    "text": "潜入。部署，随机弃掉敌方一张手牌。",
+    "art": "scp-x14/14",
+    "rule": {
+      "id": "scp.cell.11",
+      "faction": "insurgency",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { discard(foe); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 5,
+      "keywords": {
+        "scp_cell": 1
+      }
+    }
+  },
+  {
+    "name": "幻灯伪装车",
+    "text": "隐蔽、潜入。回合结束，总部 +2 防御。",
+    "art": "scp-x14/15",
+    "rule": {
+      "id": "scp.cell.12",
+      "faction": "insurgency",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on turnEnd { heal(hq,2); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 6,
+      "traits": [
+        "covert"
+      ],
+      "keywords": {
+        "scp_cell": 1
+      }
+    }
+  },
+  {
+    "name": "转运接应队",
+    "text": "MTF。部署，获得「暗号交接」。",
+    "art": "scp-x15/0",
+    "rule": {
+      "id": "scp.cell.13",
+      "faction": "insurgency",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { create(me,\"scp.cell.23\"); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 6,
+      "keywords": {
+        "mtf": 1
+      }
+    }
+  },
+  {
+    "name": "游击迫击炮",
+    "text": "潜入、烟幕。攻击后，获得情报 2。",
+    "art": "scp-x15/1",
+    "rule": {
+      "id": "scp.cell.14",
+      "faction": "insurgency",
+      "kind": "artillery",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on afterAttack { intel(me,2); }",
+      "operation": 3,
+      "attack": 5,
+      "health": 4,
+      "traits": [
+        "smoke"
+      ],
+      "keywords": {
+        "scp_cell": 1
+      }
+    }
+  },
+  {
+    "name": "背盟装甲车",
+    "text": "重甲 1、潜入。进入前线时，随机将一个敌军撤回手牌。",
+    "art": "scp-x15/2",
+    "rule": {
+      "id": "scp.cell.15",
+      "faction": "insurgency",
+      "kind": "tank",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on enterFront { recall(pick(enemies)); }",
+      "operation": 2,
+      "attack": 5,
+      "health": 6,
+      "armor": 1,
+      "traits": [
+        "armor"
+      ],
+      "keywords": {
+        "scp_cell": 1
+      }
+    }
+  },
+  {
+    "name": "流亡工程师",
+    "text": "隐蔽。部署，召唤「外围接头人」，召唤「矿区引路队」。",
+    "art": "scp-x15/3",
+    "rule": {
+      "id": "scp.cell.16",
+      "faction": "insurgency",
+      "kind": "infantry",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { summon(me,\"scp.cell.01\"); summon(me,\"scp.cell.03\"); }",
+      "operation": 2,
+      "attack": 3,
+      "health": 6,
+      "traits": [
+        "covert"
+      ]
+    }
+  },
+  {
+    "name": "边境夜航团",
+    "text": "闪击、潜入。部署，随机抑制一个敌军，随机压制一个敌军。",
+    "art": "scp-x15/4",
+    "rule": {
+      "id": "scp.cell.17",
+      "faction": "insurgency",
+      "kind": "fighter",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on deploy { suppress(pick(enemies)); pin(pick(enemies)); }",
+      "operation": 1,
+      "attack": 6,
+      "health": 5,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "scp_cell": 1
+      }
+    }
+  },
+  {
+    "name": "黑市交易车",
+    "text": "伏击、潜入。部署，抽 2 张牌，随机弃掉己方一张手牌。",
+    "art": "scp-x15/5",
+    "rule": {
+      "id": "scp.cell.18",
+      "faction": "insurgency",
+      "kind": "tank",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on deploy { draw(me,2); discard(me); }",
+      "operation": 2,
+      "attack": 5,
+      "health": 7,
+      "traits": [
+        "ambush"
+      ],
+      "keywords": {
+        "scp_cell": 1
+      }
+    }
+  },
+  {
+    "name": "突围坦克连",
+    "text": "闪击、冲击、潜入。部署，对前线敌军造成 3 伤害。",
+    "art": "scp-x15/6",
+    "rule": {
+      "id": "scp.cell.19",
+      "faction": "insurgency",
+      "kind": "tank",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on deploy { for u in enemies { if u.front { damage(u,3); } } }",
+      "operation": 1,
+      "attack": 7,
+      "health": 7,
+      "traits": [
+        "blitz",
+        "shock"
+      ],
+      "keywords": {
+        "scp_cell": 1
+      }
+    }
+  },
+  {
+    "name": "独立突击旅",
+    "text": "冲击、潜入。部署，召唤「突袭摩托队」。",
+    "art": "scp-x15/7",
+    "rule": {
+      "id": "scp.cell.20",
+      "faction": "insurgency",
+      "kind": "infantry",
+      "cost": 8,
+      "rarity": "elite",
+      "script": "on deploy { summon(me,\"scp.cell.06\"); }",
+      "operation": 3,
+      "attack": 8,
+      "health": 7,
+      "traits": [
+        "shock"
+      ],
+      "keywords": {
+        "scp_cell": 1
+      }
+    }
+  },
+  {
+    "name": "三角指挥网",
+    "text": "潜入。其他友军部署时，该友军 +1/+1。",
+    "art": "scp-x15/8",
+    "rule": {
+      "id": "scp.cell.21",
+      "faction": "insurgency",
+      "kind": "infantry",
+      "cost": 9,
+      "rarity": "elite",
+      "script": "on allyDeploy { buff(source,1,1); }",
+      "operation": 3,
+      "attack": 7,
+      "health": 9,
+      "keywords": {
+        "scp_cell": 1
+      }
+    }
+  },
+  {
+    "name": "黑翼轰炸群",
+    "text": "闪击、潜入。部署，对所有敌军造成 3 伤害，随机弃掉敌方一张手牌。",
+    "art": "scp-x15/9",
+    "rule": {
+      "id": "scp.cell.22",
+      "faction": "insurgency",
+      "kind": "bomber",
+      "cost": 10,
+      "rarity": "elite",
+      "script": "on deploy { blast(enemies,3); discard(foe); }",
+      "operation": 2,
+      "attack": 9,
+      "health": 9,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "scp_cell": 1
+      }
+    }
+  },
+  {
+    "name": "暗号交接",
+    "text": "一名友军获得潜入，获得 1 指挥点。",
+    "art": "scp-x15/10",
+    "rule": {
+      "id": "scp.cell.23",
+      "faction": "insurgency",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { grant(target,\"scp_cell\"); credits(me,1); }"
+    }
+  },
+  {
+    "name": "私线侦听",
+    "text": "获得情报 4。",
+    "art": "scp-x15/11",
+    "rule": {
+      "id": "scp.cell.24",
+      "faction": "insurgency",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on deploy { intel(me,4); }"
+    }
+  },
+  {
+    "name": "黑市销赃",
+    "text": "随机弃掉己方一张手牌，抽 2 张牌，获得 1 指挥点。",
+    "art": "scp-x15/12",
+    "rule": {
+      "id": "scp.cell.25",
+      "faction": "insurgency",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { discard(me); draw(me,2); credits(me,1); }"
+    }
+  },
+  {
+    "name": "切断联络",
+    "text": "随机弃掉敌方一张手牌，获得情报 1。",
+    "art": "scp-x15/13",
+    "rule": {
+      "id": "scp.cell.26",
+      "faction": "insurgency",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { discard(foe); intel(me,1); }"
+    }
+  },
+  {
+    "name": "假证件",
+    "text": "一个友军获得隐蔽，并获得 +2/+2。",
+    "art": "scp-x15/14",
+    "rule": {
+      "id": "scp.cell.27",
+      "faction": "insurgency",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { grant(target,\"covert\"); buff(target,2,2); }"
+    }
+  },
+  {
+    "name": "夹带文件",
+    "text": "获得情报 5，随机弃掉敌方一张手牌。",
+    "art": "scp-x15/15",
+    "rule": {
+      "id": "scp.cell.28",
+      "faction": "insurgency",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { intel(me,5); discard(foe); }"
+    }
+  },
+  {
+    "name": "后门通行",
+    "text": "一个友军 +2/+2，并获得潜入。",
+    "art": "scp-x16/0",
+    "rule": {
+      "id": "scp.cell.29",
+      "faction": "insurgency",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { buff(target,2,2); grant(target,\"scp_cell\"); }"
+    }
+  },
+  {
+    "name": "破门信号",
+    "text": "所有潜入友军获得闪击和 +2 攻击，抽一张牌。",
+    "art": "scp-x16/1",
+    "rule": {
+      "id": "scp.cell.30",
+      "faction": "insurgency",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { for u in allies { if has(u,\"scp_cell\") { grant(u,\"blitz\"); buff(u,2,0); } } draw(me,1); }"
+    }
+  },
+  {
+    "name": "夺走补给",
+    "text": "敌方失去 1 点槽，获得 3 指挥点，抽 1 张牌。",
+    "art": "scp-x16/2",
+    "rule": {
+      "id": "scp.cell.31",
+      "faction": "insurgency",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { slots(foe,-1); credits(me,3); draw(me,1); }"
+    }
+  },
+  {
+    "name": "计划泄露",
+    "text": "敌方每缺一张手牌，对其总部造成 1 伤害，最多 6 点。",
+    "art": "scp-x16/3",
+    "rule": {
+      "id": "scp.cell.32",
+      "faction": "insurgency",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { damage(enemyHQ,clamp(9-foe.handSize,0,6)); }"
+    }
+  },
+  {
+    "name": "策反行动",
+    "text": "尝试控制一个敌军，获得情报 3。",
+    "art": "scp-x16/4",
+    "rule": {
+      "id": "scp.cell.33",
+      "faction": "insurgency",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "special",
+      "script": "target enemy;\non deploy { control(target); intel(me,3); }"
+    }
+  },
+  {
+    "name": "脱离接触",
+    "text": "令前线敌军撤退，随机将一个敌军撤回手牌，随机将一个敌军撤回手牌，抽 1 张牌。",
+    "art": "scp-x16/5",
+    "rule": {
+      "id": "scp.cell.34",
+      "faction": "insurgency",
+      "kind": "order",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on deploy { for u in enemies { if u.front { retreat(u); } } recall(pick(enemies)); recall(pick(enemies)); draw(me,1); }"
+    }
+  },
+  {
+    "name": "混沌浪潮",
+    "text": "召唤「破帷尖兵」，召唤「背盟装甲车」，所有友军 +2/+1。",
+    "art": "scp-x16/6",
+    "rule": {
+      "id": "scp.cell.35",
+      "faction": "insurgency",
+      "kind": "order",
+      "cost": 9,
+      "rarity": "elite",
+      "script": "on deploy { summon(me,\"scp.cell.10\"); summon(me,\"scp.cell.15\"); for u in allies { buff(u,2,1); } }"
+    }
+  },
+  {
+    "name": "密信调包",
+    "text": "敌方打出指令时，随机弃掉敌方一张手牌，获得情报 2。",
+    "art": "scp-x16/7",
+    "rule": {
+      "id": "scp.cell.36",
+      "faction": "insurgency",
+      "kind": "counter",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on enemyPlay when playedKind==\"order\" { discard(foe); intel(me,2); }"
+    }
+  },
+  {
+    "name": "渗透反查",
+    "text": "敌方打出单位时，获得情报 4，随机压制一个敌军。",
+    "art": "scp-x16/8",
+    "rule": {
+      "id": "scp.cell.37",
+      "faction": "insurgency",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on enemyPlay when playedKind!=\"order\" { intel(me,4); pin(pick(enemies)); }"
+    }
+  },
+  {
+    "name": "街口伏击",
+    "text": "敌军攻击单位时，取消该行动，对攻击者造成 4 伤害。",
+    "art": "scp-x16/9",
+    "rule": {
+      "id": "scp.cell.38",
+      "faction": "insurgency",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enemyAttack when !target.hq { cancel(); damage(source,4); }"
+    }
+  },
+  {
+    "name": "三角令",
+    "text": "敌方打出指令时，取消该行动，随机弃掉敌方一张手牌，获得情报 4。",
+    "art": "scp-x16/10",
+    "rule": {
+      "id": "scp.cell.39",
+      "faction": "insurgency",
+      "kind": "counter",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on enemyPlay when playedKind==\"order\" { cancel(); discard(foe); intel(me,4); }"
+    }
+  },
+  {
+    "name": "分裂者暗网开发",
+    "text": "开发，选择「双面线人」或「伪造调度令」加入手牌。",
+    "art": "scp-x16/11",
+    "rule": {
+      "id": "scp.cell.40",
+      "faction": "insurgency",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "双面线人"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "scp.cell.41"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "伪造调度令"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "scp.cell.42"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "双面线人",
+    "text": "隐蔽、闪击、潜入。部署，获得情报 4。",
+    "art": "scp-x16/12",
+    "rule": {
+      "id": "scp.cell.41",
+      "faction": "insurgency",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { intel(me,4); }",
+      "operation": 0,
+      "attack": 4,
+      "health": 3,
+      "traits": [
+        "covert",
+        "blitz"
+      ],
+      "keywords": {
+        "scp_cell": 1
+      }
+    }
+  },
+  {
+    "name": "伪造调度令",
+    "text": "尝试控制一个敌军，随机弃掉敌方一张手牌，抽 1 张牌。",
+    "art": "scp-x16/13",
+    "rule": {
+      "id": "scp.cell.42",
+      "faction": "insurgency",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "standard",
+      "token": true,
+      "script": "target enemy;\non deploy { control(target); discard(foe); draw(me,1); }"
+    }
+  },
+  {
+    "name": "细小簧片",
+    "text": "啮合。亡计，随机对一个敌军造成 1 伤害。",
+    "art": "scp-x16/14",
+    "rule": {
+      "id": "scp.brass.01",
+      "faction": "mekhane",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on death { damage(pick(enemies),1); }",
+      "operation": 0,
+      "attack": 1,
+      "health": 2,
+      "keywords": {
+        "scp_brass": 1
+      }
+    }
+  },
+  {
+    "name": "齿轮仆役",
+    "text": "啮合。亡计，总部 +1 防御。",
+    "art": "scp-x16/15",
+    "rule": {
+      "id": "scp.brass.02",
+      "faction": "mekhane",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on death { heal(hq,1); }",
+      "operation": 0,
+      "attack": 2,
+      "health": 1,
+      "keywords": {
+        "scp_brass": 1
+      }
+    }
+  },
+  {
+    "name": "棘轮斥候",
+    "text": "啮合、闪击。",
+    "art": "scp-x17/0",
+    "rule": {
+      "id": "scp.brass.03",
+      "faction": "mekhane",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "operation": 1,
+      "attack": 3,
+      "health": 2,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "scp_brass": 1
+      }
+    }
+  },
+  {
+    "name": "铜丝修补者",
+    "text": "啮合。部署，相邻友军 +1 防御。",
+    "art": "scp-x17/1",
+    "rule": {
+      "id": "scp.brass.04",
+      "faction": "mekhane",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { for u in neighbors(self) { buff(u,0,1); } }",
+      "operation": 1,
+      "attack": 2,
+      "health": 4,
+      "keywords": {
+        "scp_brass": 1
+      }
+    }
+  },
+  {
+    "name": "铆钉哨兵",
+    "text": "守护、重甲 1。",
+    "art": "scp-x17/2",
+    "rule": {
+      "id": "scp.brass.05",
+      "faction": "mekhane",
+      "kind": "tank",
+      "cost": 2,
+      "rarity": "standard",
+      "operation": 1,
+      "attack": 2,
+      "health": 4,
+      "armor": 1,
+      "traits": [
+        "guard",
+        "armor"
+      ]
+    }
+  },
+  {
+    "name": "义肢装配师",
+    "text": "啮合。部署，召唤「细小簧片」。",
+    "art": "scp-x17/3",
+    "rule": {
+      "id": "scp.brass.06",
+      "faction": "mekhane",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { summon(me,\"scp.brass.01\"); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 3,
+      "keywords": {
+        "scp_brass": 1
+      }
+    }
+  },
+  {
+    "name": "锯片信徒",
+    "text": "冲击、啮合。受伤后，自身 +1 攻击。",
+    "art": "scp-x17/4",
+    "rule": {
+      "id": "scp.brass.07",
+      "faction": "mekhane",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on hurt { buff(self,1,0); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 3,
+      "traits": [
+        "shock"
+      ],
+      "keywords": {
+        "scp_brass": 1
+      }
+    }
+  },
+  {
+    "name": "钟楼传声筒",
+    "text": "啮合。其他友军阵亡时，总部 +1 防御。",
+    "art": "scp-x17/5",
+    "rule": {
+      "id": "scp.brass.08",
+      "faction": "mekhane",
+      "kind": "artillery",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on allyDeath { heal(hq,1); }",
+      "operation": 2,
+      "attack": 2,
+      "health": 4,
+      "keywords": {
+        "scp_brass": 1
+      }
+    }
+  },
+  {
+    "name": "齿轮传教士",
+    "text": "啮合。部署，获得「润滑油」。",
+    "art": "scp-x17/6",
+    "rule": {
+      "id": "scp.brass.09",
+      "faction": "mekhane",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { create(me,\"scp.brass.23\"); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 5,
+      "keywords": {
+        "scp_brass": 1
+      }
+    }
+  },
+  {
+    "name": "铸铜近卫",
+    "text": "守护、啮合。亡计，召唤「细小簧片」。",
+    "art": "scp-x17/7",
+    "rule": {
+      "id": "scp.brass.10",
+      "faction": "mekhane",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on death { summon(me,\"scp.brass.01\"); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 5,
+      "traits": [
+        "guard"
+      ],
+      "keywords": {
+        "scp_brass": 1
+      }
+    }
+  },
+  {
+    "name": "铆接工坊",
+    "text": "重甲 1、啮合。回合结束，总部 +1 防御。",
+    "art": "scp-x17/8",
+    "rule": {
+      "id": "scp.brass.11",
+      "faction": "mekhane",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on turnEnd { heal(hq,1); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 6,
+      "armor": 1,
+      "traits": [
+        "armor"
+      ],
+      "keywords": {
+        "scp_brass": 1
+      }
+    }
+  },
+  {
+    "name": "链条抛射机",
+    "text": "啮合。亡计，随机对一个敌军造成 4 伤害。",
+    "art": "scp-x17/9",
+    "rule": {
+      "id": "scp.brass.12",
+      "faction": "mekhane",
+      "kind": "artillery",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on death { damage(pick(enemies),4); }",
+      "operation": 2,
+      "attack": 4,
+      "health": 4,
+      "keywords": {
+        "scp_brass": 1
+      }
+    }
+  },
+  {
+    "name": "活塞巡礼队",
+    "text": "闪击、啮合。友方总部受伤后，获得 1 指挥点。",
+    "art": "scp-x17/10",
+    "rule": {
+      "id": "scp.brass.13",
+      "faction": "mekhane",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on hqHurt { credits(me,1); }",
+      "operation": 1,
+      "attack": 5,
+      "health": 4,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "scp_brass": 1
+      }
+    }
+  },
+  {
+    "name": "义体战团",
+    "text": "啮合。部署，召唤「齿轮仆役」。",
+    "art": "scp-x17/11",
+    "rule": {
+      "id": "scp.brass.14",
+      "faction": "mekhane",
+      "kind": "infantry",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { summon(me,\"scp.brass.02\"); }",
+      "operation": 2,
+      "attack": 5,
+      "health": 5,
+      "keywords": {
+        "scp_brass": 1
+      }
+    }
+  },
+  {
+    "name": "万齿转轮",
+    "text": "重甲 1、啮合。攻击后，随机对一个敌军造成 2 伤害。",
+    "art": "scp-x17/12",
+    "rule": {
+      "id": "scp.brass.15",
+      "faction": "mekhane",
+      "kind": "tank",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on afterAttack { damage(pick(enemies),2); }",
+      "operation": 2,
+      "attack": 6,
+      "health": 5,
+      "armor": 1,
+      "traits": [
+        "armor"
+      ],
+      "keywords": {
+        "scp_brass": 1
+      }
+    }
+  },
+  {
+    "name": "熔铸巡天机",
+    "text": "冲击、啮合。击毁单位时，获得 2 指挥点。",
+    "art": "scp-x17/13",
+    "rule": {
+      "id": "scp.brass.16",
+      "faction": "mekhane",
+      "kind": "fighter",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on kill { credits(me,2); }",
+      "operation": 2,
+      "attack": 5,
+      "health": 5,
+      "traits": [
+        "shock"
+      ],
+      "keywords": {
+        "scp_brass": 1
+      }
+    }
+  },
+  {
+    "name": "圣钟鸣响者",
+    "text": "啮合。回合结束，召唤「细小簧片」。",
+    "art": "scp-x17/14",
+    "rule": {
+      "id": "scp.brass.17",
+      "faction": "mekhane",
+      "kind": "infantry",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on turnEnd { summon(me,\"scp.brass.01\"); }",
+      "operation": 2,
+      "attack": 5,
+      "health": 7,
+      "keywords": {
+        "scp_brass": 1
+      }
+    }
+  },
+  {
+    "name": "传动中枢",
+    "text": "守护、啮合。其他友军部署时，该友军 +1/+1。",
+    "art": "scp-x17/15",
+    "rule": {
+      "id": "scp.brass.18",
+      "faction": "mekhane",
+      "kind": "tank",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on allyDeploy { buff(source,1,1); }",
+      "operation": 2,
+      "attack": 5,
+      "health": 6,
+      "traits": [
+        "guard"
+      ],
+      "keywords": {
+        "scp_brass": 1
+      }
+    }
+  },
+  {
+    "name": "铸炉守望者",
+    "text": "重甲 2、啮合。亡计，召唤「义肢装配师」。",
+    "art": "scp-x18/0",
+    "rule": {
+      "id": "scp.brass.19",
+      "faction": "mekhane",
+      "kind": "tank",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on death { summon(me,\"scp.brass.06\"); }",
+      "operation": 2,
+      "attack": 7,
+      "health": 8,
+      "armor": 2,
+      "traits": [
+        "armor"
+      ],
+      "keywords": {
+        "scp_brass": 1
+      }
+    }
+  },
+  {
+    "name": "齿环攻城炮",
+    "text": "重甲 1、啮合。其他友军阵亡时，随机对一个敌军造成 2 伤害。",
+    "art": "scp-x18/1",
+    "rule": {
+      "id": "scp.brass.20",
+      "faction": "mekhane",
+      "kind": "artillery",
+      "cost": 8,
+      "rarity": "elite",
+      "script": "on allyDeath { damage(pick(enemies),2); }",
+      "operation": 4,
+      "attack": 7,
+      "health": 6,
+      "armor": 1,
+      "traits": [
+        "armor"
+      ],
+      "keywords": {
+        "scp_brass": 1
+      }
+    }
+  },
+  {
+    "name": "蒸汽礼拜堂",
+    "text": "重甲 2、守护、啮合。回合开始，召唤「棘轮斥候」，召唤「铜丝修补者」。",
+    "art": "scp-x18/2",
+    "rule": {
+      "id": "scp.brass.21",
+      "faction": "mekhane",
+      "kind": "tank",
+      "cost": 9,
+      "rarity": "elite",
+      "script": "on turnStart { summon(me,\"scp.brass.03\"); summon(me,\"scp.brass.04\"); }",
+      "operation": 3,
+      "attack": 6,
+      "health": 9,
+      "armor": 2,
+      "traits": [
+        "armor",
+        "guard"
+      ],
+      "keywords": {
+        "scp_brass": 1
+      }
+    }
+  },
+  {
+    "name": "黄铜大教堂",
+    "text": "重甲 3、啮合。部署，召唤「义肢装配师」，召唤「铸铜近卫」。",
+    "art": "scp-x18/3",
+    "rule": {
+      "id": "scp.brass.22",
+      "faction": "mekhane",
+      "kind": "tank",
+      "cost": 12,
+      "rarity": "elite",
+      "script": "on deploy { summon(me,\"scp.brass.06\"); summon(me,\"scp.brass.10\"); }",
+      "operation": 4,
+      "attack": 10,
+      "health": 12,
+      "armor": 3,
+      "traits": [
+        "armor"
+      ],
+      "keywords": {
+        "scp_brass": 1
+      }
+    }
+  },
+  {
+    "name": "润滑油",
+    "text": "一名友军获得啮合，并获得 +1 防御，抽 1 张牌。",
+    "art": "scp-x18/4",
+    "rule": {
+      "id": "scp.brass.23",
+      "faction": "mekhane",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { grant(target,\"scp_brass\"); buff(target,0,1); draw(me,1); }"
+    }
+  },
+  {
+    "name": "替换弹簧",
+    "text": "消灭一个友军，抽 2 张牌。",
+    "art": "scp-x18/5",
+    "rule": {
+      "id": "scp.brass.24",
+      "faction": "mekhane",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { destroy(target); draw(me,2); }"
+    }
+  },
+  {
+    "name": "铜管焊接",
+    "text": "一个友军获得重甲 1，并获得 +2 防御。",
+    "art": "scp-x18/6",
+    "rule": {
+      "id": "scp.brass.25",
+      "faction": "mekhane",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { grant(target,\"armor\"); buff(target,0,2); }"
+    }
+  },
+  {
+    "name": "义肢重装",
+    "text": "一个友军 +2 攻击，并获得啮合，抽 1 张牌。",
+    "art": "scp-x18/7",
+    "rule": {
+      "id": "scp.brass.26",
+      "faction": "mekhane",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { buff(target,2,0); grant(target,\"scp_brass\"); draw(me,1); }"
+    }
+  },
+  {
+    "name": "拼装小队",
+    "text": "召唤「细小簧片」，召唤「齿轮仆役」，召唤「棘轮斥候」。",
+    "art": "scp-x18/8",
+    "rule": {
+      "id": "scp.brass.27",
+      "faction": "mekhane",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { summon(me,\"scp.brass.01\"); summon(me,\"scp.brass.02\"); summon(me,\"scp.brass.03\"); }"
+    }
+  },
+  {
+    "name": "熔炼废件",
+    "text": "消灭一个友军，获得 4 指挥点，抽 2 张牌。",
+    "art": "scp-x18/9",
+    "rule": {
+      "id": "scp.brass.28",
+      "faction": "mekhane",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { destroy(target); credits(me,4); draw(me,2); }"
+    }
+  },
+  {
+    "name": "机芯发条",
+    "text": "重置一个友军的行动，并获得 +2/+2。",
+    "art": "scp-x18/10",
+    "rule": {
+      "id": "scp.brass.29",
+      "faction": "mekhane",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { ready(target); buff(target,2,2); }"
+    }
+  },
+  {
+    "name": "齿轮颂歌",
+    "text": "啮合友军获得重甲 1 和 +1/+1。",
+    "art": "scp-x18/11",
+    "rule": {
+      "id": "scp.brass.30",
+      "faction": "mekhane",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { for u in allies { if has(u,\"scp_brass\") { grant(u,\"armor\"); buff(u,1,1); } } }"
+    }
+  },
+  {
+    "name": "铸炉开闸",
+    "text": "所有单位受到 2 伤害，召唤「义肢装配师」。",
+    "art": "scp-x18/12",
+    "rule": {
+      "id": "scp.brass.31",
+      "faction": "mekhane",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { blast(board,2); summon(me,\"scp.brass.06\"); }"
+    }
+  },
+  {
+    "name": "同步运转",
+    "text": "所有友军获得啮合，所有友军 +2/+1。",
+    "art": "scp-x18/13",
+    "rule": {
+      "id": "scp.brass.32",
+      "faction": "mekhane",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { for u in allies { grant(u,\"scp_brass\"); } for u in allies { buff(u,2,1); } }"
+    }
+  },
+  {
+    "name": "教堂重建",
+    "text": "召唤「铸铜近卫」，召唤「铜丝修补者」，总部 +4 防御。",
+    "art": "scp-x18/14",
+    "rule": {
+      "id": "scp.brass.33",
+      "faction": "mekhane",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on deploy { summon(me,\"scp.brass.10\"); summon(me,\"scp.brass.04\"); heal(hq,4); }"
+    }
+  },
+  {
+    "name": "齿链驱动",
+    "text": "所有友军行动费减 1，所有友军 +3/+2，抽 1 张牌。",
+    "art": "scp-x18/15",
+    "rule": {
+      "id": "scp.brass.34",
+      "faction": "mekhane",
+      "kind": "order",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on deploy { for u in allies { setOperation(u,u.operation-1); } for u in allies { buff(u,3,2); } draw(me,1); }"
+    }
+  },
+  {
+    "name": "钢铁圣礼",
+    "text": "所有友军 +3/+3，全体友军获得重甲 1，总部 +5 防御。",
+    "art": "scp-x19/0",
+    "rule": {
+      "id": "scp.brass.35",
+      "faction": "mekhane",
+      "kind": "order",
+      "cost": 9,
+      "rarity": "elite",
+      "script": "on deploy { for u in allies { buff(u,3,3); } for u in allies { grant(u,\"armor\"); } heal(hq,5); }"
+    }
+  },
+  {
+    "name": "损坏转移",
+    "text": "敌军攻击单位时，总部 +3 防御，对攻击者造成 2 伤害。",
+    "art": "scp-x19/1",
+    "rule": {
+      "id": "scp.brass.36",
+      "faction": "mekhane",
+      "kind": "counter",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on enemyAttack when !target.hq { heal(hq,3); damage(source,2); }"
+    }
+  },
+  {
+    "name": "蒸汽喷发",
+    "text": "敌军进入前线时，对前线敌军造成 3 伤害，总部 +2 防御。",
+    "art": "scp-x19/2",
+    "rule": {
+      "id": "scp.brass.37",
+      "faction": "mekhane",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on enemyMarch { for u in enemies { if u.front { damage(u,3); } } heal(hq,2); }"
+    }
+  },
+  {
+    "name": "机轴卡死",
+    "text": "敌军攻击时，取消该行动，压制攻击者，抽 1 张牌。",
+    "art": "scp-x19/3",
+    "rule": {
+      "id": "scp.brass.38",
+      "faction": "mekhane",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enemyAttack { cancel(); pin(source); draw(me,1); }"
+    }
+  },
+  {
+    "name": "残片归来",
+    "text": "总部受伤后，召唤「棘轮斥候」，召唤「铜丝修补者」，总部 +3 防御。",
+    "art": "scp-x19/4",
+    "rule": {
+      "id": "scp.brass.39",
+      "faction": "mekhane",
+      "kind": "counter",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on hqHurt { summon(me,\"scp.brass.03\"); summon(me,\"scp.brass.04\"); heal(hq,3); }"
+    }
+  },
+  {
+    "name": "圣械拼装开发",
+    "text": "开发，选择「镀金棘轮组」或「大铸炉开发」加入手牌。",
+    "art": "scp-x19/5",
+    "rule": {
+      "id": "scp.brass.40",
+      "faction": "mekhane",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "镀金棘轮组"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "scp.brass.41"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "大铸炉开发"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "scp.brass.42"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "镀金棘轮组",
+    "text": "召唤「细小簧片」，召唤「齿轮仆役」，所有友军 +1/+1。",
+    "art": "scp-x19/6",
+    "rule": {
+      "id": "scp.brass.41",
+      "faction": "mekhane",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { summon(me,\"scp.brass.01\"); summon(me,\"scp.brass.02\"); for u in allies { buff(u,1,1); } }"
+    }
+  },
+  {
+    "name": "大铸炉开发",
+    "text": "开发，选择「合金唱诗班」或「神性共振轴」加入手牌。",
+    "art": "scp-x19/7",
+    "rule": {
+      "id": "scp.brass.42",
+      "faction": "mekhane",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "standard",
+      "token": true,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "合金唱诗班"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "scp.brass.43"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "神性共振轴"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "scp.brass.44"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "合金唱诗班",
+    "text": "啮合、守护。部署，召唤「齿轮仆役」，召唤「棘轮斥候」。",
+    "art": "scp-x19/8",
+    "rule": {
+      "id": "scp.brass.43",
+      "faction": "mekhane",
+      "kind": "infantry",
+      "cost": 6,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { summon(me,\"scp.brass.02\"); summon(me,\"scp.brass.03\"); }",
+      "operation": 2,
+      "attack": 6,
+      "health": 8,
+      "traits": [
+        "guard"
+      ],
+      "keywords": {
+        "scp_brass": 1
+      }
+    }
+  },
+  {
+    "name": "神性共振轴",
+    "text": "每有一个啮合友军，对所有敌军造成 2 伤害，随后所有友军 +2/+2。",
+    "art": "scp-x19/9",
+    "rule": {
+      "id": "scp.brass.44",
+      "faction": "mekhane",
+      "kind": "order",
+      "cost": 7,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { blast(enemies,2*count(allies,\"scp_brass\")); for u in allies { buff(u,2,2); } }"
+    }
+  },
+  {
+    "name": "威胁勘查员",
+    "text": "评估组。",
+    "art": "scp-x19/10",
+    "rule": {
+      "id": "scp.physics.01",
+      "faction": "goc",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "operation": 0,
+      "attack": 1,
+      "health": 2,
+      "keywords": {
+        "scp_physics": 1
+      }
+    }
+  },
+  {
+    "name": "地区观察哨",
+    "text": "守护。部署，获得情报 1。",
+    "art": "scp-x19/11",
+    "rule": {
+      "id": "scp.physics.02",
+      "faction": "goc",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on deploy { intel(me,1); }",
+      "operation": 0,
+      "attack": 1,
+      "health": 4,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "机动评估车",
+    "text": "闪击、评估组。",
+    "art": "scp-x19/12",
+    "rule": {
+      "id": "scp.physics.03",
+      "faction": "goc",
+      "kind": "tank",
+      "cost": 2,
+      "rarity": "standard",
+      "operation": 0,
+      "attack": 2,
+      "health": 3,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "scp_physics": 1
+      }
+    }
+  },
+  {
+    "name": "现场疏散员",
+    "text": "守护。部署，总部 +2 防御。",
+    "art": "scp-x19/13",
+    "rule": {
+      "id": "scp.physics.04",
+      "faction": "goc",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { heal(hq,2); }",
+      "operation": 1,
+      "attack": 2,
+      "health": 4,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "奇术观察手",
+    "text": "评估组。回合结束，获得情报 1。",
+    "art": "scp-x19/14",
+    "rule": {
+      "id": "scp.physics.05",
+      "faction": "goc",
+      "kind": "artillery",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on turnEnd { intel(me,1); }",
+      "operation": 2,
+      "attack": 2,
+      "health": 2,
+      "keywords": {
+        "scp_physics": 1
+      }
+    }
+  },
+  {
+    "name": "白衣搜索队",
+    "text": "伏击、评估组。",
+    "art": "scp-x19/15",
+    "rule": {
+      "id": "scp.physics.06",
+      "faction": "goc",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "operation": 1,
+      "attack": 3,
+      "health": 4,
+      "traits": [
+        "ambush"
+      ],
+      "keywords": {
+        "scp_physics": 1
+      }
+    }
+  },
+  {
+    "name": "地区联络官",
+    "text": "守护。部署，获得情报 2。",
+    "art": "scp-x20/0",
+    "rule": {
+      "id": "scp.physics.07",
+      "faction": "goc",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { intel(me,2); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 5,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "电子巡查机",
+    "text": "闪击、评估组。进入前线时，抽 1 张牌。",
+    "art": "scp-x20/1",
+    "rule": {
+      "id": "scp.physics.08",
+      "faction": "goc",
+      "kind": "fighter",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enterFront { draw(me,1); }",
+      "operation": 0,
+      "attack": 3,
+      "health": 3,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "scp_physics": 1
+      }
+    }
+  },
+  {
+    "name": "隐匿评估班",
+    "text": "隐蔽、评估组。",
+    "art": "scp-x20/2",
+    "rule": {
+      "id": "scp.physics.09",
+      "faction": "goc",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "operation": 1,
+      "attack": 3,
+      "health": 4,
+      "traits": [
+        "covert"
+      ],
+      "keywords": {
+        "scp_physics": 1
+      }
+    }
+  },
+  {
+    "name": "威胁响应组",
+    "text": "闪击。部署，随机对一个受伤敌军造成 3 点伤害。",
+    "art": "scp-x20/3",
+    "rule": {
+      "id": "scp.physics.10",
+      "faction": "goc",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { for u in shuffle(enemies) { if u.wounded { damage(u,3); break; } } }",
+      "operation": 0,
+      "attack": 5,
+      "health": 4,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "虚像测绘车",
+    "text": "评估组。部署，抽 1 张牌。",
+    "art": "scp-x20/4",
+    "rule": {
+      "id": "scp.physics.11",
+      "faction": "goc",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { draw(me,1); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 6,
+      "keywords": {
+        "scp_physics": 1
+      }
+    }
+  },
+  {
+    "name": "白衣射手",
+    "text": "冲击。击毁单位时，随机对一个敌军造成 2 伤害。",
+    "art": "scp-x20/5",
+    "rule": {
+      "id": "scp.physics.12",
+      "faction": "goc",
+      "kind": "artillery",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on kill { damage(pick(enemies),2); }",
+      "operation": 2,
+      "attack": 4,
+      "health": 3,
+      "traits": [
+        "shock"
+      ]
+    }
+  },
+  {
+    "name": "奇术护航机",
+    "text": "伏击、评估组。部署，总部 +3 防御。",
+    "art": "scp-x20/6",
+    "rule": {
+      "id": "scp.physics.13",
+      "faction": "goc",
+      "kind": "fighter",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { heal(hq,3); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 4,
+      "traits": [
+        "ambush"
+      ],
+      "keywords": {
+        "scp_physics": 1
+      }
+    }
+  },
+  {
+    "name": "密室处置组",
+    "text": "冲击。部署，每有一名受伤敌军，自身 +1/+1。",
+    "art": "scp-x20/7",
+    "rule": {
+      "id": "scp.physics.14",
+      "faction": "goc",
+      "kind": "infantry",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { for u in enemies { if u.wounded { buff(self,1,1); } } }",
+      "operation": 2,
+      "attack": 5,
+      "health": 5,
+      "traits": [
+        "shock"
+      ]
+    }
+  },
+  {
+    "name": "前线清除车",
+    "text": "重甲 1、闪击。进入前线时，随机压制一个敌军。",
+    "art": "scp-x20/8",
+    "rule": {
+      "id": "scp.physics.15",
+      "faction": "goc",
+      "kind": "tank",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on enterFront { pin(pick(enemies)); }",
+      "operation": 1,
+      "attack": 5,
+      "health": 6,
+      "armor": 1,
+      "traits": [
+        "armor",
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "奥术火控台",
+    "text": "烟幕、评估组。敌军阵亡时，获得 1 指挥点。",
+    "art": "scp-x20/9",
+    "rule": {
+      "id": "scp.physics.16",
+      "faction": "goc",
+      "kind": "artillery",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on enemyDeath { credits(me,1); }",
+      "operation": 3,
+      "attack": 4,
+      "health": 5,
+      "traits": [
+        "smoke"
+      ],
+      "keywords": {
+        "scp_physics": 1
+      }
+    }
+  },
+  {
+    "name": "装甲突袭营",
+    "text": "守护、评估组。部署，对前线敌军造成 2 伤害。",
+    "art": "scp-x20/10",
+    "rule": {
+      "id": "scp.physics.17",
+      "faction": "goc",
+      "kind": "tank",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on deploy { for u in enemies { if u.front { damage(u,2); } } }",
+      "operation": 2,
+      "attack": 6,
+      "health": 7,
+      "traits": [
+        "guard"
+      ],
+      "keywords": {
+        "scp_physics": 1
+      }
+    }
+  },
+  {
+    "name": "战区协调员",
+    "text": "评估组。敌军阵亡时，总部 +3 防御。",
+    "art": "scp-x20/11",
+    "rule": {
+      "id": "scp.physics.18",
+      "faction": "goc",
+      "kind": "infantry",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on enemyDeath { heal(hq,3); }",
+      "operation": 2,
+      "attack": 5,
+      "health": 6,
+      "keywords": {
+        "scp_physics": 1
+      }
+    }
+  },
+  {
+    "name": "异常拦截群",
+    "text": "闪击、伏击。部署，对所有敌方空军造成 7 伤害。",
+    "art": "scp-x20/12",
+    "rule": {
+      "id": "scp.physics.19",
+      "faction": "goc",
+      "kind": "fighter",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on deploy { for u in enemies { if u.air { damage(u,7); } } }",
+      "operation": 1,
+      "attack": 7,
+      "health": 6,
+      "traits": [
+        "blitz",
+        "ambush"
+      ]
+    }
+  },
+  {
+    "name": "机动净空炮",
+    "text": "评估组。部署，对所有敌军造成 3 伤害。",
+    "art": "scp-x20/13",
+    "rule": {
+      "id": "scp.physics.20",
+      "faction": "goc",
+      "kind": "artillery",
+      "cost": 8,
+      "rarity": "elite",
+      "script": "on deploy { blast(enemies,3); }",
+      "operation": 4,
+      "attack": 7,
+      "health": 6,
+      "keywords": {
+        "scp_physics": 1
+      }
+    }
+  },
+  {
+    "name": "白衣突击旅",
+    "text": "闪击、冲击、评估组。部署，随机消灭一名受伤敌军，抽一张牌。",
+    "art": "scp-x20/14",
+    "rule": {
+      "id": "scp.physics.21",
+      "faction": "goc",
+      "kind": "infantry",
+      "cost": 9,
+      "rarity": "elite",
+      "script": "on deploy { for u in shuffle(enemies) { if u.wounded { destroy(u); break; } } draw(me,1); }",
+      "operation": 2,
+      "attack": 8,
+      "health": 8,
+      "traits": [
+        "blitz",
+        "shock"
+      ],
+      "keywords": {
+        "scp_physics": 1
+      }
+    }
+  },
+  {
+    "name": "高空打击平台",
+    "text": "评估组。部署，对支援线敌军造成 6 伤害。",
+    "art": "scp-x20/15",
+    "rule": {
+      "id": "scp.physics.22",
+      "faction": "goc",
+      "kind": "bomber",
+      "cost": 11,
+      "rarity": "elite",
+      "script": "on deploy { for u in enemies { if !u.front { damage(u,6); } } }",
+      "operation": 4,
+      "attack": 9,
+      "health": 10,
+      "keywords": {
+        "scp_physics": 1
+      }
+    }
+  },
+  {
+    "name": "行动通报",
+    "text": "获得情报 3，获得 1 指挥点。",
+    "art": "scp-x21/0",
+    "rule": {
+      "id": "scp.physics.23",
+      "faction": "goc",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on deploy { intel(me,3); credits(me,1); }"
+    }
+  },
+  {
+    "name": "灰衣勘探",
+    "text": "随机对一个敌军造成 2 伤害，获得情报 1。",
+    "art": "scp-x21/1",
+    "rule": {
+      "id": "scp.physics.24",
+      "faction": "goc",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on deploy { damage(pick(enemies),2); intel(me,1); }"
+    }
+  },
+  {
+    "name": "快速取证",
+    "text": "压制一个敌军，抽 1 张牌。",
+    "art": "scp-x21/2",
+    "rule": {
+      "id": "scp.physics.25",
+      "faction": "goc",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target enemy;\non deploy { pin(target); draw(me,1); }"
+    }
+  },
+  {
+    "name": "标定坐标",
+    "text": "对一个敌军造成 3 伤害，获得情报 3。",
+    "art": "scp-x21/3",
+    "rule": {
+      "id": "scp.physics.26",
+      "faction": "goc",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target enemy;\non deploy { damage(target,3); intel(me,3); }"
+    }
+  },
+  {
+    "name": "启动外骨骼",
+    "text": "一个友军 +2/+2，并获得重甲 1。",
+    "art": "scp-x21/4",
+    "rule": {
+      "id": "scp.physics.27",
+      "faction": "goc",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { buff(target,2,2); grant(target,\"armor\"); }"
+    }
+  },
+  {
+    "name": "威胁分级",
+    "text": "压制所有受伤敌军。每压制一个，抽 1 张牌，至多 3 张。",
+    "art": "scp-x21/5",
+    "rule": {
+      "id": "scp.physics.28",
+      "faction": "goc",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { var n=0; for u in enemies { if u.wounded { pin(u); n+=1; } } draw(me,min(3,n)); }"
+    }
+  },
+  {
+    "name": "清除许可",
+    "text": "随机消灭一名受伤敌军，抽一张牌。",
+    "art": "scp-x21/6",
+    "rule": {
+      "id": "scp.physics.29",
+      "faction": "goc",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { for u in shuffle(enemies) { if u.wounded { destroy(u); break; } } draw(me,1); }"
+    }
+  },
+  {
+    "name": "光学压制",
+    "text": "抑制一个敌军，对其造成 6 伤害。",
+    "art": "scp-x21/7",
+    "rule": {
+      "id": "scp.physics.30",
+      "faction": "goc",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "target enemy;\non deploy { suppress(target); damage(target,6); }"
+    }
+  },
+  {
+    "name": "空域封锁",
+    "text": "对所有敌方空军造成 7 伤害，抽 2 张牌。",
+    "art": "scp-x21/8",
+    "rule": {
+      "id": "scp.physics.31",
+      "faction": "goc",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { for u in enemies { if u.air { damage(u,7); } } draw(me,2); }"
+    }
+  },
+  {
+    "name": "小组调遣",
+    "text": "召唤「机动评估车」，召唤「白衣搜索队」。",
+    "art": "scp-x21/9",
+    "rule": {
+      "id": "scp.physics.32",
+      "faction": "goc",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { summon(me,\"scp.physics.03\"); summon(me,\"scp.physics.06\"); }"
+    }
+  },
+  {
+    "name": "奇术干涉",
+    "text": "抑制所有敌军，对前线敌军造成 4 伤害。",
+    "art": "scp-x21/10",
+    "rule": {
+      "id": "scp.physics.33",
+      "faction": "goc",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on deploy { for u in enemies { suppress(u); } for u in enemies { if u.front { damage(u,4); } } }"
+    }
+  },
+  {
+    "name": "全域清除",
+    "text": "对所有敌军造成 2 伤害，消灭所有受伤敌军。",
+    "art": "scp-x21/11",
+    "rule": {
+      "id": "scp.physics.34",
+      "faction": "goc",
+      "kind": "order",
+      "cost": 8,
+      "rarity": "elite",
+      "script": "on deploy { blast(enemies,2); for u in enemies { if u.wounded { destroy(u); } } }"
+    }
+  },
+  {
+    "name": "最后通牒",
+    "text": "对所有敌军造成 5 伤害，对敌方总部造成 5 伤害，随机弃掉敌方一张手牌。",
+    "art": "scp-x21/12",
+    "rule": {
+      "id": "scp.physics.35",
+      "faction": "goc",
+      "kind": "order",
+      "cost": 9,
+      "rarity": "elite",
+      "script": "on deploy { blast(enemies,5); damage(enemyHQ,5); discard(foe); }"
+    }
+  },
+  {
+    "name": "误报",
+    "text": "敌方打出指令时，获得情报 3，抽 1 张牌。",
+    "art": "scp-x21/13",
+    "rule": {
+      "id": "scp.physics.36",
+      "faction": "goc",
+      "kind": "counter",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on enemyPlay when playedKind==\"order\" { intel(me,3); draw(me,1); }"
+    }
+  },
+  {
+    "name": "交叉掩护",
+    "text": "敌军攻击单位时，对攻击者造成 4 伤害，总部 +2 防御。",
+    "art": "scp-x21/14",
+    "rule": {
+      "id": "scp.physics.37",
+      "faction": "goc",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on enemyAttack when !target.hq { damage(source,4); heal(hq,2); }"
+    }
+  },
+  {
+    "name": "自动反击网",
+    "text": "敌军攻击时，对攻击者造成 5 伤害，获得情报 3。",
+    "art": "scp-x21/15",
+    "rule": {
+      "id": "scp.physics.38",
+      "faction": "goc",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enemyAttack { damage(source,5); intel(me,3); }"
+    }
+  },
+  {
+    "name": "联席驳回",
+    "text": "敌方打出单位时，取消该行动，对所有敌军造成 2 伤害。",
+    "art": "scp-x22/0",
+    "rule": {
+      "id": "scp.physics.39",
+      "faction": "goc",
+      "kind": "counter",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on enemyPlay when playedKind!=\"order\" { cancel(); blast(enemies,2); }"
+    }
+  },
+  {
+    "name": "PHYSICS 部门开发",
+    "text": "开发，选择「灰衣评估分队」或「超常威胁处置开发」加入手牌。",
+    "art": "scp-x22/1",
+    "rule": {
+      "id": "scp.physics.40",
+      "faction": "goc",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "灰衣评估分队"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "scp.physics.41"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "超常威胁处置开发"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "scp.physics.42"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "灰衣评估分队",
+    "text": "隐蔽、评估组。部署，获得情报 3。",
+    "art": "scp-x22/2",
+    "rule": {
+      "id": "scp.physics.41",
+      "faction": "goc",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { intel(me,3); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 4,
+      "traits": [
+        "covert"
+      ],
+      "keywords": {
+        "scp_physics": 1
+      }
+    }
+  },
+  {
+    "name": "超常威胁处置开发",
+    "text": "开发，选择「白衣打击编队」或「天穹封锁网」加入手牌。",
+    "art": "scp-x22/3",
+    "rule": {
+      "id": "scp.physics.42",
+      "faction": "goc",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "standard",
+      "token": true,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "白衣打击编队"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "scp.physics.43"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "天穹封锁网"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "scp.physics.44"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "白衣打击编队",
+    "text": "闪击、冲击、评估组。部署，对所有敌军造成 3 伤害。",
+    "art": "scp-x22/4",
+    "rule": {
+      "id": "scp.physics.43",
+      "faction": "goc",
+      "kind": "fighter",
+      "cost": 6,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { blast(enemies,3); }",
+      "operation": 1,
+      "attack": 6,
+      "health": 5,
+      "traits": [
+        "blitz",
+        "shock"
+      ],
+      "keywords": {
+        "scp_physics": 1
+      }
+    }
+  },
+  {
+    "name": "天穹封锁网",
+    "text": "抑制所有敌军，对所有敌军造成 6 伤害。",
+    "art": "scp-x22/5",
+    "rule": {
+      "id": "scp.physics.44",
+      "faction": "goc",
+      "kind": "order",
+      "cost": 7,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { for u in enemies { suppress(u); } blast(enemies,6); }"
+    }
+  }
+]

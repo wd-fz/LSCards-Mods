@@ -1,0 +1,82 @@
+[
+  {
+    "id": "clock",
+    "title": "超精加工",
+    "faction": "foundation",
+    "theme": "SCP-914 加工室",
+    "concept": "在前后两轮间完成精加工，用廉价指令启动产线。",
+    "tip": "先保住一个低费友军，用「精加工输出箱」强化它。每回合首张指令触发精加工，第二张可留到下回合。",
+    "project": "scp.clock.40",
+    "keyword": "scp_clock"
+  },
+  {
+    "id": "mandate",
+    "title": "十三席议程",
+    "faction": "site00",
+    "theme": "零号站点",
+    "concept": "用投票和预算决议创造留费的理由，选择当回合展开或等待。",
+    "tip": "回合结束前留 2 点让审议单位成长。想抢先打出高费单位时选「追加特别预算」，已有多名单位时选「全票通过」。",
+    "project": "scp.mandate.40",
+    "keyword": "scp_mandate"
+  },
+  {
+    "id": "spear",
+    "title": "协同突入",
+    "faction": "site03",
+    "theme": "机动特遣队",
+    "concept": "以不同分工的特遣队协同进攻，伏击和空中火力抢占前线。",
+    "tip": "先在后排部署带接应的防守单位，再让另一名友军进前线。场上有 MTF 友军时用「清点人数」抽两张牌。",
+    "project": "scp.spear.40",
+    "keyword": "scp_spear"
+  },
+  {
+    "id": "lock",
+    "title": "夜间封锁",
+    "faction": "site19",
+    "theme": "收容部",
+    "concept": "守住支援线，用延迟和隔离瓦解敌方攻势。",
+    "tip": "用封控拖住进攻单位，趁其仍被压制时打出「永久封存协议」。需要立即守住总部时选「模块隔离门」。",
+    "project": "scp.lock.40",
+    "keyword": "scp_lock"
+  },
+  {
+    "id": "archive",
+    "title": "失物档案",
+    "faction": "site89",
+    "theme": "研究部",
+    "concept": "记录指令的实验结果，让资料库里的异常物从后排发力。",
+    "tip": "把归档单位留在后排。先用一费指令积累次数，再开档案解密。",
+    "project": "scp.archive.40",
+    "keyword": "scp_archive"
+  },
+  {
+    "id": "cell",
+    "title": "破帷行动",
+    "faction": "insurgency",
+    "theme": "混沌分裂者",
+    "concept": "趁对方手牌充足时占领前线，把手牌差转化成总部伤害。",
+    "tip": "用潜入小队占领前线，迫使对手及早出牌。敌方手牌已经很少时，改用计划泄露收尾。",
+    "project": "scp.cell.40",
+    "keyword": "scp_cell"
+  },
+  {
+    "id": "brass",
+    "title": "黄铜圣歌",
+    "faction": "mekhane",
+    "theme": "破碎之神教会",
+    "concept": "牺牲小型构件，令幸存的齿轮在每次解体后继续成长。",
+    "tip": "先铺啮合单位再牺牲簧片。神性共振轴会根据场上的啮合友军数量放大伤害。",
+    "project": "scp.brass.40",
+    "keyword": "scp_brass"
+  },
+  {
+    "id": "physics",
+    "title": "白衣行动",
+    "faction": "goc",
+    "theme": "全球超自然联盟",
+    "concept": "用评估组先伤到满防敌军，再交给打击组清除。",
+    "tip": "先部署评估组制造伤口，再使用清除许可。留一个后排位置给射手，击毁后可以再次打伤敌军。",
+    "project": "scp.physics.40",
+    "keyword": "scp_physics"
+  }
+]

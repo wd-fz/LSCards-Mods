@@ -2,14 +2,22 @@
   "id": "scp",
   "title": "SCP · 收容失效",
   "author": "DeepShawn",
-  "summary": "218 张可组牌，八个总部和八套预组。派出机动特遣队收容异常，推进基金会与 GOC 科技，守护破碎之神的机械残躯。",
+  "summary": "538 张可组牌，8 个总部，16 套预组。开发新档案、收容设施与特遣队装备，用精加工、封控、啮合等词条组建行动队。",
   "category": "合集",
   "license": "CC BY-SA 3.0（SCP 衍生内容） / AGPL-3.0-only（程序）",
   "screenshots": [
+    "expansion-battle.webp",
+    "expansion-choice.webp",
+    "expansion-cards.webp",
     "battle.webp",
     "cards.webp"
   ],
   "versions": [
+    {
+      "version": "1.1.0",
+      "minClient": "1.18.0",
+      "notes": "每个主阵营新增 40 张可组牌、一条开发路线和一套预组，共增加 320 张可组牌、22 张专属衍生牌。与 MC 1.1.0 同开需要 1.19.0 或更新客户端。"
+    },
     {
       "version": "1.0.0",
       "minClient": "1.18.0",

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "scp_clock",
+    "name": "精加工",
+    "description": "己方使用指令后，自身 +1/+1，每个己方回合限一次。",
+    "source": "on turnStart { set(self,\"精加工\",0); }\non allyOrder when get(self,\"精加工\")==0 { buff(self,1,1); set(self,\"精加工\",1); }"
+  },
+  {
+    "id": "scp_mandate",
+    "name": "审议",
+    "description": "己方回合结束时若有至少 2 指挥点，自身 +2/+1。",
+    "source": "on turnEnd when me.credits>=2 { buff(self,2,1); }"
+  },
+  {
+    "id": "scp_spear",
+    "name": "接应",
+    "description": "另一名友军进入前线时，自身 +1 攻击且该友军 +1 防御。",
+    "source": "on allyMarch { buff(self,1,0); heal(source,1); }"
+  },
+  {
+    "id": "scp_lock",
+    "name": "封控",
+    "description": "部署时，随机压制一个攻击力不高于自身的敌军。",
+    "source": "on deploy { for u in shuffle(enemies) { if u.attack<=self.attack { pin(u); break; } } }"
+  },
+  {
+    "id": "scp_archive",
+    "name": "归档",
+    "description": "每使用三张友方指令，抽 2 张牌。",
+    "source": "on allyOrder { add(self,\"档案\",1); if get(self,\"档案\")>=3 { set(self,\"档案\",0); draw(me,2); } }"
+  },
+  {
+    "id": "scp_cell",
+    "name": "潜入",
+    "description": "进入前线时，若敌方有至少 4 张手牌，令其随机弃 1 张。",
+    "source": "on enterFront when foe.handSize>=4 { discard(foe); }"
+  },
+  {
+    "id": "scp_brass",
+    "name": "啮合",
+    "description": "其他啮合友军阵亡时，自身 +1/+1。",
+    "source": "on allyDeath when has(source,\"scp_brass\") { buff(self,1,1); }"
+  },
+  {
+    "id": "scp_physics",
+    "name": "评估组",
+    "description": "部署时，随机对一个未受伤敌军造成 1 伤害并获得情报 1。",
+    "source": "on deploy { for u in shuffle(enemies) { if !u.wounded { damage(u,1); intel(me,1); break; } } }"
+  }
+]

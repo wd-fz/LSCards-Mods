@@ -2,14 +2,22 @@
   "id": "mc",
   "title": "MC · 红石纪元",
   "author": "DeepShawn",
-  "summary": "78 张可组牌，HOME 总部和三套预组。布设红石机关，保护村民，孵化龙蛋。逐级研发，手选凋灵风暴或天基屠龙炮。",
+  "summary": "462 张可组牌，15 套预组。探索红石、考古、潮涌、折跃、试炼和附魔等 12 条新开发路线，保留 HOME 和原有红石研发。",
   "category": "阵营",
   "license": "AGPL-3.0-only",
   "screenshots": [
+    "expansion-battle.webp",
+    "expansion-choice.webp",
+    "expansion-cards.webp",
     "battle.webp",
     "cards.webp"
   ],
   "versions": [
+    {
+      "version": "1.1.0",
+      "minClient": "1.18.0",
+      "notes": "新增 384 张可组牌、30 张专属衍生牌和 12 套预组。自动化、折跃航法和试炼密钥可继续开发。与 SCP 1.1.0 同开需要 1.19.0 或更新客户端。"
+    },
     {
       "version": "1.0.0",
       "minClient": "1.18.0",
