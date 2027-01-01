@@ -6,13 +6,13 @@
 
 | 模组 | 作者 | 可组牌 | 内容 | 下载 |
 |---|---|---:|---|---|
-| 中国与日本 | DeepShawn | 260 | 中日各 130 张，7 套预组 | [版本与截图](https://cards-mods.wd-fz.org/#deepshawn) |
+| 中国与日本 | DeepShawn | 528 | 亚洲战场 · 6 个主阵营、10 个纯盟国、25 套预组 | [版本与截图](https://cards-mods.wd-fz.org/#deepshawn) |
 | SCP · 收容失效 | DeepShawn | 218 | 8 个总部，52 张衍生牌，8 套预组 | [卡包](mods/scp/1.0.0.kpack) · [图鉴与截图](docs/SCP.md) |
 | MC · 红石纪元 | DeepShawn | 78 | HOME 总部，11 张衍生牌，3 套预组 | [卡包](mods/mc/1.0.0.kpack) · [图鉴与截图](docs/MC.md) |
 
-修订 6 新增 SCP 和 MC 两个独立模组。修订 4 下架的旧模组仍可从本机使用。历史发布材料保留在 [修订 3 的 Git 快照](https://github.com/wd-fz/LSCards-Mods/tree/31f2043f5ae855ad0d4a446e5bdf89c6372cc3843de72b661bc7d1612ceeb7b1)，不会打入新站点。请保留自己需要的旧副本。
+修订 7 新增 SCP 和 MC 两个独立模组。修订 4 下架的旧模组仍可从本机使用。
 
-### SCP 和 MC 1.0.0
+## SCP 和 MC 1.0.0
 
 两个包可以分别安装。启用一个后仍可使用基础卡牌与预组。联机双方请启用相同版本。在「卡组构筑」复制预组即可开局。SCP 可先试「异常档案」，MC 可从「红石工坊」开始。
 
@@ -25,15 +25,30 @@ dart --packages=.validator/.dart_tool/package_config.json sources/build_packs.da
 dart --packages=.validator/.dart_tool/package_config.json sources/check_play.dart
 ```
 
-### 中国与日本 1.1.0 · 日本篇重制
+## 中国与日本 1.2.0 · 亚洲战场
 
-[日本卡牌图鉴与历史来源](docs/JAPAN.md) · [对战数据和卡组码](docs/JAPAN_BALANCE.md) · [本版源文件](sources/deepshawn/1.1.0)
+[入门与卡牌图鉴](docs/ASIA.md) · [18 套新预组与打法](docs/asia/decks.md) · [对战数据](docs/ASIA_BALANCE.md) · [源文件](sources/deepshawn/1.2.0)
 
-推荐安装 **1.1.0（5.75 MiB）**。日本原有 47 张牌全部调整，新增 83 张可组牌与 9 张衍生牌。东京和南京分别为两国总部。中国牌和三套中国预组不变。日本有「海空协同」「山道先遣」「战车突进」「纵深防御」四套预组，均可在卡组构筑中直接复制。
+**日本快攻**可以从「疾行纵队」开始。39 张牌里有 30 张只需 1K 或 2K。对付抵抗铺场可用「分割战线」，五种指令分别提供单解、收回、移除抵抗和两种群解。**中国的「自愿参军」现为 5K**，仍抽 3 张，己方总部 +6 防御。
 
-**升级前**可在旧版点「分享卡组」，启用新版后再点「导入卡组」。两套规则分开保存，联机请让双方都启用 1.1.0。继续旧对局或「第一簇火」「刀锋开路」「空中补给」三关追加训练，请切回 1.0.1（3.76 MiB）或 1.0.0（5.69 MiB）。这两个旧版共用原规则和进度。游戏本体只带基础牌库，安装或更新合包无需重新下载 APK。
+中日各 146 张可组牌，新增美国太平洋军、英印军、澳大利亚和苏联远东军。10 个纯盟国各有 8 张牌。每个新阵营都有预组可试。1.2.0 包含所有必需素材，下载约 10.94 MiB。更新合包无需重装游戏或下载新 APK。
 
-[合包源文件](sources/deepshawn) 与三个版本一起维护。准备好下文的 `.validator` 后，运行 `dart --packages=.validator/.dart_tool/package_config.json tools/check_deepshawn.dart`，可逐字节重建 1.0.0 和 1.1.0，并用客户端验证组牌、动作与回放。该检查不会覆盖任何文件。1.1.0 沿用 1.0.1 的中国牌、总部与未替换的插图。六张新图集提供 96 幅独立插画。修改图鉴资料后运行 `python3 tools/japan_guide.py`。回归测试从 Git 记录读取早期样本，请使用完整克隆。
+[![亚洲战场客户端卡面](mods/deepshawn/screenshots/asia.webp)](docs/ASIA.md)
+
+### 升级和回退
+
+升级前在旧版点「分享卡组」，启用新版后再点「导入卡组」。7 套旧预组仍在，原有牌的 ID 不变。规则有变动的版本分开保存，旧对局请切回原版本继续。联机时双方请启用同一版本。
+
+- **1.1.0 日本篇**保留在版本列表里。中日各 130 张可组牌。[日本篇图鉴](docs/JAPAN.md)和[旧版对战数据](docs/JAPAN_BALANCE.md)仍按当时的规则展示。
+- **1.0.1 和 1.0.0** 共用原规则及进度。继续「第一簇火」「刀锋开路」「空中补给」三关追加训练时请启用其中一版。
+
+历史发布材料保留在 [修订 3 的 Git 快照](https://github.com/wd-fz/LSCards-Mods/tree/31f2043f5ae855ad0d4a446e5bdf89c6372cc3843de72b661bc7d1612ceeb7b1)，不会打入新站点。请保留自己需要的旧副本。
+
+### 验证合包
+
+准备好下文的 `.validator` 后，运行 `dart --packages=.validator/.dart_tool/package_config.json tools/check_deepshawn.dart`。脚本逐字节重建 1.0.0、1.1.0 和 1.2.0，验证旧卡组码、新卡、反制和对局回放，不会覆盖已发布文件。1.0.1 是 1.0.0 的压缩版。请使用完整 Git 克隆，以便回归测试读取早期样本。
+
+在隔离的本机网络中运行 `dart --packages=.validator/.dart_tool/package_config.json tools/asia_lan.dart` 可通过两个独立客户端验证 WebSocket 对战、重连和换卡组再战。图鉴和卡表由 `python3 tools/asia_guide.py` 从规则、史料和预组定义生成。复测方法见[亚洲战场对战数据](docs/ASIA_BALANCE.md)。
 
 ## 提交新模组或新版本
 

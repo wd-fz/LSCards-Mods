@@ -1,0 +1,293 @@
+[
+  {
+    "name": "菲律宾侦察兵",
+    "text": "部署，若敌方已有单位，获得情报 2。",
+    "ref": "scouts",
+    "history": "菲律宾侦察兵是美军在当地组建的正规部队，兵员主要来自菲律宾。",
+    "art": "islands/0",
+    "rule": {
+      "id": "phil.scout",
+      "faction": "phil",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "attack": 1,
+      "health": 2,
+      "operation": 0,
+      "script": "on deploy { if enemies.length>0 { intel(me,2); } }\n"
+    }
+  },
+  {
+    "name": "第 26 骑兵团",
+    "text": "闪击。",
+    "ref": "cav26",
+    "history": "1942 年 1 月，菲律宾侦察兵中的骑兵曾在莫龙附近发起骑乘冲击。",
+    "art": "islands/1",
+    "rule": {
+      "id": "phil.cavalry",
+      "faction": "phil",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "limited",
+      "attack": 3,
+      "health": 1,
+      "operation": 0,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "巴丹守军",
+    "text": "守护、伏击。",
+    "ref": "philfall",
+    "history": "1942 年初，守军退入巴丹半岛，在山地和林地建立防线。",
+    "art": "islands/2",
+    "rule": {
+      "id": "phil.bataan",
+      "faction": "phil",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 4,
+      "operation": 1,
+      "traits": [
+        "guard",
+        "ambush"
+      ]
+    }
+  },
+  {
+    "name": "科雷希多尔要塞炮",
+    "text": "部署，若敌方控制前线，压制所有非隐蔽前线敌军。",
+    "ref": "philfall",
+    "history": "科雷希多尔岛上的炮台扼守马尼拉湾入口。",
+    "art": "islands/3",
+    "rule": {
+      "id": "phil.corregidor",
+      "faction": "phil",
+      "kind": "artillery",
+      "cost": 4,
+      "rarity": "special",
+      "attack": 4,
+      "health": 4,
+      "operation": 1,
+      "script": "on deploy { for u in enemies { if u.front { pin(u); } } }\n"
+    }
+  },
+  {
+    "name": "吕宋电台",
+    "text": "烟幕。每次敌方部署坦克时，抽 1 张牌。",
+    "ref": "guerrillas",
+    "history": "分散的抵抗团体用秘密电台向盟军通报日军活动。",
+    "art": "islands/4",
+    "rule": {
+      "id": "phil.radio",
+      "faction": "phil",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "limited",
+      "attack": 1,
+      "health": 3,
+      "operation": 0,
+      "traits": [
+        "smoke"
+      ],
+      "script": "on enemyDeploy when source.kind==\"tank\" { draw(me,1); }\n"
+    }
+  },
+  {
+    "name": "菲律宾游击队",
+    "text": "隐蔽。进入前线时，获得情报 2，抽 1 张牌。",
+    "ref": "guerrillas",
+    "history": "菲律宾游击队协助登陆部队侦察道路并提供当地情报。",
+    "art": "islands/5",
+    "rule": {
+      "id": "phil.guides",
+      "faction": "phil",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "special",
+      "attack": 3,
+      "health": 2,
+      "operation": 1,
+      "traits": [
+        "covert"
+      ],
+      "script": "on enterFront { intel(me,2); draw(me,1); }\n"
+    }
+  },
+  {
+    "name": "夜渡小艇",
+    "text": "敌方攻击友军时，取消攻击并使被攻击者 +2 防御。",
+    "ref": "guerrillas",
+    "history": "小船在群岛之间运送电台、药品和联络员。",
+    "art": "islands/6",
+    "rule": {
+      "id": "phil.boats",
+      "faction": "phil",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "limited",
+      "script": "on enemyAttack when !target.hq { cancel(); heal(target,2); }\n"
+    }
+  },
+  {
+    "name": "登陆莱特湾",
+    "text": "召唤菲律宾侦察兵和第 26 骑兵团，己方总部 +2 防御。",
+    "ref": "return",
+    "history": "1944 年 10 月，盟军在莱特岛大规模登陆。",
+    "art": "islands/7",
+    "rule": {
+      "id": "phil.leyte",
+      "faction": "phil",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "special",
+      "script": "on deploy { summon(me,\"phil.scout\"); summon(me,\"phil.cavalry\"); heal(hq,2); }\n"
+    }
+  },
+  {
+    "name": "东印度守备营",
+    "text": "守护。",
+    "ref": "nei",
+    "history": "荷属东印度陆军由来自群岛各地和欧洲的官兵组成。",
+    "art": "islands/8",
+    "rule": {
+      "id": "knil.guard",
+      "faction": "knil",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 3,
+      "operation": 1,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "安汶巡逻队",
+    "text": "伏击。部署，若无前线友军，获得情报 2。",
+    "ref": "nei",
+    "history": "安汶岛地处荷属东印度东部，岛上机场连接摩鹿加和澳大利亚方向。",
+    "art": "islands/9",
+    "rule": {
+      "id": "knil.ambon",
+      "faction": "knil",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "limited",
+      "attack": 2,
+      "health": 2,
+      "operation": 0,
+      "traits": [
+        "ambush"
+      ],
+      "script": "on deploy { if !me.front { intel(me,2); } }\n"
+    }
+  },
+  {
+    "name": "爪哇维克斯轻战车",
+    "text": "闪击。",
+    "ref": "java",
+    "history": "荷属东印度陆军在爪哇岛使用维克斯轻型坦克。",
+    "art": "islands/10",
+    "rule": {
+      "id": "knil.vickers",
+      "faction": "knil",
+      "kind": "tank",
+      "cost": 2,
+      "rarity": "limited",
+      "attack": 2,
+      "health": 2,
+      "operation": 0,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "港口海岸炮",
+    "text": "部署，己方总部 +2 防御。",
+    "ref": "nei",
+    "history": "出入口狭窄的港湾由海岸炮和瞭望哨共同警戒。",
+    "art": "islands/11",
+    "rule": {
+      "id": "knil.bunker",
+      "faction": "knil",
+      "kind": "artillery",
+      "cost": 3,
+      "rarity": "standard",
+      "attack": 3,
+      "health": 3,
+      "operation": 1,
+      "script": "on deploy { heal(hq,2); }\n"
+    }
+  },
+  {
+    "name": "Do 24 水上巡逻机",
+    "text": "部署，获得情报 2。若对方手牌不少于 4 张，抽 1 张牌。",
+    "ref": "do24",
+    "history": "荷兰海军航空兵使用 Do 24 飞艇在群岛海域执行远程巡逻。",
+    "art": "islands/12",
+    "rule": {
+      "id": "knil.dornier",
+      "faction": "knil",
+      "kind": "bomber",
+      "cost": 3,
+      "rarity": "special",
+      "attack": 2,
+      "health": 4,
+      "operation": 1,
+      "script": "on deploy { intel(me,2); if foe.handSize>=4 { draw(me,1); } }\n"
+    }
+  },
+  {
+    "name": "德·鲁伊特号",
+    "text": "对 1 个敌军造成 4 点伤害。若目标在前线，对相邻非隐蔽敌军各造成 2 点伤害。",
+    "ref": "javasea",
+    "history": "爪哇海海战中，德·鲁伊特号担任盟军突击舰队旗舰。",
+    "art": "islands/13",
+    "rule": {
+      "id": "knil.ruyter",
+      "faction": "knil",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "special",
+      "script": "target enemy;\non deploy { let near=neighbors(target); let forward=target.front; damage(target,4); if forward { blast(near,2); } }\n"
+    }
+  },
+  {
+    "name": "K 级潜艇巡弋",
+    "text": "敌军进入前线时，对其造成 2 点伤害，抽 1 张牌。",
+    "ref": "nei",
+    "history": "荷兰潜艇在马来亚和东印度群岛附近拦截日军运输。",
+    "art": "islands/14",
+    "rule": {
+      "id": "knil.kboat",
+      "faction": "knil",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on enemyMarch { damage(source,2); draw(me,1); }\n"
+    }
+  },
+  {
+    "name": "打拉根油田",
+    "text": "摧毁敌方 1 个指挥点槽。若其点槽原本比己方多，补充 2 点指挥点。",
+    "ref": "tarakan",
+    "history": "打拉根的油田和储油设施是日军南下的早期目标之一。",
+    "art": "islands/15",
+    "rule": {
+      "id": "knil.tarakan",
+      "faction": "knil",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { let ahead=foe.slots>me.slots; slots(foe,-1); if ahead { credits(me,2); } }\n"
+    }
+  }
+]

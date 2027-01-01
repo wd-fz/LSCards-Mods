@@ -1,0 +1,299 @@
+[
+  {
+    "name": "北圻步兵队",
+    "text": "伏击。部署，若敌方控制前线，获得守护与 +1 防御。",
+    "ref": "tonkin",
+    "history": "法属印度支那驻军编有当地招募的北圻步兵。",
+    "art": "south/0",
+    "rule": {
+      "id": "indochina.tirailleurs",
+      "faction": "indochina",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 2,
+      "operation": 1,
+      "traits": [
+        "ambush"
+      ],
+      "script": "on deploy { if foe.front { grant(self,\"guard\"); heal(self,1); } }\n"
+    }
+  },
+  {
+    "name": "谅山边防哨",
+    "text": "守护。",
+    "ref": "tonkin",
+    "history": "1940 年 9 月，日军从中国广西一线进入谅山地区。",
+    "art": "south/1",
+    "rule": {
+      "id": "indochina.post",
+      "faction": "indochina",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 1,
+      "health": 4,
+      "operation": 1,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "越北铁路观察员",
+    "text": "隐蔽。进入前线时，获得情报 2。",
+    "ref": "indochina",
+    "history": "边境铁路和山路成为收集部队调动情报的地点。",
+    "art": "south/2",
+    "rule": {
+      "id": "indochina.lookout",
+      "faction": "indochina",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "limited",
+      "attack": 1,
+      "health": 2,
+      "operation": 0,
+      "traits": [
+        "covert"
+      ],
+      "script": "on enterFront { intel(me,2); }\n"
+    }
+  },
+  {
+    "name": "越盟游击小队",
+    "text": "山地。亡计，若敌方控制前线，抽 1 张牌。",
+    "ref": "viet",
+    "history": "1941 年成立的越盟在越北山区建立根据地，并在战争后期与盟军人员合作。",
+    "art": "south/3",
+    "rule": {
+      "id": "indochina.vietminh",
+      "faction": "indochina",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "special",
+      "attack": 3,
+      "health": 3,
+      "operation": 0,
+      "traits": [
+        "mountain"
+      ],
+      "script": "on death when foe.front { draw(me,1); }\n"
+    }
+  },
+  {
+    "name": "拉莫特·皮凯号",
+    "text": "对 1 个敌军造成 3 点伤害。若其原在前线，抽 1 张牌。",
+    "ref": "chang",
+    "history": "法军轻巡洋舰拉莫特·皮凯号在象岛海战中担任旗舰。",
+    "art": "south/4",
+    "rule": {
+      "id": "indochina.cruiser",
+      "faction": "indochina",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target enemy;\non deploy { let forward=target.front; damage(target,3); if forward { draw(me,1); } }\n"
+    }
+  },
+  {
+    "name": "莫拉纳 MS.406",
+    "text": "闪击。",
+    "ref": "frenchthai",
+    "history": "法国驻印度支那航空兵在法泰战争中使用 MS.406 战斗机。",
+    "art": "south/5",
+    "rule": {
+      "id": "indochina.morane",
+      "faction": "indochina",
+      "kind": "fighter",
+      "cost": 3,
+      "rarity": "limited",
+      "attack": 3,
+      "health": 3,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "飞行员营救网",
+    "text": "将 1 个友军收回手牌。若为飞机，补充 2 点指挥点。抽 1 张牌。",
+    "ref": "deer",
+    "history": "越盟协助美方寻找和营救迫降在越北的飞行员。",
+    "art": "south/6",
+    "rule": {
+      "id": "indochina.rescue",
+      "faction": "indochina",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "special",
+      "script": "target ally;\non deploy { let aviator=target.air; recall(target); if aviator { credits(me,2); } draw(me,1); }\n"
+    }
+  },
+  {
+    "name": "山地撤收",
+    "text": "友军遭到攻击时，取消攻击并将其收回手牌。",
+    "ref": "march",
+    "history": "1945 年 3 月，部分法国驻军经山地向中国境内撤退。",
+    "art": "south/7",
+    "rule": {
+      "id": "indochina.column",
+      "faction": "indochina",
+      "kind": "counter",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on enemyAttack when !target.hq { cancel(); recall(target); }\n"
+    }
+  },
+  {
+    "name": "新西兰第 3 师",
+    "text": "",
+    "ref": "nzdiv",
+    "history": "新西兰第 3 师在南太平洋参加维拉拉维拉等岛屿的作战。",
+    "art": "south/8",
+    "rule": {
+      "id": "nzforce.division",
+      "faction": "nzforce",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "standard",
+      "attack": 3,
+      "health": 4,
+      "operation": 1,
+      "keywords": {
+        "apBeach": 1
+      }
+    }
+  },
+  {
+    "name": "环礁工兵",
+    "text": "部署，若有前线友军，补充 1 点指挥点。",
+    "ref": "green",
+    "history": "工兵在礁湖岸边修筑临时设施，保障登陆部队卸载。",
+    "art": "south/9",
+    "rule": {
+      "id": "nzforce.jetty",
+      "faction": "nzforce",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 3,
+      "operation": 1,
+      "script": "on deploy { if me.front { credits(me,1); } }\n"
+    }
+  },
+  {
+    "name": "第 8 步兵旅",
+    "text": "闪击。",
+    "ref": "treasury",
+    "history": "新西兰第 8 步兵旅参加了特雷热里群岛的登陆。",
+    "art": "south/10",
+    "rule": {
+      "id": "nzforce.brigade",
+      "faction": "nzforce",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "attack": 3,
+      "health": 3,
+      "operation": 0,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "岸滩机枪组",
+    "text": "伏击。",
+    "ref": "treasury",
+    "history": "登陆后，步兵在海滩周围建立警戒圈。",
+    "art": "south/11",
+    "rule": {
+      "id": "nzforce.bren",
+      "faction": "nzforce",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "limited",
+      "attack": 2,
+      "health": 2,
+      "operation": 1,
+      "traits": [
+        "ambush"
+      ],
+      "keywords": {
+        "apBeach": 1
+      }
+    }
+  },
+  {
+    "name": "新西兰小鹰中队",
+    "text": "部署，若有前线友军，获得闪击和 +1 攻击。",
+    "ref": "nz",
+    "history": "新西兰皇家空军的小鹰战斗机参加了所罗门群岛战事。",
+    "art": "south/12",
+    "rule": {
+      "id": "nzforce.kitty",
+      "faction": "nzforce",
+      "kind": "fighter",
+      "cost": 3,
+      "rarity": "standard",
+      "attack": 3,
+      "health": 3,
+      "operation": 1,
+      "script": "on deploy { if me.front { grant(self,\"blitz\"); buff(self,1,0); } }\n"
+    }
+  },
+  {
+    "name": "新西兰海盗中队",
+    "text": "",
+    "ref": "nz",
+    "history": "1944 年起，新西兰多个中队陆续以海盗战斗机替换小鹰。",
+    "art": "south/13",
+    "rule": {
+      "id": "nzforce.corsair",
+      "faction": "nzforce",
+      "kind": "fighter",
+      "cost": 4,
+      "rarity": "special",
+      "attack": 4,
+      "health": 4,
+      "operation": 1,
+      "keywords": {
+        "apLift": 1
+      }
+    }
+  },
+  {
+    "name": "利安德号掩护",
+    "text": "敌方攻击前线友军时，取消攻击并对攻击者造成 3 点伤害。",
+    "ref": "nz",
+    "history": "利安德号轻巡洋舰在所罗门群岛水域参加夜战。",
+    "art": "south/14",
+    "rule": {
+      "id": "nzforce.leander",
+      "faction": "nzforce",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "limited",
+      "script": "on enemyAttack when target.front { cancel(); damage(source,3); }\n"
+    }
+  },
+  {
+    "name": "格林群岛机场",
+    "text": "召唤新西兰小鹰中队，若有前线友军，抽 1 张牌。",
+    "ref": "green",
+    "history": "盟军在格林群岛修建前进机场，缩短了通往拉包尔的航程。",
+    "art": "south/15",
+    "rule": {
+      "id": "nzforce.green",
+      "faction": "nzforce",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "special",
+      "script": "on deploy { summon(me,\"nzforce.kitty\"); if me.front { draw(me,1); } }\n"
+    }
+  }
+]

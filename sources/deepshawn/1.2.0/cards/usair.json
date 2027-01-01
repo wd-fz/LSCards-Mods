@@ -1,0 +1,293 @@
+[
+  {
+    "name": "F4F 野猫",
+    "text": "友军进入前线时，本单位行动费归零。",
+    "ref": "midway",
+    "history": "F4F 是战争初期美国海军的主力舰载战斗机。",
+    "art": "usair/0",
+    "rule": {
+      "id": "pacific.wildcat",
+      "faction": "pacific",
+      "kind": "fighter",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 3,
+      "operation": 1,
+      "script": "on allyMarch { setOperation(self,0); }\n"
+    }
+  },
+  {
+    "name": "F6F 地狱猫",
+    "text": "闪击。",
+    "ref": "hellcat",
+    "history": "F6F 在 1943 年开始投入对日作战，逐步取代 F4F。",
+    "art": "usair/1",
+    "rule": {
+      "id": "pacific.hellcat",
+      "faction": "pacific",
+      "kind": "fighter",
+      "cost": 4,
+      "rarity": "limited",
+      "attack": 4,
+      "health": 4,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "F4U 海盗",
+    "text": "闪击。部署，若有前线友军，对 1 个随机敌军造成 2 点伤害。",
+    "ref": "corsair",
+    "history": "倒海鸥翼的海盗战斗机先从陆上机场出动，后来也大批登舰。",
+    "art": "usair/2",
+    "rule": {
+      "id": "pacific.corsair",
+      "faction": "pacific",
+      "kind": "fighter",
+      "cost": 5,
+      "rarity": "special",
+      "attack": 5,
+      "health": 4,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ],
+      "script": "on deploy { if me.front { damage(pick(enemies),2); } }\n"
+    }
+  },
+  {
+    "name": "P-38 闪电",
+    "text": "奋战。部署，获得情报 2。",
+    "ref": "lightning",
+    "history": "双尾撑的 P-38 航程较长，活跃于西南太平洋。",
+    "art": "usair/3",
+    "rule": {
+      "id": "pacific.p38",
+      "faction": "pacific",
+      "kind": "fighter",
+      "cost": 5,
+      "rarity": "elite",
+      "attack": 4,
+      "health": 5,
+      "operation": 1,
+      "traits": [
+        "doubleStrike"
+      ],
+      "script": "on deploy { intel(me,2); }\n"
+    }
+  },
+  {
+    "name": "P-39 飞蛇",
+    "text": "攻击步兵或坦克前，先对其造成 1 点伤害。",
+    "ref": "papua",
+    "history": "P-39 在新几内亚等地执行低空掩护和对地攻击。",
+    "art": "usair/4",
+    "rule": {
+      "id": "pacific.p39",
+      "faction": "pacific",
+      "kind": "fighter",
+      "cost": 3,
+      "rarity": "standard",
+      "attack": 3,
+      "health": 3,
+      "operation": 1,
+      "script": "on beforeAttack when target.ground { damage(target,1); }\n"
+    }
+  },
+  {
+    "name": "硫黄岛护航队",
+    "text": "闪击。部署，其他友方空军各 +1/+2。",
+    "ref": "iwo",
+    "history": "美军在硫黄岛部署 P-51，伴随从马里亚纳起飞的远程轰炸机。",
+    "art": "usair/5",
+    "rule": {
+      "id": "pacific.p51",
+      "faction": "pacific",
+      "kind": "fighter",
+      "cost": 6,
+      "rarity": "special",
+      "attack": 5,
+      "health": 6,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ],
+      "script": "on deploy { for u in others { if u.air { buff(u,1,2); } } }\n"
+    }
+  },
+  {
+    "name": "SBD 无畏",
+    "text": "部署，若有友方战斗机，获得闪击。",
+    "ref": "midway",
+    "history": "SBD 俯冲轰炸机在中途岛海战中攻击日军航空母舰。",
+    "art": "usair/6",
+    "rule": {
+      "id": "pacific.sbd",
+      "faction": "pacific",
+      "kind": "bomber",
+      "cost": 3,
+      "rarity": "standard",
+      "attack": 3,
+      "health": 2,
+      "operation": 1,
+      "script": "on deploy { for u in others { if u.kind==\"fighter\" { grant(self,\"blitz\"); break; } } }\n"
+    }
+  },
+  {
+    "name": "TBF 复仇者",
+    "text": "",
+    "ref": "midway",
+    "history": "TBF 首次在中途岛投入战斗，后来成为重要的舰载鱼雷机。",
+    "art": "usair/7",
+    "rule": {
+      "id": "pacific.tbf",
+      "faction": "pacific",
+      "kind": "bomber",
+      "cost": 4,
+      "rarity": "limited",
+      "attack": 4,
+      "health": 3,
+      "operation": 1,
+      "keywords": {
+        "apLift": 1
+      }
+    }
+  },
+  {
+    "name": "B-25 米切尔",
+    "text": "闪击。",
+    "ref": "doolittle",
+    "history": "1942 年 4 月，16 架 B-25 从大黄蜂号起飞执行杜立特空袭。",
+    "art": "usair/8",
+    "rule": {
+      "id": "pacific.b25",
+      "faction": "pacific",
+      "kind": "bomber",
+      "cost": 4,
+      "rarity": "special",
+      "attack": 3,
+      "health": 4,
+      "operation": 0,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "B-24 解放者",
+    "text": "亡计，抽 2 张牌。",
+    "ref": "cart",
+    "history": "B-24 航程较长，从太平洋岛屿上的机场执行远程任务。",
+    "art": "usair/9",
+    "rule": {
+      "id": "pacific.b24",
+      "faction": "pacific",
+      "kind": "bomber",
+      "cost": 5,
+      "rarity": "limited",
+      "attack": 5,
+      "health": 4,
+      "operation": 1,
+      "script": "on death { draw(me,2); }\n"
+    }
+  },
+  {
+    "name": "马里亚纳 B-29",
+    "text": "部署，对每个非隐蔽敌军造成 2 点伤害。若有友方战斗机，补充 2 点指挥点。",
+    "ref": "marianas",
+    "history": "塞班、提尼安和关岛成为 B-29 的前进基地。",
+    "art": "usair/10",
+    "rule": {
+      "id": "pacific.b29",
+      "faction": "pacific",
+      "kind": "bomber",
+      "cost": 8,
+      "rarity": "elite",
+      "attack": 7,
+      "health": 6,
+      "operation": 2,
+      "script": "on deploy { blast(enemies,2); for u in others { if u.kind==\"fighter\" { credits(me,2); break; } } }\n"
+    }
+  },
+  {
+    "name": "PBY 卡塔利娜",
+    "text": "部署，获得情报 2。若敌方有空军，抽 1 张牌。",
+    "ref": "midway",
+    "history": "PBY 远程水上飞机用于海上侦察、巡逻和搜救。",
+    "art": "usair/11",
+    "rule": {
+      "id": "pacific.pby",
+      "faction": "pacific",
+      "kind": "bomber",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 1,
+      "health": 3,
+      "operation": 1,
+      "script": "on deploy { intel(me,2); for u in enemies { if u.air { draw(me,1); break; } } }\n"
+    }
+  },
+  {
+    "name": "引导起飞",
+    "text": "使 1 个友军 +1/+1。若为飞机，再获得闪击。",
+    "ref": "enterprise",
+    "history": "甲板指挥员用手势引导挂载完毕的飞机起飞。",
+    "art": "usair/12",
+    "rule": {
+      "id": "pacific.marshal",
+      "faction": "pacific",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { buff(target,1,1); if target.air { grant(target,\"blitz\"); } }\n"
+    }
+  },
+  {
+    "name": "舰载机换装",
+    "text": "将 1 架友方 F4F 野猫转换为 F6F 地狱猫。若指定其他友军，改为使其 +1/+2。",
+    "ref": "hellcat",
+    "history": "1943 年起，美国海军一线舰载战斗机中队陆续换装 F6F。",
+    "art": "usair/13",
+    "rule": {
+      "id": "pacific.refit",
+      "faction": "pacific",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { if target.id==\"pacific.wildcat\" { convert(target,\"pacific.hellcat\"); } else { buff(target,1,2); } }\n"
+    }
+  },
+  {
+    "name": "雷达哨舰",
+    "text": "反制敌方空军部署，抽 1 张牌。",
+    "ref": "okinawa",
+    "history": "冲绳岛战役期间，雷达哨舰在主力外围承担空袭预警。",
+    "art": "usair/14",
+    "rule": {
+      "id": "pacific.picket",
+      "faction": "pacific",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "special",
+      "script": "on enemyPlay when playedKind==\"fighter\" || playedKind==\"bomber\" { cancel(); draw(me,1); }\n"
+    }
+  },
+  {
+    "name": "联合攻击群",
+    "text": "对 1 个敌军造成 3 点伤害。每有 1 架非隐蔽友方空军，额外造成 1 点伤害。",
+    "ref": "midway",
+    "history": "舰载战斗机、鱼雷机和俯冲轰炸机从不同高度攻击同一目标。",
+    "art": "usair/15",
+    "rule": {
+      "id": "pacific.strike",
+      "faction": "pacific",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target enemy;\non deploy { var hits=3; for u in allies { if u.air { hits=hits+1; } } damage(target,hits); }\n"
+    }
+  }
+]

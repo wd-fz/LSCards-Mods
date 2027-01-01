@@ -1,0 +1,418 @@
+{
+  "malaya": {
+    "title": "马来亚战役",
+    "url": "https://en.wikipedia.org/wiki/Malayan_campaign"
+  },
+  "kota": {
+    "title": "哥打巴鲁登陆",
+    "url": "https://en.wikipedia.org/wiki/Japanese_invasion_of_Malaya"
+  },
+  "slim": {
+    "title": "仕林河战斗",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Slim_River"
+  },
+  "jpScout": {
+    "title": "《日军手册》侦察与战术",
+    "url": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-7.html"
+  },
+  "jpGun": {
+    "title": "《日军手册》武器与火炮",
+    "url": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-9.html"
+  },
+  "ki36": {
+    "title": "立川九八式直协侦察机",
+    "url": "https://en.wikipedia.org/wiki/Tachikawa_Ki-36"
+  },
+  "ki48": {
+    "title": "川崎九九式双发轻轰炸机",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Ki-48"
+  },
+  "mission": {
+    "title": "美国陆军战史 · 中国战区与第一次缅甸战役",
+    "url": "https://www.ibiblio.org/hyperwar/USA/USA-CBI-Mission/index.html"
+  },
+  "ramgarh": {
+    "title": "美国陆军战史 · 中印缅战区指挥问题",
+    "url": "https://www.ibiblio.org/hyperwar/USA/USA-CBI-Command/index.html"
+  },
+  "ledo": {
+    "title": "美国陆军战史 · 反攻缅北和滇西",
+    "url": "https://www.ibiblio.org/hyperwar/USA/USA-CBI-Time/index.html"
+  },
+  "hump": {
+    "title": "驼峰航线",
+    "url": "https://en.wikipedia.org/wiki/The_Hump"
+  },
+  "avg": {
+    "title": "美国志愿航空队",
+    "url": "https://en.wikipedia.org/wiki/Flying_Tigers"
+  },
+  "toungoo": {
+    "title": "同古战役",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Toungoo"
+  },
+  "burmaroad": {
+    "title": "滇缅公路",
+    "url": "https://en.wikipedia.org/wiki/Burma_Road"
+  },
+  "nq": {
+    "title": "南侨机工",
+    "url": "https://zh.wikipedia.org/wiki/%E5%8D%97%E4%BE%A8%E6%9C%BA%E5%B7%A5"
+  },
+  "canal": {
+    "title": "美国陆军战史 · 瓜达尔卡纳尔岛战役",
+    "url": "https://www.ibiblio.org/hyperwar/USA/USA-P-Guadalcanal/index.html"
+  },
+  "marshalls": {
+    "title": "美国陆军战史 · 吉尔伯特与马绍尔群岛",
+    "url": "https://www.ibiblio.org/hyperwar/USA/USA-P-Gilberts/index.html"
+  },
+  "marianas": {
+    "title": "美国陆军战史 · 马里亚纳群岛战役",
+    "url": "https://www.ibiblio.org/hyperwar/USA/USA-P-Marianas/index.html"
+  },
+  "return": {
+    "title": "美国陆军战史 · 莱特岛登陆",
+    "url": "https://www.ibiblio.org/hyperwar/USA/USA-P-Return/index.html"
+  },
+  "luzon": {
+    "title": "美国陆军战史 · 重返菲律宾",
+    "url": "https://www.ibiblio.org/hyperwar/USA/USA-P-Triumph/index.html"
+  },
+  "okinawa": {
+    "title": "美国陆军战史 · 冲绳岛战役",
+    "url": "https://www.ibiblio.org/hyperwar/USA/USA-P-Okinawa/index.html"
+  },
+  "philfall": {
+    "title": "美国陆军战史 · 菲律宾的陷落",
+    "url": "https://www.ibiblio.org/hyperwar/USA/USA-P-PI/index.html"
+  },
+  "papua": {
+    "title": "美国陆军战史 · 巴布亚战役",
+    "url": "https://www.ibiblio.org/hyperwar/USA/USA-P-Papua/index.html"
+  },
+  "cart": {
+    "title": "美国陆军战史 · 绕过拉包尔",
+    "url": "https://www.ibiblio.org/hyperwar/USA/USA-P-Rabaul/index.html"
+  },
+  "seabee": {
+    "title": "美国海军工程营",
+    "url": "https://en.wikipedia.org/wiki/Seabee"
+  },
+  "pto": {
+    "title": "美国太平洋战区",
+    "url": "https://en.wikipedia.org/wiki/Pacific_Ocean_Areas"
+  },
+  "codes": {
+    "title": "纳瓦霍语通信员",
+    "url": "https://en.wikipedia.org/wiki/Code_talker"
+  },
+  "air": {
+    "title": "太平洋战争空中作战",
+    "url": "https://en.wikipedia.org/wiki/Pacific_War"
+  },
+  "corsair": {
+    "title": "F4U 海盗",
+    "url": "https://en.wikipedia.org/wiki/Vought_F4U_Corsair"
+  },
+  "hellcat": {
+    "title": "F6F 地狱猫",
+    "url": "https://en.wikipedia.org/wiki/Grumman_F6F_Hellcat"
+  },
+  "lightning": {
+    "title": "P-38 闪电",
+    "url": "https://en.wikipedia.org/wiki/Lockheed_P-38_Lightning"
+  },
+  "doolittle": {
+    "title": "杜立特空袭",
+    "url": "https://en.wikipedia.org/wiki/Doolittle_Raid"
+  },
+  "enterprise": {
+    "title": "企业号航母",
+    "url": "https://en.wikipedia.org/wiki/USS_Enterprise_(CV-6)"
+  },
+  "essex": {
+    "title": "埃塞克斯级航母",
+    "url": "https://en.wikipedia.org/wiki/Essex-class_aircraft_carrier"
+  },
+  "midway": {
+    "title": "中途岛海战",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Midway"
+  },
+  "sub": {
+    "title": "太平洋潜艇战",
+    "url": "https://en.wikipedia.org/wiki/Allied_submarines_in_the_Pacific_War"
+  },
+  "iwo": {
+    "title": "硫黄岛战役",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Iwo_Jima"
+  },
+  "samar": {
+    "title": "萨马岛海战",
+    "url": "https://en.wikipedia.org/wiki/Battle_off_Samar"
+  },
+  "army14": {
+    "title": "英军第十四集团军",
+    "url": "https://en.wikipedia.org/wiki/Fourteenth_Army_(United_Kingdom)"
+  },
+  "india": {
+    "title": "二战中的英属印度陆军",
+    "url": "https://en.wikipedia.org/wiki/Indian_Army_during_World_War_II"
+  },
+  "burma": {
+    "title": "缅甸战役",
+    "url": "https://en.wikipedia.org/wiki/Burma_campaign"
+  },
+  "chindit": {
+    "title": "钦迪特远程渗透部队",
+    "url": "https://en.wikipedia.org/wiki/Chindits"
+  },
+  "box": {
+    "title": "行政区之战",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_the_Admin_Box"
+  },
+  "imphal": {
+    "title": "英帕尔战役",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Imphal"
+  },
+  "kohima": {
+    "title": "科希马战役",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Kohima"
+  },
+  "meiktila": {
+    "title": "密铁拉和曼德勒战役",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Meiktila_and_Mandalay"
+  },
+  "dracula": {
+    "title": "仰光登陆行动",
+    "url": "https://en.wikipedia.org/wiki/Operation_Dracula"
+  },
+  "singapore": {
+    "title": "新加坡战役",
+    "url": "https://en.wikipedia.org/wiki/Fall_of_Singapore"
+  },
+  "raf": {
+    "title": "英军东南亚航空兵",
+    "url": "https://en.wikipedia.org/wiki/RAF_Third_Tactical_Air_Force"
+  },
+  "ocean": {
+    "title": "印度洋空袭",
+    "url": "https://en.wikipedia.org/wiki/Indian_Ocean_raid"
+  },
+  "forceZ": {
+    "title": "威尔士亲王号与反击号的沉没",
+    "url": "https://en.wikipedia.org/wiki/Sinking_of_Prince_of_Wales_and_Repulse"
+  },
+  "fleet": {
+    "title": "英国东方舰队",
+    "url": "https://en.wikipedia.org/wiki/Eastern_Fleet"
+  },
+  "brisbane": {
+    "title": "西南太平洋战区",
+    "url": "https://en.wikipedia.org/wiki/South_West_Pacific_Area_(command)"
+  },
+  "kokoda": {
+    "title": "科科达小径战役",
+    "url": "https://en.wikipedia.org/wiki/Kokoda_Track_campaign"
+  },
+  "milne": {
+    "title": "米尔恩湾战役",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Milne_Bay"
+  },
+  "timor": {
+    "title": "帝汶岛战役",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Timor"
+  },
+  "papuan": {
+    "title": "巴布亚步兵营",
+    "url": "https://en.wikipedia.org/wiki/Papuan_Infantry_Battalion"
+  },
+  "finch": {
+    "title": "芬什港战役",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Finschhafen"
+  },
+  "borneo": {
+    "title": "婆罗洲战役",
+    "url": "https://en.wikipedia.org/wiki/Borneo_campaign"
+  },
+  "aif": {
+    "title": "二战中的澳大利亚",
+    "url": "https://en.wikipedia.org/wiki/Military_history_of_Australia_during_World_War_II"
+  },
+  "boomer": {
+    "title": "回旋镖战斗机",
+    "url": "https://en.wikipedia.org/wiki/CAC_Boomerang"
+  },
+  "bismarck": {
+    "title": "俾斯麦海海战",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_the_Bismarck_Sea"
+  },
+  "darwin": {
+    "title": "达尔文空袭",
+    "url": "https://en.wikipedia.org/wiki/Bombing_of_Darwin"
+  },
+  "jaywick": {
+    "title": "杰维克行动",
+    "url": "https://en.wikipedia.org/wiki/Operation_Jaywick"
+  },
+  "manchu": {
+    "title": "苏军进攻中国东北",
+    "url": "https://en.wikipedia.org/wiki/Soviet_invasion_of_Manchuria"
+  },
+  "nomonhan": {
+    "title": "诺门罕战役",
+    "url": "https://en.wikipedia.org/wiki/Battles_of_Khalkhin_Gol"
+  },
+  "soviet": {
+    "title": "苏日战争",
+    "url": "https://en.wikipedia.org/wiki/Soviet%E2%80%93Japanese_War"
+  },
+  "amur": {
+    "title": "阿穆尔河区舰队",
+    "url": "https://en.wikipedia.org/wiki/Amur_Military_Flotilla"
+  },
+  "kurils": {
+    "title": "千岛群岛登陆",
+    "url": "https://en.wikipedia.org/wiki/Invasion_of_the_Kuril_Islands"
+  },
+  "sakhalin": {
+    "title": "南萨哈林战事",
+    "url": "https://en.wikipedia.org/wiki/Invasion_of_South_Sakhalin"
+  },
+  "khingan": {
+    "title": "近卫坦克第六集团军",
+    "url": "https://en.wikipedia.org/wiki/6th_Guards_Tank_Army"
+  },
+  "rail": {
+    "title": "西伯利亚铁路",
+    "url": "https://en.wikipedia.org/wiki/Trans-Siberian_Railway"
+  },
+  "scouts": {
+    "title": "菲律宾侦察部队",
+    "url": "https://en.wikipedia.org/wiki/Philippine_Scouts"
+  },
+  "cav26": {
+    "title": "美军第 26 骑兵团",
+    "url": "https://en.wikipedia.org/wiki/26th_Cavalry_Regiment_(Philippine_Scouts)"
+  },
+  "guerrillas": {
+    "title": "菲律宾抵抗运动",
+    "url": "https://en.wikipedia.org/wiki/Philippine_resistance_against_Japan"
+  },
+  "java": {
+    "title": "爪哇战役",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Java_(1942)"
+  },
+  "nei": {
+    "title": "荷属东印度战役",
+    "url": "https://en.wikipedia.org/wiki/Dutch_East_Indies_campaign"
+  },
+  "javasea": {
+    "title": "爪哇海海战",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_the_Java_Sea"
+  },
+  "do24": {
+    "title": "道尼尔 Do 24 水上飞机",
+    "url": "https://en.wikipedia.org/wiki/Dornier_Do_24"
+  },
+  "tarakan": {
+    "title": "打拉根战役",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Tarakan_(1942)"
+  },
+  "kachin": {
+    "title": "克钦游击队",
+    "url": "https://en.wikipedia.org/wiki/Detachment_101"
+  },
+  "rifles": {
+    "title": "缅甸步枪队",
+    "url": "https://en.wikipedia.org/wiki/Burma_Rifles"
+  },
+  "freeThai": {
+    "title": "自由泰运动",
+    "url": "https://en.wikipedia.org/wiki/Free_Thai_Movement"
+  },
+  "thai": {
+    "title": "二战中的泰国",
+    "url": "https://en.wikipedia.org/wiki/Thailand_in_World_War_II"
+  },
+  "chang": {
+    "title": "象岛海战",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Ko_Chang"
+  },
+  "frenchthai": {
+    "title": "法泰战争",
+    "url": "https://en.wikipedia.org/wiki/Franco-Thai_War"
+  },
+  "mongolia": {
+    "title": "二战中的蒙古",
+    "url": "https://en.wikipedia.org/wiki/Mongolia_in_World_War_II"
+  },
+  "kla": {
+    "title": "韩国光复军",
+    "url": "https://en.wikipedia.org/wiki/Korean_Liberation_Army"
+  },
+  "kpg": {
+    "title": "大韩民国临时政府",
+    "url": "https://en.wikipedia.org/wiki/Provisional_Government_of_the_Republic_of_Korea"
+  },
+  "indochina": {
+    "title": "二战中的法属印度支那",
+    "url": "https://en.wikipedia.org/wiki/French_Indochina_in_World_War_II"
+  },
+  "tonkin": {
+    "title": "日军进驻法属印度支那北部",
+    "url": "https://en.wikipedia.org/wiki/Japanese_invasion_of_French_Indochina"
+  },
+  "march": {
+    "title": "1945 年日军解除驻越法军武装",
+    "url": "https://en.wikipedia.org/wiki/Japanese_coup_d%27%C3%A9tat_in_French_Indochina"
+  },
+  "viet": {
+    "title": "越南独立同盟会",
+    "url": "https://en.wikipedia.org/wiki/Viet_Minh"
+  },
+  "deer": {
+    "title": "美国战略情报局鹿队",
+    "url": "https://en.wikipedia.org/wiki/OSS_Deer_Team"
+  },
+  "nz": {
+    "title": "新西兰在第二次世界大战中",
+    "url": "https://en.wikipedia.org/wiki/Military_history_of_New_Zealand_during_World_War_II"
+  },
+  "nzdiv": {
+    "title": "新西兰第三师",
+    "url": "https://en.wikipedia.org/wiki/3rd_Division_(New_Zealand)"
+  },
+  "treasury": {
+    "title": "特雷热里群岛战役",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_the_Treasury_Islands"
+  },
+  "green": {
+    "title": "格林群岛战役",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_the_Green_Islands"
+  },
+  "iraq": {
+    "title": "英伊战争",
+    "url": "https://en.wikipedia.org/wiki/Anglo-Iraqi_War"
+  },
+  "legion": {
+    "title": "阿拉伯军团",
+    "url": "https://en.wikipedia.org/wiki/Arab_Legion"
+  },
+  "syria": {
+    "title": "叙利亚和黎巴嫩战役",
+    "url": "https://en.wikipedia.org/wiki/Syria%E2%80%93Lebanon_campaign"
+  },
+  "iran": {
+    "title": "波斯走廊",
+    "url": "https://en.wikipedia.org/wiki/Persian_Corridor"
+  },
+  "persian": {
+    "title": "美军波斯湾司令部",
+    "url": "https://en.wikipedia.org/wiki/Persian_Gulf_Command"
+  },
+  "iranrail": {
+    "title": "伊朗纵贯铁路",
+    "url": "https://en.wikipedia.org/wiki/Trans-Iranian_Railway"
+  }
+}

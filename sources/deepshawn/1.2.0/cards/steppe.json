@@ -1,0 +1,319 @@
+[
+  {
+    "name": "哈巴罗夫斯克",
+    "text": "哈巴罗夫斯克是苏联远东指挥与铁路运输的重要节点。",
+    "ref": "manchu",
+    "history": "哈巴罗夫斯克是苏联远东指挥与铁路运输的重要节点。",
+    "art": "steppe/0",
+    "rule": {
+      "id": "fareast.hq",
+      "faction": "fareast",
+      "kind": "headquarters",
+      "health": 20
+    }
+  },
+  {
+    "name": "远东边防哨",
+    "text": "守护。",
+    "ref": "manchu",
+    "history": "远东边防部队在乌苏里江和黑龙江岸设置哨所。",
+    "art": "steppe/1",
+    "rule": {
+      "id": "fareast.border",
+      "faction": "fareast",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "attack": 1,
+      "health": 2,
+      "operation": 0,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "远东步兵连",
+    "text": "",
+    "ref": "manchu",
+    "history": "苏军在 1945 年从多个方向投入步兵部队，与装甲纵队协同。",
+    "art": "steppe/2",
+    "rule": {
+      "id": "fareast.rifles",
+      "faction": "fareast",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 3,
+      "health": 2,
+      "operation": 1,
+      "keywords": {
+        "apDrive": 1
+      }
+    }
+  },
+  {
+    "name": "阿穆尔渡河工兵",
+    "text": "部署，若有其他友方坦克，增加 1 个空指挥点槽。",
+    "ref": "amur",
+    "history": "工兵组织渡船和浮桥，帮助部队越过黑龙江。",
+    "art": "steppe/3",
+    "rule": {
+      "id": "fareast.bridge",
+      "faction": "fareast",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "limited",
+      "attack": 2,
+      "health": 3,
+      "operation": 0,
+      "script": "on deploy { for u in others { if u.kind==\"tank\" { slots(me,1); break; } } }\n"
+    }
+  },
+  {
+    "name": "BT-7 快速坦克",
+    "text": "闪击。",
+    "ref": "nomonhan",
+    "history": "BT 系列快速坦克在诺门罕和 1945 年远东战场上都有使用。",
+    "art": "steppe/4",
+    "rule": {
+      "id": "fareast.bt7",
+      "faction": "fareast",
+      "kind": "tank",
+      "cost": 3,
+      "rarity": "standard",
+      "attack": 3,
+      "health": 2,
+      "operation": 1,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "apDrive": 1
+      }
+    }
+  },
+  {
+    "name": "远东军 T-26",
+    "text": "亡计，若有其他友方坦克，抽 1 张牌。",
+    "ref": "nomonhan",
+    "history": "T-26 是诺门罕战役期间苏军投入的轻型坦克之一。",
+    "art": "steppe/5",
+    "rule": {
+      "id": "fareast.t26",
+      "faction": "fareast",
+      "kind": "tank",
+      "cost": 2,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 3,
+      "operation": 1,
+      "script": "on death { for u in others { if u.kind==\"tank\" { draw(me,1); break; } } }\n"
+    }
+  },
+  {
+    "name": "BA-10 装甲车",
+    "text": "部署，获得情报 1。",
+    "ref": "nomonhan",
+    "history": "装甲汽车在蒙古东部草原上的机动作战中十分活跃。",
+    "art": "steppe/6",
+    "rule": {
+      "id": "fareast.ba10",
+      "faction": "fareast",
+      "kind": "tank",
+      "cost": 2,
+      "rarity": "limited",
+      "attack": 2,
+      "health": 2,
+      "operation": 1,
+      "keywords": {
+        "apDrive": 1
+      },
+      "script": "on deploy { intel(me,1); }\n"
+    }
+  },
+  {
+    "name": "外贝加尔侦察队",
+    "text": "",
+    "ref": "manchu",
+    "history": "侦察队在主力越过戈壁之前踏勘道路和水源。",
+    "art": "steppe/7",
+    "rule": {
+      "id": "fareast.recon",
+      "faction": "fareast",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "attack": 2,
+      "health": 1,
+      "operation": 0,
+      "keywords": {
+        "apEchelon": 1
+      }
+    }
+  },
+  {
+    "name": "远东军 T-34-85",
+    "text": "重甲 1。",
+    "ref": "manchu",
+    "history": "T-34-85 随外贝加尔方面军和远东方面军参加 1945 年 8 月的进攻。",
+    "art": "steppe/8",
+    "rule": {
+      "id": "fareast.t34",
+      "faction": "fareast",
+      "kind": "tank",
+      "cost": 5,
+      "rarity": "limited",
+      "attack": 5,
+      "health": 5,
+      "operation": 1,
+      "armor": 1,
+      "traits": [
+        "armor"
+      ],
+      "keywords": {
+        "apDrive": 1
+      }
+    }
+  },
+  {
+    "name": "近卫重型坦克团",
+    "text": "重甲 2。部署，压制敌方所有非隐蔽守护单位。攻击前，若目标有重甲，先抑制它。",
+    "ref": "manchu",
+    "history": "远东要塞地域的突破需要重型坦克与炮兵支援。",
+    "art": "steppe/9",
+    "rule": {
+      "id": "fareast.is2",
+      "faction": "fareast",
+      "kind": "tank",
+      "cost": 7,
+      "rarity": "elite",
+      "attack": 7,
+      "health": 7,
+      "operation": 2,
+      "armor": 2,
+      "traits": [
+        "armor"
+      ],
+      "script": "on deploy { for u in enemies { if has(u,\"guard\") { pin(u); } } }\non beforeAttack when target.armor>0 { suppress(target); }\n"
+    }
+  },
+  {
+    "name": "SU-100 自行火炮",
+    "text": "伏击。部署，对 1 个随机敌方坦克造成 4 点伤害。",
+    "ref": "manchu",
+    "history": "远东作战中，自行火炮伴随坦克和步兵突破筑垒地带。",
+    "art": "steppe/10",
+    "rule": {
+      "id": "fareast.su100",
+      "faction": "fareast",
+      "kind": "tank",
+      "cost": 5,
+      "rarity": "special",
+      "attack": 6,
+      "health": 4,
+      "operation": 1,
+      "traits": [
+        "ambush"
+      ],
+      "script": "on deploy { for u in shuffle(enemies) { if u.kind==\"tank\" { damage(u,4); break; } } }\n"
+    }
+  },
+  {
+    "name": "近卫坦克军谢尔曼",
+    "text": "部署，若有其他友方坦克，获得闪击。",
+    "ref": "khingan",
+    "history": "苏军把租借法案提供的 M4A2 编入机械化部队，部分参加了对日作战。",
+    "art": "steppe/11",
+    "rule": {
+      "id": "fareast.emcha",
+      "faction": "fareast",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "limited",
+      "attack": 4,
+      "health": 4,
+      "operation": 1,
+      "keywords": {
+        "apEchelon": 1
+      },
+      "script": "on deploy { for u in others { if u.kind==\"tank\" { grant(self,\"blitz\"); break; } } }\n"
+    }
+  },
+  {
+    "name": "ZIS-3 师属炮",
+    "text": "部署，若有前线友军，行动费归零。",
+    "ref": "manchu",
+    "history": "76 毫米师属炮兼顾火力支援和反坦克任务。",
+    "art": "steppe/12",
+    "rule": {
+      "id": "fareast.zis",
+      "faction": "fareast",
+      "kind": "artillery",
+      "cost": 3,
+      "rarity": "standard",
+      "attack": 3,
+      "health": 2,
+      "operation": 1,
+      "script": "on deploy { if me.front { setOperation(self,0); } }\n"
+    }
+  },
+  {
+    "name": "ML-20 重榴弹炮",
+    "text": "部署，抑制 1 个随机敌方守护单位。",
+    "ref": "manchu",
+    "history": "重炮群支援了远东边境要塞地带的突破作战。",
+    "art": "steppe/13",
+    "rule": {
+      "id": "fareast.ml20",
+      "faction": "fareast",
+      "kind": "artillery",
+      "cost": 5,
+      "rarity": "limited",
+      "attack": 5,
+      "health": 4,
+      "operation": 2,
+      "script": "on deploy { for u in shuffle(enemies) { if has(u,\"guard\") { suppress(u); break; } } }\n"
+    }
+  },
+  {
+    "name": "远东近卫迫击炮团",
+    "text": "部署，对每个非隐蔽敌军造成 2 点伤害。若有前线友军，改为 3 点。",
+    "ref": "manchu",
+    "history": "苏军火箭炮部队曾以近卫迫击炮部队的名义编组。",
+    "art": "steppe/14",
+    "rule": {
+      "id": "fareast.rocket",
+      "faction": "fareast",
+      "kind": "artillery",
+      "cost": 6,
+      "rarity": "elite",
+      "attack": 4,
+      "health": 4,
+      "operation": 1,
+      "script": "on deploy { if me.front { blast(enemies,3); } else { blast(enemies,2); } }\n"
+    }
+  },
+  {
+    "name": "外贝加尔装甲列车",
+    "text": "重甲 1。部署，增加 1 个空指挥点槽。",
+    "ref": "rail",
+    "history": "铁路沿线的装甲列车能够保护运兵列车和交通节点。",
+    "art": "steppe/15",
+    "rule": {
+      "id": "fareast.rail",
+      "faction": "fareast",
+      "kind": "artillery",
+      "cost": 4,
+      "rarity": "special",
+      "attack": 3,
+      "health": 5,
+      "operation": 1,
+      "armor": 1,
+      "traits": [
+        "armor"
+      ],
+      "script": "on deploy { slots(me,1); }\n"
+    }
+  }
+]

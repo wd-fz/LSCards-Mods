@@ -1,0 +1,18 @@
+[
+  {
+    "id": "japan.rifle38",
+    "operation": 0
+  },
+  {
+    "id": "japan.bicycle",
+    "health": 2
+  },
+  {
+    "id": "japan.gun92",
+    "operation": 0
+  },
+  {
+    "id": "china.volunteer",
+    "cost": 5
+  }
+]
