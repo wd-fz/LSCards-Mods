@@ -1,0 +1,220 @@
+// Temporarily place under test/widgets in the client. See README.md.
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lscards/pack/kpack.dart';
+import 'package:lscards/ui/cards/battle_card.dart';
+import 'package:lscards/deck/presets.dart';
+import 'package:lscards/state/desk.dart';
+import 'package:lscards/state/pack_shelf.dart';
+import 'package:lscards/state/store.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'harness.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late GameResources data;
+  const source = String.fromEnvironment('PACKS');
+  setUpAll(() async {
+    await prepareUi();
+    final repo = PackRepository(MemoryShelf());
+    await repo.read(builtIn: base);
+    for (final key in ['scp', 'mc', 'wwii', 'wwi', 'wwiii', 'three']) {
+      final bytes = File('$source/$key.kpack').readAsBytesSync();
+      final mod = KPack.decode(bytes);
+      final entry = await repo.add(mod);
+      final joined = await repo.enable(entry.slot, base);
+      stdout.writeln('$key -> ${joined.rules.cards.length}');
+    }
+    data = await GameResources.load(
+      base,
+      MemoryStore(),
+      repository: PackRepository(repo.shelf),
+    );
+    expect(data.restoreFailed, isFalse);
+    expect(data.repository.enabled.length, 6);
+    expect(data.initial.pack.lookup('alias.scp.c047'), contains('亚伯'));
+    expect(data.initial.pack.rules.cards.length, 17944);
+    expect(presets(data.initial.pack, strict: true).length, 126);
+  });
+  testWidgets('cold start, search by ID, team, old title and species', (
+    t,
+  ) async {
+    await mount(t, null, data: data, viewport: const Size(390, 844));
+    await t.ensureVisible(by('home-decks'));
+    await click(t, 'home-decks');
+    await click(t, 'new-blank');
+    final field = by('find-card');
+    await t.tap(field);
+    await t.pumpAndSettle();
+    addTearDown(t.view.resetViewInsets);
+    t.view.viewInsets = const FakeViewPadding(bottom: 340);
+    await t.pumpAndSettle();
+    for (final e in {
+      'SCP-005': 'case.005',
+      '万能钥匙': 'case.005',
+      'MTF Zeta-9': 'response.9',
+      '暮色松鼠': 'fauna.26.4.1',
+      'Null-7': 'scp.c023',
+      '淞沪·侦察班': 'wwii.china.u001',
+    }.entries) {
+      expect(t.testTextInput.isVisible, isTrue);
+      t.testTextInput.enterText(e.key);
+      await t.pumpAndSettle();
+      stdout.writeln('search ${e.key}');
+      expect(by('add-${e.value}'), findsOneWidget);
+      expect(t.takeException(), isNull);
+    }
+    t.view.resetViewInsets();
+    t.testTextInput.enterText('MTF');
+    await t.pumpAndSettle();
+    await t.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 800));
+    });
+    await t.pumpAndSettle();
+    await t.runAsync(() async {
+      final target = t.renderObject<RenderRepaintBoundary>(
+        find.byKey(frameKey),
+      );
+      final img = await target.toImage(pixelRatio: 2);
+      final png = await img.toByteData(format: ui.ImageByteFormat.png);
+      final file = File('build/review/atlas.png');
+      file.parent.createSync(recursive: true);
+      file.writeAsBytesSync(png!.buffer.asUint8List());
+      img.dispose();
+    });
+  }, timeout: const Timeout(Duration(minutes: 3)));
+  testWidgets('six oil sets in the real card frame', (t) async {
+    final pack = data.initial.pack;
+    const samples = {
+      'oil-cards': [
+        'wwi.fr.u001',
+        'china.sabre',
+        'wwiii.cn.u029',
+        'case.005',
+        'fauna.15.1.1',
+        'three.cosmos.u013',
+        'wwi.fr.u056',
+        'china.tigers',
+        'wwiii.cn.u058',
+        'scp.c018',
+        'fauna.26.4.1',
+        'three.wander.u013',
+      ],
+      'wwi': [
+        'wwi.fr.u001',
+        'wwi.fr.u013',
+        'wwi.fr.u018',
+        'wwi.fr.u056',
+        'wwi.fr.r01',
+        'wwi.de.u008',
+        'wwi.fr.u048',
+        'wwi.fr.base',
+      ],
+      'wwii': [
+        'china.sabre',
+        'china.tigers',
+        'japan.chiHa',
+        'japan.zero',
+        'wwii.china.u013',
+        'wwii.de.u025',
+        'wwii.uk.r01',
+        'china.hq',
+      ],
+      'wwiii': [
+        'wwiii.cn.u029',
+        'wwiii.cn.u058',
+        'wwiii.cn.u060',
+        'wwiii.cn.u052',
+        'wwiii.cn.u001',
+        'wwiii.jp.u049',
+        'wwiii.us.r01',
+        'wwiii.cn.base',
+      ],
+      'three': [
+        'three.cosmos.u013',
+        'three.wander.u013',
+        'three.death.u013',
+        'three.teacher.u013',
+        'three.cosmos.u017',
+        'three.ball.u013',
+        'three.cosmos.r01',
+        'three.cosmos.base',
+      ],
+      'mc': [
+        'fauna.15.1.1',
+        'fauna.26.4.1',
+        'fauna.33.10.1',
+        'fauna.38.3.1',
+        'mc.c292',
+        'mc.pulse.29',
+        'mc.reef.31',
+        'mc.c008',
+      ],
+      'scp': [
+        'case.005',
+        'scp.c053',
+        'scp.c054',
+        'scp.c124',
+        'scp.c018',
+        'response.9',
+        'scp.c052',
+        'scp.c000',
+      ],
+    };
+    for (final sample in samples.entries) {
+      final ids = sample.value;
+      final scene = Scaffold(
+        backgroundColor: const Color(0xff132022),
+        body: Center(
+          child: Wrap(
+            spacing: 16,
+            runSpacing: 18,
+            children: [
+              for (final id in ids)
+                SizedBox(
+                  width: 200,
+                  height: 280,
+                  child: BattleCardWidget(
+                    pack: pack,
+                    card: pack.rules.cards[id]!,
+                    tilt: false,
+                    hoverTilt: false,
+                  ),
+                ),
+            ],
+          ),
+        ),
+      );
+      await mount(
+        t,
+        scene,
+        data: data,
+        viewport: Size(ids.length == 12 ? 1320 : 888, 618),
+      );
+      final context = t.element(find.byType(Scaffold).first);
+      await t.runAsync(() async {
+        for (final id in ids) {
+          await precacheImage(MemoryImage(pack.artwork(id)!), context);
+        }
+        await Future<void>.delayed(const Duration(milliseconds: 150));
+      });
+      await t.pumpAndSettle();
+      expect(t.takeException(), isNull);
+      await t.runAsync(() async {
+        final area = t.renderObject<RenderRepaintBoundary>(
+          find.byKey(frameKey),
+        );
+        final img = await area.toImage(pixelRatio: 2);
+        final png = await img.toByteData(format: ui.ImageByteFormat.png);
+        final file = File('build/review/${sample.key}.png');
+        file.parent.createSync(recursive: true);
+        file.writeAsBytesSync(png!.buffer.asUint8List());
+        img.dispose();
+      });
+    }
+  }, timeout: const Timeout(Duration(minutes: 3)));
+}

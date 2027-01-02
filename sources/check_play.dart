@@ -11,6 +11,8 @@ import 'package:lscards/pack/kpack.dart';
 import 'build_packs.dart' show check, version;
 
 part 'check_effects.dart';
+part 'check_projects.dart';
+part 'check_keywords.dart';
 
 KPack read(String path) => KPack.decode(File(path).readAsBytesSync());
 
@@ -53,12 +55,7 @@ MatchState step(GameEngine engine, MatchState state, GameAction action) {
   final t = engine.apply(state, state.active, action);
   check(
     t.accepted,
-    'Rejected ' +
-        canonicalJson(action.toJson()) +
-        ' ' +
-        t.events.map((e) => e.code).join(',') +
-        ' in ' +
-        state.a.hand.join(','),
+    'Rejected ${canonicalJson(action.toJson())} ${t.events.map((e) => e.code).join(',')} in ${state.a.hand.join(',')}',
   );
   return t.state;
 }
@@ -86,7 +83,7 @@ void exercise(KPack mod, KPack pack) {
     359: [356, 360],
   };
   final transformations = {309: 292, 352: 351, 353: 354};
-  String id(int i) => mod.id + '.c' + i.toString().padLeft(3, '0');
+  String id(int i) => '${mod.id}.c${i.toString().padLeft(3, '0')}';
   int moves = 0;
   for (final card in mod.rules.cards.values) {
     if (card.kind == CardKind.headquarters) continue;
@@ -105,7 +102,7 @@ void exercise(KPack mod, KPack pack) {
         .legal
         .whereType<Play>()
         .where((p) => p.index == 0);
-    check(plays.isNotEmpty, 'No legal play for ' + card.id);
+    check(plays.isNotEmpty, 'No legal play for ${card.id}');
     final rewards = <String>{};
     for (final play in plays) {
       final after = step(engine, state, play);
@@ -121,7 +118,7 @@ void exercise(KPack mod, KPack pack) {
         rewards.add(hq.health == hq.maxHealth ? 'hq' : 'unit');
       }
       if (choices.containsKey(index)) {
-        check(play.option != null, 'No choice on ' + card.id);
+        check(play.option != null, 'No choice on ${card.id}');
         rewards.addAll(after.a.hand.where((s) => s != state.a.hand.last));
       }
       if (transformations.containsKey(index)) {
@@ -131,7 +128,7 @@ void exercise(KPack mod, KPack pack) {
           check(
             next.piece(5)?.cardId ==
                 (n == 6 ? id(transformations[index]!) : card.id),
-            'Wrong transformation on ' + card.id + ' at $n',
+            'Wrong transformation on ${card.id} at $n',
           );
         }
         if (index != 309) {
@@ -147,7 +144,7 @@ void exercise(KPack mod, KPack pack) {
       check(
         rewards.length == expected.length &&
             expected.map(id).every(rewards.contains),
-        'Wrong research outputs for ' + card.id + ' ' + rewards.join(','),
+        'Wrong research outputs for ${card.id} ${rewards.join(',')}',
       );
     }
   }
@@ -193,7 +190,7 @@ void exercise(KPack mod, KPack pack) {
       );
     }
   }
-  print(mod.id + ' $moves legal plays checked');
+  stdout.writeln('${mod.id} $moves legal plays checked');
 }
 
 // Serialize the actual player actions and replay them with a separate engine.
@@ -222,16 +219,22 @@ void runStarters(KPack mod, KPack pack) {
         copy.beforeHash == replica.hash &&
             copy.playerId == replica.active &&
             copy.sequence == replica.revision,
-        'Out of sync in ' + deck.name,
+        'Out of sync in ${deck.name}',
       );
       state = step(engine, state, move);
       replica = step(peer, replica, copy.action);
     }
     check(
       replica.hash == state.hash && state.phase == Phase.finished,
-      'Incomplete game for ' + deck.name,
+      'Incomplete game for ${deck.name}',
     );
-    print([deck.name, rival.name, state.turn, state.revision, state.winner]);
+    stdout.writeln([
+      deck.name,
+      rival.name,
+      state.turn,
+      state.revision,
+      state.winner,
+    ]);
   }
 }
 
@@ -242,6 +245,8 @@ void main(List<String> args) {
     final mod = read('mods/$id/$version.kpack');
     final combined = base.withMod(mod);
     checkEffects(mod, combined.rules);
+    checkProjects(mod, combined.rules);
+    checkKeywords(mod, combined.rules);
     exercise(mod, combined);
     runStarters(mod, combined);
   }

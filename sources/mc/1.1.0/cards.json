@@ -1,0 +1,7494 @@
+[
+  {
+    "name": "铜线工",
+    "text": "部署，获得情报 1。",
+    "art": "mc-x01/0",
+    "rule": {
+      "id": "mc.pulse.01",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on deploy { intel(me,1); }",
+      "operation": 0,
+      "attack": 1,
+      "health": 3,
+      "keywords": {
+        "mc_pulse": 1
+      }
+    }
+  },
+  {
+    "name": "信号火把",
+    "text": "烟幕。亡计，获得 1 指挥点。",
+    "art": "mc-x01/1",
+    "rule": {
+      "id": "mc.pulse.02",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on death { credits(me,1); }",
+      "operation": 1,
+      "attack": 1,
+      "health": 3,
+      "traits": [
+        "smoke"
+      ]
+    }
+  },
+  {
+    "name": "漏斗矿车",
+    "text": "闪击。部署，抽 1 张牌。",
+    "art": "mc-x01/2",
+    "rule": {
+      "id": "mc.pulse.03",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { draw(me,1); }",
+      "operation": 0,
+      "attack": 2,
+      "health": 3,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "mc_pulse": 1
+      }
+    }
+  },
+  {
+    "name": "拉杆哨兵",
+    "text": "守护。受伤后，获得 1 指挥点。",
+    "art": "mc-x01/3",
+    "rule": {
+      "id": "mc.pulse.04",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on hurt { credits(me,1); }",
+      "operation": 0,
+      "attack": 2,
+      "health": 5,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "中继器技师",
+    "text": "己方使用指令后，自身行动费减 1。",
+    "art": "mc-x01/4",
+    "rule": {
+      "id": "mc.pulse.05",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on allyOrder { setOperation(self,self.operation-1); }",
+      "operation": 1,
+      "attack": 2,
+      "health": 3,
+      "keywords": {
+        "mc_pulse": 1
+      }
+    }
+  },
+  {
+    "name": "粘性活塞臂",
+    "text": "闪击、伏击。进入前线时，随机压制一个敌军。",
+    "art": "mc-x01/5",
+    "rule": {
+      "id": "mc.pulse.06",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enterFront { pin(pick(enemies)); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 6,
+      "traits": [
+        "blitz",
+        "ambush"
+      ]
+    }
+  },
+  {
+    "name": "侦测器组",
+    "text": "敌方使用指令后，获得情报 1。",
+    "art": "mc-x01/6",
+    "rule": {
+      "id": "mc.pulse.07",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enemyOrder { intel(me,1); }",
+      "operation": 0,
+      "attack": 3,
+      "health": 5,
+      "keywords": {
+        "mc_pulse": 1
+      }
+    }
+  },
+  {
+    "name": "日照阵列",
+    "text": "烟幕。回合开始，获得 2 指挥点。",
+    "art": "mc-x01/7",
+    "rule": {
+      "id": "mc.pulse.08",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on turnStart { credits(me,2); }",
+      "operation": 1,
+      "attack": 2,
+      "health": 5,
+      "traits": [
+        "smoke"
+      ]
+    }
+  },
+  {
+    "name": "活板门卫队",
+    "text": "守护。受伤后，随机对一个敌军造成 1 伤害。",
+    "art": "mc-x01/8",
+    "rule": {
+      "id": "mc.pulse.09",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on hurt { damage(pick(enemies),1); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 4,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "发射器塔台",
+    "text": "闪击。部署，随机对一个敌军造成 3 伤害。",
+    "art": "mc-x01/9",
+    "rule": {
+      "id": "mc.pulse.10",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { damage(pick(enemies),3); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 5,
+      "keywords": {
+        "mc_pulse": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "比较器学徒",
+    "text": "己方使用指令后，总部 +1 防御。",
+    "art": "mc-x01/10",
+    "rule": {
+      "id": "mc.pulse.11",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on allyOrder { heal(hq,1); }",
+      "operation": 0,
+      "attack": 3,
+      "health": 6,
+      "keywords": {
+        "mc_pulse": 1
+      }
+    }
+  },
+  {
+    "name": "动力铁轨车",
+    "text": "闪击。进入前线时，抽 1 张牌。",
+    "art": "mc-x01/11",
+    "rule": {
+      "id": "mc.pulse.12",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on enterFront { draw(me,1); }",
+      "operation": 0,
+      "attack": 5,
+      "health": 3,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "运输飞轮",
+    "text": "闪击、冲击。部署，获得「拉杆复位」。",
+    "art": "mc-x01/12",
+    "rule": {
+      "id": "mc.pulse.13",
+      "faction": "overworld",
+      "kind": "fighter",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { create(me,\"mc.pulse.18\"); }",
+      "operation": 1,
+      "attack": 5,
+      "health": 5,
+      "traits": [
+        "blitz",
+        "shock"
+      ]
+    }
+  },
+  {
+    "name": "铜灯控制台",
+    "text": "重甲 1。其他友军部署时，该友军 +1 防御。",
+    "art": "mc-x01/13",
+    "rule": {
+      "id": "mc.pulse.14",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on allyDeploy { buff(source,0,1); }",
+      "operation": 2,
+      "attack": 4,
+      "health": 7,
+      "armor": 1,
+      "traits": [
+        "armor"
+      ],
+      "keywords": {
+        "mc_pulse": 1
+      }
+    }
+  },
+  {
+    "name": "活塞门堡",
+    "text": "守护、重甲 2。亡计，召唤「铜线工」。",
+    "art": "mc-x01/14",
+    "rule": {
+      "id": "mc.pulse.15",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on death { summon(me,\"mc.pulse.01\"); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 9,
+      "armor": 2,
+      "traits": [
+        "guard",
+        "armor"
+      ]
+    }
+  },
+  {
+    "name": "轨道炮平台",
+    "text": "闪击、重甲 1。攻击后，对所有敌军造成 2 伤害。",
+    "art": "mc-x01/15",
+    "rule": {
+      "id": "mc.pulse.16",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on afterAttack { blast(enemies,2); }",
+      "operation": 2,
+      "attack": 6,
+      "health": 6,
+      "armor": 1,
+      "traits": [
+        "blitz",
+        "armor"
+      ],
+      "keywords": {
+        "mc_pulse": 1
+      }
+    }
+  },
+  {
+    "name": "工厂巡天艇",
+    "text": "部署，对所有敌军造成 3 伤害。回合开始，获得 2 指挥点。",
+    "art": "mc-x02/0",
+    "rule": {
+      "id": "mc.pulse.17",
+      "faction": "overworld",
+      "kind": "bomber",
+      "cost": 9,
+      "rarity": "elite",
+      "script": "on deploy { blast(enemies,3); }\non turnStart { credits(me,2); }",
+      "operation": 3,
+      "attack": 8,
+      "health": 7,
+      "keywords": {
+        "mc_pulse": 1
+      }
+    }
+  },
+  {
+    "name": "拉杆复位",
+    "text": "使一个友军行动费归零，抽 1 张牌。",
+    "art": "mc-x02/1",
+    "rule": {
+      "id": "mc.pulse.18",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { setOperation(target,0); draw(me,1); }"
+    }
+  },
+  {
+    "name": "漏斗分流",
+    "text": "抽 2 张牌，随机弃掉己方一张手牌。",
+    "art": "mc-x02/2",
+    "rule": {
+      "id": "mc.pulse.19",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { draw(me,2); discard(me); }"
+    }
+  },
+  {
+    "name": "跳线短路",
+    "text": "对一个敌军造成 3 伤害，随机压制一个敌军。",
+    "art": "mc-x02/3",
+    "rule": {
+      "id": "mc.pulse.20",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target enemy;\non deploy { damage(target,3); pin(pick(enemies)); }"
+    }
+  },
+  {
+    "name": "投掷器装填",
+    "text": "一个友军 +2 攻击，并获得脉冲。",
+    "art": "mc-x02/4",
+    "rule": {
+      "id": "mc.pulse.21",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { buff(target,2,0); grant(target,\"mc_pulse\"); }"
+    }
+  },
+  {
+    "name": "延迟电路",
+    "text": "压制一个敌军，对其造成 4 伤害。",
+    "art": "mc-x02/5",
+    "rule": {
+      "id": "mc.pulse.22",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target enemy;\non deploy { pin(target); damage(target,4); }"
+    }
+  },
+  {
+    "name": "高频时钟",
+    "text": "所有友军获得脉冲，抽 1 张牌。",
+    "art": "mc-x02/6",
+    "rule": {
+      "id": "mc.pulse.23",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { for u in allies { grant(u,\"mc_pulse\"); } draw(me,1); }"
+    }
+  },
+  {
+    "name": "合成器开机",
+    "text": "召唤「铜线工」，召唤「漏斗矿车」。",
+    "art": "mc-x02/7",
+    "rule": {
+      "id": "mc.pulse.24",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { summon(me,\"mc.pulse.01\"); summon(me,\"mc.pulse.03\"); }"
+    }
+  },
+  {
+    "name": "短接铜栅",
+    "text": "对所有敌军造成 2 伤害，抽 1 张牌。",
+    "art": "mc-x02/8",
+    "rule": {
+      "id": "mc.pulse.25",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { blast(enemies,2); draw(me,1); }"
+    }
+  },
+  {
+    "name": "连锁供电",
+    "text": "所有友军 +2 攻击，所有友军行动费减 1，抽 1 张牌。",
+    "art": "mc-x02/9",
+    "rule": {
+      "id": "mc.pulse.26",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { for u in allies { buff(u,2,0); } for u in allies { setOperation(u,u.operation-1); } draw(me,1); }"
+    }
+  },
+  {
+    "name": "准连接",
+    "text": "对所有敌军造成等同于脉冲友军数加 1 的伤害，抽一张牌。",
+    "art": "mc-x02/10",
+    "rule": {
+      "id": "mc.pulse.27",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on deploy { blast(enemies,1+count(allies,\"mc_pulse\")); draw(me,1); }"
+    }
+  },
+  {
+    "name": "过载保护",
+    "text": "对所有敌军造成 4 伤害，总部 +6 防御。",
+    "art": "mc-x02/11",
+    "rule": {
+      "id": "mc.pulse.28",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on deploy { blast(enemies,4); heal(hq,6); }"
+    }
+  },
+  {
+    "name": "闭锁信号",
+    "text": "敌方打出指令时，取消该行动，获得 1 指挥点。",
+    "art": "mc-x02/12",
+    "rule": {
+      "id": "mc.pulse.29",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on enemyPlay when playedKind==\"order\" { cancel(); credits(me,1); }"
+    }
+  },
+  {
+    "name": "绊线钩",
+    "text": "敌军进入前线时，压制前线敌军，抽 1 张牌。",
+    "art": "mc-x02/13",
+    "rule": {
+      "id": "mc.pulse.30",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on enemyMarch { for u in enemies { if u.front { pin(u); } } draw(me,1); }"
+    }
+  },
+  {
+    "name": "断路闸",
+    "text": "敌军攻击总部时，取消该行动，对攻击者造成 3 伤害。",
+    "art": "mc-x02/14",
+    "rule": {
+      "id": "mc.pulse.31",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enemyAttack when target.hq { cancel(); damage(source,3); }"
+    }
+  },
+  {
+    "name": "自动化开发",
+    "text": "开发，选择「高频投掷阵列」或「集成电路开发」加入手牌。",
+    "art": "mc-x02/15",
+    "rule": {
+      "id": "mc.pulse.32",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "高频投掷阵列"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.pulse.33"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "集成电路开发"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.pulse.34"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "高频投掷阵列",
+    "text": "重甲 1。部署，对所有敌军造成 2 伤害。",
+    "art": "mc-x03/0",
+    "rule": {
+      "id": "mc.pulse.33",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 4,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { blast(enemies,2); }",
+      "operation": 2,
+      "attack": 4,
+      "health": 4,
+      "armor": 1,
+      "traits": [
+        "armor"
+      ],
+      "keywords": {
+        "mc_pulse": 1
+      }
+    }
+  },
+  {
+    "name": "集成电路开发",
+    "text": "开发，选择「零刻流水线」或「百门齐发」加入手牌。",
+    "art": "mc-x03/1",
+    "rule": {
+      "id": "mc.pulse.34",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "standard",
+      "token": true,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "零刻流水线"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.pulse.35"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "百门齐发"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.pulse.36"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "零刻流水线",
+    "text": "所有友军 +2/+2，所有友军行动费减 1，抽 2 张牌。",
+    "art": "mc-x03/2",
+    "rule": {
+      "id": "mc.pulse.35",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { for u in allies { buff(u,2,2); } for u in allies { setOperation(u,u.operation-1); } draw(me,2); }"
+    }
+  },
+  {
+    "name": "百门齐发",
+    "text": "对所有敌军造成 7 伤害，对敌方总部造成 4 伤害。",
+    "art": "mc-x03/3",
+    "rule": {
+      "id": "mc.pulse.36",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 8,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { blast(enemies,7); damage(enemyHQ,4); }"
+    }
+  },
+  {
+    "name": "赶集少年",
+    "text": "闪击。亡计，总部 +2 防御。",
+    "art": "mc-x03/4",
+    "rule": {
+      "id": "mc.bell.01",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on death { heal(hq,2); }",
+      "operation": 0,
+      "attack": 2,
+      "health": 2,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "栅栏守望者",
+    "text": "守护。",
+    "art": "mc-x03/5",
+    "rule": {
+      "id": "mc.bell.02",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "operation": 0,
+      "attack": 1,
+      "health": 4,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "农田佃户",
+    "text": "回合开始，总部 +1 防御。",
+    "art": "mc-x03/6",
+    "rule": {
+      "id": "mc.bell.03",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on turnStart { heal(hq,1); }",
+      "operation": 0,
+      "attack": 2,
+      "health": 4,
+      "keywords": {
+        "mc_bell": 1
+      }
+    }
+  },
+  {
+    "name": "小巷制箭师",
+    "text": "部署，自身获得闪击。",
+    "art": "mc-x03/7",
+    "rule": {
+      "id": "mc.bell.04",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { grant(self,\"blitz\"); }",
+      "operation": 1,
+      "attack": 2,
+      "health": 3,
+      "keywords": {
+        "mc_bell": 1
+      }
+    }
+  },
+  {
+    "name": "巡村牧犬",
+    "text": "闪击、伏击。进入前线时，总部 +2 防御。",
+    "art": "mc-x03/8",
+    "rule": {
+      "id": "mc.bell.05",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on enterFront { heal(hq,2); }",
+      "operation": 0,
+      "attack": 3,
+      "health": 3,
+      "traits": [
+        "blitz",
+        "ambush"
+      ]
+    }
+  },
+  {
+    "name": "制图学徒",
+    "text": "部署，获得情报 2，抽 1 张牌。",
+    "art": "mc-x03/9",
+    "rule": {
+      "id": "mc.bell.06",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { intel(me,2); draw(me,1); }",
+      "operation": 0,
+      "attack": 3,
+      "health": 5,
+      "keywords": {
+        "mc_bell": 1
+      }
+    }
+  },
+  {
+    "name": "钟楼瞭望手",
+    "text": "闪击、守护。回合结束，随机对一个敌军造成 1 伤害。",
+    "art": "mc-x03/10",
+    "rule": {
+      "id": "mc.bell.07",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on turnEnd { damage(pick(enemies),1); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 5,
+      "traits": [
+        "blitz",
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "商路驮队",
+    "text": "部署，获得 2 指挥点。",
+    "art": "mc-x03/11",
+    "rule": {
+      "id": "mc.bell.08",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { credits(me,2); }",
+      "operation": 1,
+      "attack": 2,
+      "health": 5,
+      "keywords": {
+        "mc_bell": 1
+      }
+    }
+  },
+  {
+    "name": "面包房师傅",
+    "text": "回合结束，随机另一友军 +1 防御。",
+    "art": "mc-x03/12",
+    "rule": {
+      "id": "mc.bell.09",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on turnEnd { buff(pick(others),0,1); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 5,
+      "keywords": {
+        "mc_bell": 1
+      }
+    }
+  },
+  {
+    "name": "巡回药商",
+    "text": "烟幕。部署，总部 +5 防御。",
+    "art": "mc-x03/13",
+    "rule": {
+      "id": "mc.bell.10",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { heal(hq,5); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 5,
+      "traits": [
+        "smoke"
+      ]
+    }
+  },
+  {
+    "name": "磨坊骑手",
+    "text": "闪击。进入前线时，所有友军 +1 防御。",
+    "art": "mc-x03/14",
+    "rule": {
+      "id": "mc.bell.11",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on enterFront { for u in allies { buff(u,0,1); } }",
+      "operation": 0,
+      "attack": 4,
+      "health": 5,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "mc_bell": 1
+      }
+    }
+  },
+  {
+    "name": "远行皮匠",
+    "text": "闪击、重甲 1。部署，随机另一友军 +1/+2。",
+    "art": "mc-x03/15",
+    "rule": {
+      "id": "mc.bell.12",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { buff(pick(others),1,2); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 4,
+      "armor": 1,
+      "traits": [
+        "blitz",
+        "armor"
+      ]
+    }
+  },
+  {
+    "name": "村口铁匠",
+    "text": "守护。其他友军部署时，该友军 +1 攻击。",
+    "art": "mc-x04/0",
+    "rule": {
+      "id": "mc.bell.13",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on allyDeploy { buff(source,1,0); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 7,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "守夜教士",
+    "text": "闪击。友方总部受伤后，总部 +2 防御。",
+    "art": "mc-x04/1",
+    "rule": {
+      "id": "mc.bell.14",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on hqHurt { heal(hq,2); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 6,
+      "keywords": {
+        "mc_bell": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "金顶商会",
+    "text": "重甲 1。回合开始，抽 1 张牌。",
+    "art": "mc-x04/2",
+    "rule": {
+      "id": "mc.bell.15",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on turnStart { draw(me,1); }",
+      "operation": 2,
+      "attack": 4,
+      "health": 7,
+      "armor": 1,
+      "traits": [
+        "armor"
+      ],
+      "keywords": {
+        "mc_bell": 1
+      }
+    }
+  },
+  {
+    "name": "跨河吊桥",
+    "text": "守护、重甲 2。部署，召唤「栅栏守望者」。回合结束，总部 +2 防御。",
+    "art": "mc-x04/3",
+    "rule": {
+      "id": "mc.bell.16",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on deploy { summon(me,\"mc.bell.02\"); }\non turnEnd { heal(hq,2); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 10,
+      "armor": 2,
+      "traits": [
+        "guard",
+        "armor"
+      ]
+    }
+  },
+  {
+    "name": "节庆焰火艇",
+    "text": "闪击、冲击。部署，召唤「农田佃户」，召唤「巡村牧犬」。",
+    "art": "mc-x04/4",
+    "rule": {
+      "id": "mc.bell.17",
+      "faction": "overworld",
+      "kind": "fighter",
+      "cost": 8,
+      "rarity": "elite",
+      "script": "on deploy { summon(me,\"mc.bell.03\"); summon(me,\"mc.bell.05\"); }",
+      "operation": 2,
+      "attack": 6,
+      "health": 6,
+      "traits": [
+        "blitz",
+        "shock"
+      ]
+    }
+  },
+  {
+    "name": "甜莓小摊",
+    "text": "总部 +3 防御，抽 1 张牌。",
+    "art": "mc-x04/5",
+    "rule": {
+      "id": "mc.bell.18",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on deploy { heal(hq,3); draw(me,1); }"
+    }
+  },
+  {
+    "name": "交换面包",
+    "text": "一个友军 +2 防御，抽 1 张牌。",
+    "art": "mc-x04/6",
+    "rule": {
+      "id": "mc.bell.19",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { buff(target,0,2); draw(me,1); }"
+    }
+  },
+  {
+    "name": "村口集合",
+    "text": "召唤「赶集少年」，召唤「栅栏守望者」。",
+    "art": "mc-x04/7",
+    "rule": {
+      "id": "mc.bell.20",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { summon(me,\"mc.bell.01\"); summon(me,\"mc.bell.02\"); }"
+    }
+  },
+  {
+    "name": "绿宝石订金",
+    "text": "增加 1 个空点槽，总部 +3 防御。",
+    "art": "mc-x04/8",
+    "rule": {
+      "id": "mc.bell.21",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { slots(me,1); heal(hq,3); }"
+    }
+  },
+  {
+    "name": "修好钟摆",
+    "text": "一名友军获得集市，并获得 +1/+2。",
+    "art": "mc-x04/9",
+    "rule": {
+      "id": "mc.bell.22",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { grant(target,\"mc_bell\"); buff(target,1,2); }"
+    }
+  },
+  {
+    "name": "钟声四起",
+    "text": "所有友军获得守护，总部 +4 防御。",
+    "art": "mc-x04/10",
+    "rule": {
+      "id": "mc.bell.23",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { for u in allies { grant(u,\"guard\"); } heal(hq,4); }"
+    }
+  },
+  {
+    "name": "商道开张",
+    "text": "抽 1 张牌，每有一个集市友军再抽一张，最多共 4 张。",
+    "art": "mc-x04/11",
+    "rule": {
+      "id": "mc.bell.24",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { draw(me,min(4,1+count(allies,\"mc_bell\"))); }"
+    }
+  },
+  {
+    "name": "围墙加固",
+    "text": "所有友军 +3 防御，总部 +2 防御。",
+    "art": "mc-x04/12",
+    "rule": {
+      "id": "mc.bell.25",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { for u in allies { buff(u,0,3); } heal(hq,2); }"
+    }
+  },
+  {
+    "name": "岗楼点名",
+    "text": "召唤「钟楼瞭望手」，抽 1 张牌。",
+    "art": "mc-x04/13",
+    "rule": {
+      "id": "mc.bell.26",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { summon(me,\"mc.bell.07\"); draw(me,1); }"
+    }
+  },
+  {
+    "name": "跨村盟约",
+    "text": "召唤「制图学徒」，召唤「磨坊骑手」。",
+    "art": "mc-x04/14",
+    "rule": {
+      "id": "mc.bell.27",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on deploy { summon(me,\"mc.bell.06\"); summon(me,\"mc.bell.11\"); }"
+    }
+  },
+  {
+    "name": "丰收庆典",
+    "text": "所有友军 +3/+3，总部 +5 防御。",
+    "art": "mc-x04/15",
+    "rule": {
+      "id": "mc.bell.28",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on deploy { for u in allies { buff(u,3,3); } heal(hq,5); }"
+    }
+  },
+  {
+    "name": "藏进地窖",
+    "text": "敌军攻击单位时，受击友军 +3 防御。",
+    "art": "mc-x05/0",
+    "rule": {
+      "id": "mc.bell.29",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on enemyAttack when !target.hq { buff(target,0,3); }"
+    }
+  },
+  {
+    "name": "援军抵村",
+    "text": "敌军攻击总部时，召唤「栅栏守望者」，总部 +4 防御。",
+    "art": "mc-x05/1",
+    "rule": {
+      "id": "mc.bell.30",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enemyAttack when target.hq { summon(me,\"mc.bell.02\"); heal(hq,4); }"
+    }
+  },
+  {
+    "name": "紧急敲钟",
+    "text": "敌军进入前线时，压制所有敌军，召唤「巡村牧犬」。",
+    "art": "mc-x05/2",
+    "rule": {
+      "id": "mc.bell.31",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on enemyMarch { for u in enemies { pin(u); } summon(me,\"mc.bell.05\"); }"
+    }
+  },
+  {
+    "name": "村庄行会开发",
+    "text": "开发，选择「巡夜铜钟」或「翠玉合伙人」加入手牌。",
+    "art": "mc-x05/3",
+    "rule": {
+      "id": "mc.bell.32",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "巡夜铜钟"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.bell.33"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "翠玉合伙人"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.bell.34"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "巡夜铜钟",
+    "text": "召唤「栅栏守望者」，所有友军获得守护，总部 +4 防御。",
+    "art": "mc-x05/4",
+    "rule": {
+      "id": "mc.bell.33",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { summon(me,\"mc.bell.02\"); for u in allies { grant(u,\"guard\"); } heal(hq,4); }"
+    }
+  },
+  {
+    "name": "翠玉合伙人",
+    "text": "守护。部署，抽 2 张牌。其他友军部署时，该友军 +1 攻击。",
+    "art": "mc-x05/5",
+    "rule": {
+      "id": "mc.bell.34",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 5,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { draw(me,2); }\non allyDeploy { buff(source,1,0); }",
+      "operation": 2,
+      "attack": 4,
+      "health": 7,
+      "traits": [
+        "guard"
+      ],
+      "keywords": {
+        "mc_bell": 1
+      }
+    }
+  },
+  {
+    "name": "刷沙学徒",
+    "text": "部署，获得情报 1。",
+    "art": "mc-x05/6",
+    "rule": {
+      "id": "mc.dig.01",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on deploy { intel(me,1); }",
+      "operation": 0,
+      "attack": 1,
+      "health": 3,
+      "keywords": {
+        "mc_dig": 1
+      }
+    }
+  },
+  {
+    "name": "陶坊杂役",
+    "text": "山地。",
+    "art": "mc-x05/7",
+    "rule": {
+      "id": "mc.dig.02",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "operation": 0,
+      "attack": 2,
+      "health": 2,
+      "traits": [
+        "mountain"
+      ]
+    }
+  },
+  {
+    "name": "探沟斥候",
+    "text": "闪击。",
+    "art": "mc-x05/8",
+    "rule": {
+      "id": "mc.dig.03",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "operation": 0,
+      "attack": 3,
+      "health": 3,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "mc_dig": 1
+      }
+    }
+  },
+  {
+    "name": "遗址抄录员",
+    "text": "烟幕。部署，抽 1 张牌。",
+    "art": "mc-x05/9",
+    "rule": {
+      "id": "mc.dig.04",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { draw(me,1); }",
+      "operation": 1,
+      "attack": 2,
+      "health": 5,
+      "traits": [
+        "smoke"
+      ]
+    }
+  },
+  {
+    "name": "砾石筛车",
+    "text": "闪击。亡计，总部 +1 防御。",
+    "art": "mc-x05/10",
+    "rule": {
+      "id": "mc.dig.05",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on death { heal(hq,1); }",
+      "operation": 0,
+      "attack": 2,
+      "health": 4,
+      "keywords": {
+        "mc_dig": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "风化石哨",
+    "text": "守护。亡计，随机对一个敌军造成 2 伤害。",
+    "art": "mc-x05/11",
+    "rule": {
+      "id": "mc.dig.06",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on death { damage(pick(enemies),2); }",
+      "operation": 0,
+      "attack": 3,
+      "health": 6,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "陶窑鼓风机",
+    "text": "闪击。部署，随机压制一个敌军。",
+    "art": "mc-x05/12",
+    "rule": {
+      "id": "mc.dig.07",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { pin(pick(enemies)); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 4,
+      "keywords": {
+        "mc_dig": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "废井索工",
+    "text": "闪击。击毁单位时，获得 2 指挥点。",
+    "art": "mc-x05/13",
+    "rule": {
+      "id": "mc.dig.08",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on kill { credits(me,2); }",
+      "operation": 0,
+      "attack": 4,
+      "health": 3,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "荒漠队医",
+    "text": "回合结束，总部 +2 防御。",
+    "art": "mc-x05/14",
+    "rule": {
+      "id": "mc.dig.09",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on turnEnd { heal(hq,2); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 5,
+      "keywords": {
+        "mc_dig": 1
+      }
+    }
+  },
+  {
+    "name": "勘探气球",
+    "text": "部署，获得情报 3。",
+    "art": "mc-x05/15",
+    "rule": {
+      "id": "mc.dig.10",
+      "faction": "overworld",
+      "kind": "fighter",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { intel(me,3); }",
+      "operation": 0,
+      "attack": 4,
+      "health": 5,
+      "keywords": {
+        "mc_dig": 1
+      }
+    }
+  },
+  {
+    "name": "砖窑装甲车",
+    "text": "重甲 1。攻击后，获得 1 指挥点。",
+    "art": "mc-x06/0",
+    "rule": {
+      "id": "mc.dig.11",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on afterAttack { credits(me,1); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 7,
+      "armor": 1,
+      "traits": [
+        "armor"
+      ]
+    }
+  },
+  {
+    "name": "寻迹猎犬",
+    "text": "闪击、伏击。部署，获得情报 1。",
+    "art": "mc-x06/1",
+    "rule": {
+      "id": "mc.dig.12",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { intel(me,1); }",
+      "operation": 0,
+      "attack": 5,
+      "health": 4,
+      "traits": [
+        "blitz",
+        "ambush"
+      ],
+      "keywords": {
+        "mc_dig": 1
+      }
+    }
+  },
+  {
+    "name": "陶阵投石器",
+    "text": "闪击、烟幕。攻击后，随机对一个敌军造成 2 伤害。",
+    "art": "mc-x06/2",
+    "rule": {
+      "id": "mc.dig.13",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on afterAttack { damage(pick(enemies),2); }",
+      "operation": 2,
+      "attack": 4,
+      "health": 5,
+      "traits": [
+        "blitz",
+        "smoke"
+      ]
+    }
+  },
+  {
+    "name": "古迹保管员",
+    "text": "守护。其他友军阵亡时，总部 +1 防御。",
+    "art": "mc-x06/3",
+    "rule": {
+      "id": "mc.dig.14",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on allyDeath { heal(hq,1); }",
+      "operation": 2,
+      "attack": 3,
+      "health": 7,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "风蚀滑翔队",
+    "text": "闪击。部署，随机将一个敌军撤回手牌。",
+    "art": "mc-x06/4",
+    "rule": {
+      "id": "mc.dig.15",
+      "faction": "overworld",
+      "kind": "fighter",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on deploy { recall(pick(enemies)); }",
+      "operation": 1,
+      "attack": 6,
+      "health": 5,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "mc_dig": 1
+      }
+    }
+  },
+  {
+    "name": "壁画修复师",
+    "text": "部署，抽 2 张牌。",
+    "art": "mc-x06/5",
+    "rule": {
+      "id": "mc.dig.16",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on deploy { draw(me,2); }",
+      "operation": 1,
+      "attack": 6,
+      "health": 9,
+      "keywords": {
+        "mc_dig": 1
+      }
+    }
+  },
+  {
+    "name": "千年遗构",
+    "text": "重甲 2。亡计，召唤「探沟斥候」，召唤「陶窑鼓风机」。",
+    "art": "mc-x06/6",
+    "rule": {
+      "id": "mc.dig.17",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 9,
+      "rarity": "elite",
+      "script": "on death { summon(me,\"mc.dig.03\"); summon(me,\"mc.dig.07\"); }",
+      "operation": 3,
+      "attack": 8,
+      "health": 9,
+      "armor": 2,
+      "traits": [
+        "armor"
+      ],
+      "keywords": {
+        "mc_dig": 1
+      }
+    }
+  },
+  {
+    "name": "可疑的沙子",
+    "text": "获得情报 2，抽 1 张牌。",
+    "art": "mc-x06/7",
+    "rule": {
+      "id": "mc.dig.18",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on deploy { intel(me,2); draw(me,1); }"
+    }
+  },
+  {
+    "name": "粗砂纸",
+    "text": "一名友军获得发掘，并获得 +1/+1。",
+    "art": "mc-x06/8",
+    "rule": {
+      "id": "mc.dig.19",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { grant(target,\"mc_dig\"); buff(target,1,1); }"
+    }
+  },
+  {
+    "name": "地层标注",
+    "text": "抑制一个敌军，获得情报 2，抽 1 张牌。",
+    "art": "mc-x06/9",
+    "rule": {
+      "id": "mc.dig.20",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target enemy;\non deploy { suppress(target); intel(me,2); draw(me,1); }"
+    }
+  },
+  {
+    "name": "遗迹测年",
+    "text": "造成等同于己方累计阵亡数的伤害，最多 6 点，目标为一个敌军。",
+    "art": "mc-x06/10",
+    "rule": {
+      "id": "mc.dig.21",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target enemy;\non deploy { damage(target,min(6,me.losses)); }"
+    }
+  },
+  {
+    "name": "封蜡样本",
+    "text": "将一个友军撤回手牌，抽 2 张牌，总部 +2 防御。",
+    "art": "mc-x06/11",
+    "rule": {
+      "id": "mc.dig.22",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { recall(target); draw(me,2); heal(hq,2); }"
+    }
+  },
+  {
+    "name": "足迹纹样",
+    "text": "一个友军 +3/+1，并获得闪击。",
+    "art": "mc-x06/12",
+    "rule": {
+      "id": "mc.dig.23",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { buff(target,3,1); grant(target,\"blitz\"); }"
+    }
+  },
+  {
+    "name": "举臂纹样",
+    "text": "一个友军 +2/+3，并获得守护。",
+    "art": "mc-x06/13",
+    "rule": {
+      "id": "mc.dig.24",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { buff(target,2,3); grant(target,\"guard\"); }"
+    }
+  },
+  {
+    "name": "弓纹陶片",
+    "text": "对一个敌方目标造成 4 伤害，抽 1 张牌。",
+    "art": "mc-x06/14",
+    "rule": {
+      "id": "mc.dig.25",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "target enemyAll;\non deploy { damage(target,4); draw(me,1); }"
+    }
+  },
+  {
+    "name": "露天发掘",
+    "text": "召唤「刷沙学徒」，召唤「探沟斥候」，抽 1 张牌。",
+    "art": "mc-x06/15",
+    "rule": {
+      "id": "mc.dig.26",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { summon(me,\"mc.dig.01\"); summon(me,\"mc.dig.03\"); draw(me,1); }"
+    }
+  },
+  {
+    "name": "陶片拼图",
+    "text": "所有友军获得发掘，所有友军 +1/+2。",
+    "art": "mc-x07/0",
+    "rule": {
+      "id": "mc.dig.27",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { for u in allies { grant(u,\"mc_dig\"); } for u in allies { buff(u,1,2); } }"
+    }
+  },
+  {
+    "name": "失落驿站",
+    "text": "召唤「风化石哨」，召唤「荒漠队医」，总部 +3 防御。",
+    "art": "mc-x07/1",
+    "rule": {
+      "id": "mc.dig.28",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on deploy { summon(me,\"mc.dig.06\"); summon(me,\"mc.dig.09\"); heal(hq,3); }"
+    }
+  },
+  {
+    "name": "塌方预警",
+    "text": "敌军攻击时，随机压制一个敌军，总部 +2 防御。",
+    "art": "mc-x07/2",
+    "rule": {
+      "id": "mc.dig.29",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on enemyAttack { pin(pick(enemies)); heal(hq,2); }"
+    }
+  },
+  {
+    "name": "回填陷坑",
+    "text": "敌军进入前线时，对前线敌军造成 3 伤害，随机压制一个敌军。",
+    "art": "mc-x07/3",
+    "rule": {
+      "id": "mc.dig.30",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enemyMarch { for u in enemies { if u.front { damage(u,3); } } pin(pick(enemies)); }"
+    }
+  },
+  {
+    "name": "移交文物",
+    "text": "敌方打出指令时，取消该行动，抽 2 张牌。",
+    "art": "mc-x07/4",
+    "rule": {
+      "id": "mc.dig.31",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on enemyPlay when playedKind==\"order\" { cancel(); draw(me,2); }"
+    }
+  },
+  {
+    "name": "古器复原开发",
+    "text": "开发，选择「裂纹陶罐」或「古道风向仪」加入手牌。",
+    "art": "mc-x07/5",
+    "rule": {
+      "id": "mc.dig.32",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "裂纹陶罐"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.dig.33"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "古道风向仪"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.dig.34"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "裂纹陶罐",
+    "text": "抽 3 张牌，总部 +3 防御。",
+    "art": "mc-x07/6",
+    "rule": {
+      "id": "mc.dig.33",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { draw(me,3); heal(hq,3); }"
+    }
+  },
+  {
+    "name": "古道风向仪",
+    "text": "烟幕。回合开始，随机对一个敌军造成 3 伤害。攻击后，获得情报 2。",
+    "art": "mc-x07/7",
+    "rule": {
+      "id": "mc.dig.34",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 5,
+      "rarity": "standard",
+      "token": true,
+      "script": "on turnStart { damage(pick(enemies),3); }\non afterAttack { intel(me,2); }",
+      "operation": 3,
+      "attack": 4,
+      "health": 6,
+      "traits": [
+        "smoke"
+      ],
+      "keywords": {
+        "mc_dig": 1
+      }
+    }
+  },
+  {
+    "name": "礁石拾贝人",
+    "text": "",
+    "art": "mc-x07/8",
+    "rule": {
+      "id": "mc.reef.01",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "operation": 0,
+      "attack": 1,
+      "health": 3,
+      "keywords": {
+        "mc_reef": 1
+      }
+    }
+  },
+  {
+    "name": "潜水信使",
+    "text": "闪击。进入前线时，获得 1 指挥点。",
+    "art": "mc-x07/9",
+    "rule": {
+      "id": "mc.reef.02",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on enterFront { credits(me,1); }",
+      "operation": 0,
+      "attack": 2,
+      "health": 2,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "海草养护员",
+    "text": "部署，总部 +1 防御。",
+    "art": "mc-x07/10",
+    "rule": {
+      "id": "mc.reef.03",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { heal(hq,1); }",
+      "operation": 0,
+      "attack": 2,
+      "health": 5,
+      "keywords": {
+        "mc_reef": 1
+      }
+    }
+  },
+  {
+    "name": "珊瑚鱼群",
+    "text": "闪击。亡计，召唤「礁石拾贝人」。",
+    "art": "mc-x07/11",
+    "rule": {
+      "id": "mc.reef.04",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on death { summon(me,\"mc.reef.01\"); }",
+      "operation": 0,
+      "attack": 3,
+      "health": 2,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "沉船哨戒",
+    "text": "闪击、烟幕。部署，随机对一个敌军造成 2 伤害。",
+    "art": "mc-x07/12",
+    "rule": {
+      "id": "mc.reef.05",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { damage(pick(enemies),2); }",
+      "operation": 1,
+      "attack": 2,
+      "health": 4,
+      "traits": [
+        "blitz",
+        "smoke"
+      ]
+    }
+  },
+  {
+    "name": "船坞钳工",
+    "text": "守护。部署，相邻友军 +2 防御。",
+    "art": "mc-x07/13",
+    "rule": {
+      "id": "mc.reef.06",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { for u in neighbors(self) { buff(u,0,2); } }",
+      "operation": 0,
+      "attack": 3,
+      "health": 6,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "海晶引路人",
+    "text": "进入前线时，抽 1 张牌。",
+    "art": "mc-x07/14",
+    "rule": {
+      "id": "mc.reef.07",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enterFront { draw(me,1); }",
+      "operation": 1,
+      "attack": 2,
+      "health": 4,
+      "keywords": {
+        "mc_reef": 1
+      }
+    }
+  },
+  {
+    "name": "潮间带伏兵",
+    "text": "伏击。回合结束，总部 +1 防御。",
+    "art": "mc-x07/15",
+    "rule": {
+      "id": "mc.reef.08",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on turnEnd { heal(hq,1); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 4,
+      "traits": [
+        "ambush"
+      ]
+    }
+  },
+  {
+    "name": "漂木巡船",
+    "text": "闪击。部署，获得「贝壳罗盘」。",
+    "art": "mc-x08/0",
+    "rule": {
+      "id": "mc.reef.09",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { create(me,\"mc.reef.18\"); }",
+      "operation": 0,
+      "attack": 3,
+      "health": 5,
+      "keywords": {
+        "mc_reef": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "逆流尖兵",
+    "text": "冲击。进入前线时，随机压制一个敌军。",
+    "art": "mc-x08/1",
+    "rule": {
+      "id": "mc.reef.10",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on enterFront { pin(pick(enemies)); }",
+      "operation": 1,
+      "attack": 5,
+      "health": 5,
+      "traits": [
+        "shock"
+      ]
+    }
+  },
+  {
+    "name": "珍珠潜艇",
+    "text": "隐蔽。部署，获得情报 2。",
+    "art": "mc-x08/2",
+    "rule": {
+      "id": "mc.reef.11",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { intel(me,2); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 5,
+      "traits": [
+        "covert"
+      ]
+    }
+  },
+  {
+    "name": "海灯塔",
+    "text": "闪击。回合结束，获得情报 1，随机对一个敌军造成 1 伤害。",
+    "art": "mc-x08/3",
+    "rule": {
+      "id": "mc.reef.12",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on turnEnd { intel(me,1); damage(pick(enemies),1); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 6,
+      "keywords": {
+        "mc_reef": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "鹦鹉螺号",
+    "text": "重甲 1。回合结束，总部 +1 防御。",
+    "art": "mc-x08/4",
+    "rule": {
+      "id": "mc.reef.13",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on turnEnd { heal(hq,1); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 7,
+      "armor": 1,
+      "traits": [
+        "armor"
+      ],
+      "keywords": {
+        "mc_reef": 1
+      }
+    }
+  },
+  {
+    "name": "远洋气囊",
+    "text": "闪击。部署，总部 +4 防御。",
+    "art": "mc-x08/5",
+    "rule": {
+      "id": "mc.reef.14",
+      "faction": "overworld",
+      "kind": "fighter",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { heal(hq,4); }",
+      "operation": 1,
+      "attack": 5,
+      "health": 5,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "三叉戟手",
+    "text": "闪击、伏击。攻击后，对敌方总部造成 2 伤害。",
+    "art": "mc-x08/6",
+    "rule": {
+      "id": "mc.reef.15",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on afterAttack { damage(enemyHQ,2); }",
+      "operation": 2,
+      "attack": 5,
+      "health": 6,
+      "traits": [
+        "blitz",
+        "ambush"
+      ],
+      "keywords": {
+        "mc_reef": 1
+      }
+    }
+  },
+  {
+    "name": "沉城护卫",
+    "text": "守护、重甲 2。受伤后，相邻友军 +1/+1。",
+    "art": "mc-x08/7",
+    "rule": {
+      "id": "mc.reef.16",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on hurt { for u in neighbors(self) { buff(u,1,1); } }",
+      "operation": 2,
+      "attack": 6,
+      "health": 8,
+      "armor": 2,
+      "traits": [
+        "guard",
+        "armor"
+      ]
+    }
+  },
+  {
+    "name": "洋流轰炸艇",
+    "text": "部署，令前线敌军撤退，随机对一个敌军造成 5 伤害。",
+    "art": "mc-x08/8",
+    "rule": {
+      "id": "mc.reef.17",
+      "faction": "overworld",
+      "kind": "bomber",
+      "cost": 9,
+      "rarity": "elite",
+      "script": "on deploy { for u in enemies { if u.front { retreat(u); } } damage(pick(enemies),5); }",
+      "operation": 3,
+      "attack": 8,
+      "health": 9,
+      "keywords": {
+        "mc_reef": 1
+      }
+    }
+  },
+  {
+    "name": "贝壳罗盘",
+    "text": "获得情报 3，总部 +2 防御。",
+    "art": "mc-x08/9",
+    "rule": {
+      "id": "mc.reef.18",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on deploy { intel(me,3); heal(hq,2); }"
+    }
+  },
+  {
+    "name": "气泡电梯",
+    "text": "将一个友军撤回手牌，获得 2 指挥点。",
+    "art": "mc-x08/10",
+    "rule": {
+      "id": "mc.reef.19",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { recall(target); credits(me,2); }"
+    }
+  },
+  {
+    "name": "珊瑚复育",
+    "text": "一个友军 +3 防御，并获得潮涌。",
+    "art": "mc-x08/11",
+    "rule": {
+      "id": "mc.reef.20",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { buff(target,0,3); grant(target,\"mc_reef\"); }"
+    }
+  },
+  {
+    "name": "冲浪",
+    "text": "一个友军 +2 攻击，并获得冲击。",
+    "art": "mc-x08/12",
+    "rule": {
+      "id": "mc.reef.21",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { buff(target,2,0); grant(target,\"shock\"); }"
+    }
+  },
+  {
+    "name": "渔网收紧",
+    "text": "压制前线敌军，抽 1 张牌。",
+    "art": "mc-x08/13",
+    "rule": {
+      "id": "mc.reef.22",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { for u in enemies { if u.front { pin(u); } } draw(me,1); }"
+    }
+  },
+  {
+    "name": "暗流牵引",
+    "text": "使一个敌军撤退，对其造成 3 伤害。",
+    "art": "mc-x08/14",
+    "rule": {
+      "id": "mc.reef.23",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target enemy;\non deploy { retreat(target); damage(target,3); }"
+    }
+  },
+  {
+    "name": "海晶增幅",
+    "text": "一个友军 +2/+2。每有一个潮涌友军，它再获得 +1/+1。",
+    "art": "mc-x08/15",
+    "rule": {
+      "id": "mc.reef.24",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { let n=2+count(allies,\"mc_reef\"); buff(target,n,n); }"
+    }
+  },
+  {
+    "name": "鱼群洄游",
+    "text": "召唤「珊瑚鱼群」，召唤「珊瑚鱼群」。",
+    "art": "mc-x09/0",
+    "rule": {
+      "id": "mc.reef.25",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { summon(me,\"mc.reef.04\"); summon(me,\"mc.reef.04\"); }"
+    }
+  },
+  {
+    "name": "失事货船",
+    "text": "抽 3 张牌，总部 +4 防御。",
+    "art": "mc-x09/1",
+    "rule": {
+      "id": "mc.reef.26",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { draw(me,3); heal(hq,4); }"
+    }
+  },
+  {
+    "name": "深海潜行",
+    "text": "所有友军 +2/+1，完全修复全体友军。",
+    "art": "mc-x09/2",
+    "rule": {
+      "id": "mc.reef.27",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on deploy { for u in allies { buff(u,2,1); } for u in allies { heal(u,max(0,u.maxDefense-u.defense)); } }"
+    }
+  },
+  {
+    "name": "涨潮警戒",
+    "text": "令前线敌军撤退，对支援线敌军造成 4 伤害，总部 +4 防御。",
+    "art": "mc-x09/3",
+    "rule": {
+      "id": "mc.reef.28",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 8,
+      "rarity": "elite",
+      "script": "on deploy { for u in enemies { if u.front { retreat(u); } } for u in enemies { if !u.front { damage(u,4); } } heal(hq,4); }"
+    }
+  },
+  {
+    "name": "溺水急救",
+    "text": "敌军攻击单位时，受击友军 +5 防御。",
+    "art": "mc-x09/4",
+    "rule": {
+      "id": "mc.reef.29",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on enemyAttack when !target.hq { buff(target,0,5); }"
+    }
+  },
+  {
+    "name": "海沟伏击",
+    "text": "敌军进入前线时，对前线敌军造成 4 伤害。",
+    "art": "mc-x09/5",
+    "rule": {
+      "id": "mc.reef.30",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enemyMarch { for u in enemies { if u.front { damage(u,4); } } }"
+    }
+  },
+  {
+    "name": "潮汐逆转",
+    "text": "总部即将受到至少 3 点伤害时，将伤害转向敌方总部，总部 +4 防御。",
+    "art": "mc-x09/6",
+    "rule": {
+      "id": "mc.reef.31",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on beforeHqHurt when value>=3 { redirect(); heal(hq,4); }"
+    }
+  },
+  {
+    "name": "海洋之心开发",
+    "text": "开发，选择「环礁核心」或「深蓝回潮」加入手牌。",
+    "art": "mc-x09/7",
+    "rule": {
+      "id": "mc.reef.32",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "环礁核心"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.reef.33"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "深蓝回潮"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.reef.34"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "环礁核心",
+    "text": "守护。回合结束，总部 +3 防御。",
+    "art": "mc-x09/8",
+    "rule": {
+      "id": "mc.reef.33",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "standard",
+      "token": true,
+      "script": "on turnEnd { heal(hq,3); }",
+      "operation": 1,
+      "attack": 2,
+      "health": 7,
+      "traits": [
+        "guard"
+      ],
+      "keywords": {
+        "mc_reef": 1
+      }
+    }
+  },
+  {
+    "name": "深蓝回潮",
+    "text": "令前线敌军撤退，对所有敌军造成 3 伤害，抽 2 张牌。",
+    "art": "mc-x09/9",
+    "rule": {
+      "id": "mc.reef.34",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { for u in enemies { if u.front { retreat(u); } } blast(enemies,3); draw(me,2); }"
+    }
+  },
+  {
+    "name": "碎金客",
+    "text": "",
+    "art": "mc-x09/10",
+    "rule": {
+      "id": "mc.gold.01",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "operation": 0,
+      "attack": 2,
+      "health": 2,
+      "keywords": {
+        "mc_gold": 1
+      }
+    }
+  },
+  {
+    "name": "灰烬接头人",
+    "text": "闪击、伏击。亡计，对敌方总部造成 2 伤害。",
+    "art": "mc-x09/11",
+    "rule": {
+      "id": "mc.gold.02",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on death { damage(enemyHQ,2); }",
+      "operation": 0,
+      "attack": 1,
+      "health": 3,
+      "traits": [
+        "blitz",
+        "ambush"
+      ]
+    }
+  },
+  {
+    "name": "铸币搬运工",
+    "text": "守护。亡计，获得 1 指挥点。",
+    "art": "mc-x09/12",
+    "rule": {
+      "id": "mc.gold.03",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on death { credits(me,1); }",
+      "operation": 0,
+      "attack": 2,
+      "health": 5,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "玄武岩行商",
+    "text": "",
+    "art": "mc-x09/13",
+    "rule": {
+      "id": "mc.gold.04",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "operation": 0,
+      "attack": 3,
+      "health": 4,
+      "keywords": {
+        "mc_gold": 1
+      }
+    }
+  },
+  {
+    "name": "灵魂沙向导",
+    "text": "闪击、冲击。进入前线时，对敌方总部造成 1 伤害。",
+    "art": "mc-x09/14",
+    "rule": {
+      "id": "mc.gold.05",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on enterFront { damage(enemyHQ,1); }",
+      "operation": 0,
+      "attack": 3,
+      "health": 3,
+      "traits": [
+        "blitz",
+        "shock"
+      ]
+    }
+  },
+  {
+    "name": "熔炉驮兽",
+    "text": "闪击。部署，总部 +2 防御。",
+    "art": "mc-x09/15",
+    "rule": {
+      "id": "mc.gold.06",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { heal(hq,2); }",
+      "operation": 0,
+      "attack": 4,
+      "health": 5,
+      "keywords": {
+        "mc_gold": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "哭泣石卫兵",
+    "text": "守护。受伤后，对敌方总部造成 1 伤害。",
+    "art": "mc-x10/0",
+    "rule": {
+      "id": "mc.gold.07",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on hurt { damage(enemyHQ,1); }",
+      "operation": 1,
+      "attack": 2,
+      "health": 7,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "黑石投手",
+    "text": "闪击、伏击。部署，随机对一个敌军造成 2 伤害。",
+    "art": "mc-x10/1",
+    "rule": {
+      "id": "mc.gold.08",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { damage(pick(enemies),2); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 4,
+      "traits": [
+        "blitz",
+        "ambush"
+      ]
+    }
+  },
+  {
+    "name": "绯红菌农",
+    "text": "亡计，总部 +3 防御。",
+    "art": "mc-x10/2",
+    "rule": {
+      "id": "mc.gold.09",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on death { heal(hq,3); }",
+      "operation": 0,
+      "attack": 3,
+      "health": 5,
+      "keywords": {
+        "mc_gold": 1
+      }
+    }
+  },
+  {
+    "name": "镀金驯兽师",
+    "text": "闪击。击毁单位时，抽 1 张牌。",
+    "art": "mc-x10/3",
+    "rule": {
+      "id": "mc.gold.10",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on kill { draw(me,1); }",
+      "operation": 0,
+      "attack": 4,
+      "health": 6,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "岩浆摆渡艇",
+    "text": "部署，获得 1 指挥点。",
+    "art": "mc-x10/4",
+    "rule": {
+      "id": "mc.gold.11",
+      "faction": "overworld",
+      "kind": "fighter",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { credits(me,1); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 5,
+      "keywords": {
+        "mc_gold": 1
+      }
+    }
+  },
+  {
+    "name": "灵魂谷护卫",
+    "text": "重甲 1。亡计，随机对一个敌军造成 4 伤害。",
+    "art": "mc-x10/5",
+    "rule": {
+      "id": "mc.gold.12",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on death { damage(pick(enemies),4); }",
+      "operation": 0,
+      "attack": 5,
+      "health": 6,
+      "armor": 1,
+      "traits": [
+        "armor"
+      ]
+    }
+  },
+  {
+    "name": "熔岩风箱",
+    "text": "闪击。攻击后，对敌方总部造成 2 伤害。",
+    "art": "mc-x10/6",
+    "rule": {
+      "id": "mc.gold.13",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on afterAttack { damage(enemyHQ,2); }",
+      "operation": 2,
+      "attack": 5,
+      "health": 5,
+      "keywords": {
+        "mc_gold": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "地狱砖骑卫",
+    "text": "守护、冲击。击毁单位时，总部 +3 防御。",
+    "art": "mc-x10/7",
+    "rule": {
+      "id": "mc.gold.14",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on kill { heal(hq,3); }",
+      "operation": 1,
+      "attack": 5,
+      "health": 7,
+      "traits": [
+        "guard",
+        "shock"
+      ]
+    }
+  },
+  {
+    "name": "要塞铸剑师",
+    "text": "闪击。部署，相邻友军 +2/+1。",
+    "art": "mc-x10/8",
+    "rule": {
+      "id": "mc.gold.15",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on deploy { for u in neighbors(self) { buff(u,2,1); } }",
+      "operation": 1,
+      "attack": 6,
+      "health": 7,
+      "keywords": {
+        "mc_gold": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "烈焰飞梭",
+    "text": "闪击、奋战。部署，己方总部受到 3 伤害。",
+    "art": "mc-x10/9",
+    "rule": {
+      "id": "mc.gold.16",
+      "faction": "overworld",
+      "kind": "fighter",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on deploy { damage(hq,3); }",
+      "operation": 1,
+      "attack": 6,
+      "health": 5,
+      "traits": [
+        "blitz",
+        "doubleStrike"
+      ]
+    }
+  },
+  {
+    "name": "熔金巨像",
+    "text": "重甲 2。部署，对所有敌军造成 3 伤害。",
+    "art": "mc-x10/10",
+    "rule": {
+      "id": "mc.gold.17",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 9,
+      "rarity": "elite",
+      "script": "on deploy { blast(enemies,3); }",
+      "operation": 3,
+      "attack": 9,
+      "health": 9,
+      "armor": 2,
+      "traits": [
+        "armor"
+      ],
+      "keywords": {
+        "mc_gold": 1
+      }
+    }
+  },
+  {
+    "name": "金粒换汇",
+    "text": "随机弃掉己方一张手牌，获得 3 指挥点。",
+    "art": "mc-x10/11",
+    "rule": {
+      "id": "mc.gold.18",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on deploy { discard(me); credits(me,3); }"
+    }
+  },
+  {
+    "name": "熔岩桶",
+    "text": "对一个敌方目标造成 4 伤害，己方总部受到 2 伤害。",
+    "art": "mc-x10/12",
+    "rule": {
+      "id": "mc.gold.19",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target enemyAll;\non deploy { damage(target,4); damage(hq,2); }"
+    }
+  },
+  {
+    "name": "金甲通行",
+    "text": "一个友军获得重甲 1，并获得 +1/+1。",
+    "art": "mc-x10/13",
+    "rule": {
+      "id": "mc.gold.20",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { grant(target,\"armor\"); buff(target,1,1); }"
+    }
+  },
+  {
+    "name": "菌索绳梯",
+    "text": "将一个敌军撤回手牌，获得 1 指挥点。",
+    "art": "mc-x10/14",
+    "rule": {
+      "id": "mc.gold.21",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target enemy;\non deploy { recall(target); credits(me,1); }"
+    }
+  },
+  {
+    "name": "残骸熔炼",
+    "text": "随机弃掉己方一张手牌，抽 3 张牌。",
+    "art": "mc-x10/15",
+    "rule": {
+      "id": "mc.gold.22",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { discard(me); draw(me,3); }"
+    }
+  },
+  {
+    "name": "黑石合金",
+    "text": "一个友军 +3/+2，并获得重甲 1。",
+    "art": "mc-x11/0",
+    "rule": {
+      "id": "mc.gold.23",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { buff(target,3,2); grant(target,\"armor\"); }"
+    }
+  },
+  {
+    "name": "堡垒劫掠",
+    "text": "随机弃掉敌方一张手牌，抽 2 张牌。",
+    "art": "mc-x11/1",
+    "rule": {
+      "id": "mc.gold.24",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { discard(foe); draw(me,2); }"
+    }
+  },
+  {
+    "name": "金库通牒",
+    "text": "对一个敌军造成 4 伤害。若己方手牌比敌方少，再抽 3 张。",
+    "art": "mc-x11/2",
+    "rule": {
+      "id": "mc.gold.25",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "target enemy;\non deploy { damage(target,4); if me.handSize<foe.handSize { draw(me,3); } }"
+    }
+  },
+  {
+    "name": "焦土攻势",
+    "text": "对所有敌军造成 4 伤害，己方总部受到 3 伤害。",
+    "art": "mc-x11/3",
+    "rule": {
+      "id": "mc.gold.26",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { blast(enemies,4); damage(hq,3); }"
+    }
+  },
+  {
+    "name": "灵魂疾行",
+    "text": "友军全体获得闪击，所有友军 +2/+2。",
+    "art": "mc-x11/4",
+    "rule": {
+      "id": "mc.gold.27",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on deploy { for u in allies { grant(u,\"blitz\"); } for u in allies { buff(u,2,2); } }"
+    }
+  },
+  {
+    "name": "熔池崩塌",
+    "text": "对所有敌军造成 6 伤害，对敌方总部造成 5 伤害，己方总部受到 4 伤害。",
+    "art": "mc-x11/5",
+    "rule": {
+      "id": "mc.gold.28",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 9,
+      "rarity": "elite",
+      "script": "on deploy { blast(enemies,6); damage(enemyHQ,5); damage(hq,4); }"
+    }
+  },
+  {
+    "name": "烫手金锭",
+    "text": "敌方打出指令时，随机弃掉己方一张手牌，抽 2 张牌。",
+    "art": "mc-x11/6",
+    "rule": {
+      "id": "mc.gold.29",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on enemyPlay when playedKind==\"order\" { discard(me); draw(me,2); }"
+    }
+  },
+  {
+    "name": "偷金警戒",
+    "text": "敌方打出单位时，取消该行动，对敌方总部造成 2 伤害。",
+    "art": "mc-x11/7",
+    "rule": {
+      "id": "mc.gold.30",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enemyPlay when playedKind!=\"order\" { cancel(); damage(enemyHQ,2); }"
+    }
+  },
+  {
+    "name": "熔岩暗渠",
+    "text": "敌军进入前线时，对前线敌军造成 5 伤害，己方总部受到 2 伤害。",
+    "art": "mc-x11/8",
+    "rule": {
+      "id": "mc.gold.31",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on enemyMarch { for u in enemies { if u.front { damage(u,5); } } damage(hq,2); }"
+    }
+  },
+  {
+    "name": "堡垒金库开发",
+    "text": "开发，选择「熔金契据」或「远古残骸战车」加入手牌。",
+    "art": "mc-x11/9",
+    "rule": {
+      "id": "mc.gold.32",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "熔金契据"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.gold.33"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "远古残骸战车"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.gold.34"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "熔金契据",
+    "text": "增加 2 个空点槽，获得 2 指挥点，抽 1 张牌。",
+    "art": "mc-x11/10",
+    "rule": {
+      "id": "mc.gold.33",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { slots(me,2); credits(me,2); draw(me,1); }"
+    }
+  },
+  {
+    "name": "远古残骸战车",
+    "text": "重甲 2、闪击。进入前线时，对所有敌军造成 2 伤害。",
+    "art": "mc-x11/11",
+    "rule": {
+      "id": "mc.gold.34",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 6,
+      "rarity": "standard",
+      "token": true,
+      "script": "on enterFront { blast(enemies,2); }",
+      "operation": 1,
+      "attack": 6,
+      "health": 8,
+      "armor": 2,
+      "traits": [
+        "armor",
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "紫珀信标员",
+    "text": "烟幕。部署，获得情报 2。",
+    "art": "mc-x11/12",
+    "rule": {
+      "id": "mc.rift.01",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on deploy { intel(me,2); }",
+      "operation": 0,
+      "attack": 2,
+      "health": 3,
+      "traits": [
+        "smoke"
+      ]
+    }
+  },
+  {
+    "name": "折跃短弓手",
+    "text": "闪击。",
+    "art": "mc-x11/13",
+    "rule": {
+      "id": "mc.rift.02",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "operation": 0,
+      "attack": 2,
+      "health": 1,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "mc_rift": 1
+      }
+    }
+  },
+  {
+    "name": "空岛翼骑",
+    "text": "闪击。部署，对敌方总部造成 1 伤害。",
+    "art": "mc-x11/14",
+    "rule": {
+      "id": "mc.rift.03",
+      "faction": "overworld",
+      "kind": "fighter",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { damage(enemyHQ,1); }",
+      "operation": 0,
+      "attack": 3,
+      "health": 2,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "mc_rift": 1
+      }
+    }
+  },
+  {
+    "name": "隙间旅者",
+    "text": "冲击。亡计，抽 1 张牌。",
+    "art": "mc-x11/15",
+    "rule": {
+      "id": "mc.rift.04",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on death { draw(me,1); }",
+      "operation": 0,
+      "attack": 2,
+      "health": 4,
+      "traits": [
+        "shock"
+      ]
+    }
+  },
+  {
+    "name": "末地测距员",
+    "text": "闪击。部署，随机压制一个敌军。",
+    "art": "mc-x12/0",
+    "rule": {
+      "id": "mc.rift.05",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { pin(pick(enemies)); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 4,
+      "keywords": {
+        "mc_rift": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "反重力士兵",
+    "text": "闪击。部署，总部 +2 防御。",
+    "art": "mc-x12/1",
+    "rule": {
+      "id": "mc.rift.06",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { heal(hq,2); }",
+      "operation": 0,
+      "attack": 4,
+      "health": 4,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "mc_rift": 1
+      }
+    }
+  },
+  {
+    "name": "高塔瞭望台",
+    "text": "守护。己方使用指令后，获得情报 1。",
+    "art": "mc-x12/2",
+    "rule": {
+      "id": "mc.rift.07",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on allyOrder { intel(me,1); }",
+      "operation": 1,
+      "attack": 2,
+      "health": 6,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "浮石运兵车",
+    "text": "部署，召唤「折跃短弓手」。",
+    "art": "mc-x12/3",
+    "rule": {
+      "id": "mc.rift.08",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { summon(me,\"mc.rift.02\"); }",
+      "operation": 0,
+      "attack": 4,
+      "health": 5,
+      "keywords": {
+        "mc_rift": 1
+      }
+    }
+  },
+  {
+    "name": "珍珠投手",
+    "text": "闪击、伏击。部署，随机将一个敌军撤回手牌。",
+    "art": "mc-x12/4",
+    "rule": {
+      "id": "mc.rift.09",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { recall(pick(enemies)); }",
+      "operation": 0,
+      "attack": 3,
+      "health": 4,
+      "traits": [
+        "blitz",
+        "ambush"
+      ]
+    }
+  },
+  {
+    "name": "断桥长枪兵",
+    "text": "守护。部署，随机对一个敌军造成 3 伤害。",
+    "art": "mc-x12/5",
+    "rule": {
+      "id": "mc.rift.10",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { damage(pick(enemies),3); }",
+      "operation": 0,
+      "attack": 4,
+      "health": 5,
+      "traits": [
+        "guard"
+      ],
+      "keywords": {
+        "mc_rift": 1
+      }
+    }
+  },
+  {
+    "name": "紫颂园丁",
+    "text": "烟幕。其他友军部署时，总部 +2 防御。",
+    "art": "mc-x12/6",
+    "rule": {
+      "id": "mc.rift.11",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on allyDeploy { heal(hq,2); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 7,
+      "traits": [
+        "smoke"
+      ]
+    }
+  },
+  {
+    "name": "空城卫队",
+    "text": "重甲 1、伏击。回合结束，总部 +1 防御。",
+    "art": "mc-x12/7",
+    "rule": {
+      "id": "mc.rift.12",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on turnEnd { heal(hq,1); }",
+      "operation": 0,
+      "attack": 4,
+      "health": 7,
+      "armor": 1,
+      "traits": [
+        "armor",
+        "ambush"
+      ]
+    }
+  },
+  {
+    "name": "末地探勘艇",
+    "text": "闪击。部署，抽 1 张牌。",
+    "art": "mc-x12/8",
+    "rule": {
+      "id": "mc.rift.13",
+      "faction": "overworld",
+      "kind": "fighter",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { draw(me,1); }",
+      "operation": 1,
+      "attack": 5,
+      "health": 3,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "mc_rift": 1
+      }
+    }
+  },
+  {
+    "name": "深空穿梭机",
+    "text": "闪击、冲击。部署，获得情报 2。",
+    "art": "mc-x12/9",
+    "rule": {
+      "id": "mc.rift.14",
+      "faction": "overworld",
+      "kind": "bomber",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { intel(me,2); }",
+      "operation": 1,
+      "attack": 6,
+      "health": 6,
+      "traits": [
+        "blitz",
+        "shock"
+      ],
+      "keywords": {
+        "mc_rift": 1
+      }
+    }
+  },
+  {
+    "name": "群岛掠袭者",
+    "text": "闪击、冲击。击毁单位时，对所有敌军造成 2 伤害。",
+    "art": "mc-x12/10",
+    "rule": {
+      "id": "mc.rift.15",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on kill { blast(enemies,2); }",
+      "operation": 1,
+      "attack": 7,
+      "health": 4,
+      "traits": [
+        "blitz",
+        "shock"
+      ]
+    }
+  },
+  {
+    "name": "远星巡航舰",
+    "text": "闪击。部署，对所有敌军造成 4 伤害。",
+    "art": "mc-x12/11",
+    "rule": {
+      "id": "mc.rift.16",
+      "faction": "overworld",
+      "kind": "bomber",
+      "cost": 8,
+      "rarity": "elite",
+      "script": "on deploy { blast(enemies,4); }",
+      "operation": 2,
+      "attack": 8,
+      "health": 7,
+      "keywords": {
+        "mc_rift": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "折叠城堡",
+    "text": "守护、重甲 2。部署，召唤「反重力士兵」，召唤「空岛翼骑」。",
+    "art": "mc-x12/12",
+    "rule": {
+      "id": "mc.rift.17",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 10,
+      "rarity": "elite",
+      "script": "on deploy { summon(me,\"mc.rift.06\"); summon(me,\"mc.rift.03\"); }",
+      "operation": 3,
+      "attack": 9,
+      "health": 10,
+      "armor": 2,
+      "traits": [
+        "guard",
+        "armor"
+      ]
+    }
+  },
+  {
+    "name": "落点校准",
+    "text": "使一个友军行动费归零，获得情报 2。",
+    "art": "mc-x12/13",
+    "rule": {
+      "id": "mc.rift.18",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { setOperation(target,0); intel(me,2); }"
+    }
+  },
+  {
+    "name": "紫颂果",
+    "text": "将一个友军撤回手牌，总部 +4 防御，抽 1 张牌。",
+    "art": "mc-x12/14",
+    "rule": {
+      "id": "mc.rift.19",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { recall(target); heal(hq,4); draw(me,1); }"
+    }
+  },
+  {
+    "name": "反重力浮台",
+    "text": "压制一个敌军，获得情报 3。",
+    "art": "mc-x12/15",
+    "rule": {
+      "id": "mc.rift.20",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target enemy;\non deploy { pin(target); intel(me,3); }"
+    }
+  },
+  {
+    "name": "末影箱",
+    "text": "抽 2 张牌，获得 1 指挥点。",
+    "art": "mc-x13/0",
+    "rule": {
+      "id": "mc.rift.21",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { draw(me,2); credits(me,1); }"
+    }
+  },
+  {
+    "name": "远征帆",
+    "text": "一个友军 +3 攻击，并获得闪击。",
+    "art": "mc-x13/1",
+    "rule": {
+      "id": "mc.rift.22",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { buff(target,3,0); grant(target,\"blitz\"); }"
+    }
+  },
+  {
+    "name": "跳岛接力",
+    "text": "召唤「空岛翼骑」，抽 1 张牌。",
+    "art": "mc-x13/2",
+    "rule": {
+      "id": "mc.rift.23",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { summon(me,\"mc.rift.03\"); draw(me,1); }"
+    }
+  },
+  {
+    "name": "回城坐标",
+    "text": "随机将一个敌军撤回手牌，随机将一个敌军撤回手牌。",
+    "art": "mc-x13/3",
+    "rule": {
+      "id": "mc.rift.24",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { recall(pick(enemies)); recall(pick(enemies)); }"
+    }
+  },
+  {
+    "name": "虚空回音",
+    "text": "随机对一个敌军造成 3 伤害，每有一个折跃友军再重复一次。",
+    "art": "mc-x13/4",
+    "rule": {
+      "id": "mc.rift.25",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { repeat 1+count(allies,\"mc_rift\") { damage(pick(enemies),3); } }"
+    }
+  },
+  {
+    "name": "折叠长桥",
+    "text": "所有友军行动费减 1，所有友军 +2/+2。",
+    "art": "mc-x13/5",
+    "rule": {
+      "id": "mc.rift.26",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { for u in allies { setOperation(u,u.operation-1); } for u in allies { buff(u,2,2); } }"
+    }
+  },
+  {
+    "name": "放逐之门",
+    "text": "消灭一个敌军，随机将一个敌军撤回手牌。",
+    "art": "mc-x13/6",
+    "rule": {
+      "id": "mc.rift.27",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "special",
+      "script": "target enemy;\non deploy { destroy(target); recall(pick(enemies)); }"
+    }
+  },
+  {
+    "name": "末地舰队",
+    "text": "召唤「末地探勘艇」，召唤「深空穿梭机」。",
+    "art": "mc-x13/7",
+    "rule": {
+      "id": "mc.rift.28",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 8,
+      "rarity": "elite",
+      "script": "on deploy { summon(me,\"mc.rift.13\"); summon(me,\"mc.rift.14\"); }"
+    }
+  },
+  {
+    "name": "虚空救援",
+    "text": "敌军攻击单位时，取消该行动，总部 +2 防御。",
+    "art": "mc-x13/8",
+    "rule": {
+      "id": "mc.rift.29",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on enemyAttack when !target.hq { cancel(); heal(hq,2); }"
+    }
+  },
+  {
+    "name": "幻象折返",
+    "text": "敌军攻击总部时，将攻击者撤回手牌，抽 1 张牌。",
+    "art": "mc-x13/9",
+    "rule": {
+      "id": "mc.rift.30",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enemyAttack when target.hq { recall(source); draw(me,1); }"
+    }
+  },
+  {
+    "name": "失准坐标",
+    "text": "敌方打出单位时，取消该行动，随机将一个敌军撤回手牌。",
+    "art": "mc-x13/10",
+    "rule": {
+      "id": "mc.rift.31",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on enemyPlay when playedKind!=\"order\" { cancel(); recall(pick(enemies)); }"
+    }
+  },
+  {
+    "name": "折跃航法开发",
+    "text": "开发，选择「浮空舰坞」或「群岛航图开发」加入手牌。",
+    "art": "mc-x13/11",
+    "rule": {
+      "id": "mc.rift.32",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "浮空舰坞"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.rift.33"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "群岛航图开发"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.rift.34"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "浮空舰坞",
+    "text": "召唤「空岛翼骑」，召唤「末地测距员」，获得 2 指挥点。",
+    "art": "mc-x13/12",
+    "rule": {
+      "id": "mc.rift.33",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { summon(me,\"mc.rift.03\"); summon(me,\"mc.rift.05\"); credits(me,2); }"
+    }
+  },
+  {
+    "name": "群岛航图开发",
+    "text": "开发，选择「紫珀方舟」或「虚空坍缩」加入手牌。",
+    "art": "mc-x13/13",
+    "rule": {
+      "id": "mc.rift.34",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "token": true,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "紫珀方舟"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.rift.35"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "虚空坍缩"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.rift.36"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "紫珀方舟",
+    "text": "重甲 1。部署，召唤「折跃短弓手」，召唤「末地测距员」。",
+    "art": "mc-x13/14",
+    "rule": {
+      "id": "mc.rift.35",
+      "faction": "overworld",
+      "kind": "bomber",
+      "cost": 6,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { summon(me,\"mc.rift.02\"); summon(me,\"mc.rift.05\"); }",
+      "operation": 2,
+      "attack": 6,
+      "health": 7,
+      "armor": 1,
+      "traits": [
+        "armor"
+      ]
+    }
+  },
+  {
+    "name": "虚空坍缩",
+    "text": "消灭所有支援线敌军，对前线敌军造成 5 伤害。",
+    "art": "mc-x13/15",
+    "rule": {
+      "id": "mc.rift.36",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 8,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { for u in enemies { if !u.front { destroy(u); } } for u in enemies { if u.front { damage(u,5); } } }"
+    }
+  },
+  {
+    "name": "羊毛侦察员",
+    "text": "隐蔽。",
+    "art": "mc-x14/0",
+    "rule": {
+      "id": "mc.echo.01",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "operation": 0,
+      "attack": 1,
+      "health": 3,
+      "traits": [
+        "covert"
+      ],
+      "keywords": {
+        "mc_echo": 1
+      }
+    }
+  },
+  {
+    "name": "苔影守望",
+    "text": "守护。亡计，获得情报 1。",
+    "art": "mc-x14/1",
+    "rule": {
+      "id": "mc.echo.02",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on death { intel(me,1); }",
+      "operation": 0,
+      "attack": 1,
+      "health": 3,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "静音矿工",
+    "text": "闪击、伏击。",
+    "art": "mc-x14/2",
+    "rule": {
+      "id": "mc.echo.03",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "operation": 0,
+      "attack": 3,
+      "health": 4,
+      "traits": [
+        "blitz",
+        "ambush"
+      ],
+      "keywords": {
+        "mc_echo": 1
+      }
+    }
+  },
+  {
+    "name": "潜行斥候",
+    "text": "隐蔽。进入前线时，获得情报 2。",
+    "art": "mc-x14/3",
+    "rule": {
+      "id": "mc.echo.04",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on enterFront { intel(me,2); }",
+      "operation": 0,
+      "attack": 2,
+      "health": 5,
+      "traits": [
+        "covert"
+      ]
+    }
+  },
+  {
+    "name": "回声矿车",
+    "text": "闪击。部署，获得情报 1。",
+    "art": "mc-x14/4",
+    "rule": {
+      "id": "mc.echo.05",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { intel(me,1); }",
+      "operation": 0,
+      "attack": 2,
+      "health": 4,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "mc_echo": 1
+      }
+    }
+  },
+  {
+    "name": "暗岩护卫",
+    "text": "闪击、守护。",
+    "art": "mc-x14/5",
+    "rule": {
+      "id": "mc.echo.06",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "operation": 0,
+      "attack": 3,
+      "health": 6,
+      "traits": [
+        "blitz",
+        "guard"
+      ],
+      "keywords": {
+        "mc_echo": 1
+      }
+    }
+  },
+  {
+    "name": "萤石探测杆",
+    "text": "闪击、烟幕。部署，获得情报 3，抽 1 张牌。",
+    "art": "mc-x14/6",
+    "rule": {
+      "id": "mc.echo.07",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { intel(me,3); draw(me,1); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 5,
+      "traits": [
+        "blitz",
+        "smoke"
+      ]
+    }
+  },
+  {
+    "name": "遗音收集者",
+    "text": "敌方使用指令后，总部 +2 防御。",
+    "art": "mc-x14/7",
+    "rule": {
+      "id": "mc.echo.08",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enemyOrder { heal(hq,2); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 4,
+      "keywords": {
+        "mc_echo": 1
+      }
+    }
+  },
+  {
+    "name": "蜡烛巡守",
+    "text": "伏击。部署，随机压制一个敌军。",
+    "art": "mc-x14/8",
+    "rule": {
+      "id": "mc.echo.09",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { pin(pick(enemies)); }",
+      "operation": 0,
+      "attack": 3,
+      "health": 4,
+      "traits": [
+        "ambush"
+      ]
+    }
+  },
+  {
+    "name": "鸣响探头",
+    "text": "闪击。敌方部署单位时，随机对一个敌军造成 2 伤害。",
+    "art": "mc-x14/9",
+    "rule": {
+      "id": "mc.echo.10",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on enemyDeploy { damage(pick(enemies),2); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 6,
+      "keywords": {
+        "mc_echo": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "静默观察员",
+    "text": "隐蔽。",
+    "art": "mc-x14/10",
+    "rule": {
+      "id": "mc.echo.11",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "operation": 0,
+      "attack": 4,
+      "health": 7,
+      "traits": [
+        "covert"
+      ],
+      "keywords": {
+        "mc_echo": 1
+      }
+    }
+  },
+  {
+    "name": "古城清障队",
+    "text": "闪击、冲击。部署，随机抑制一个敌军。",
+    "art": "mc-x14/11",
+    "rule": {
+      "id": "mc.echo.12",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { suppress(pick(enemies)); }",
+      "operation": 0,
+      "attack": 5,
+      "health": 5,
+      "traits": [
+        "blitz",
+        "shock"
+      ]
+    }
+  },
+  {
+    "name": "幽匿弩台",
+    "text": "闪击、烟幕。攻击后，随机压制一个敌军。",
+    "art": "mc-x14/12",
+    "rule": {
+      "id": "mc.echo.13",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on afterAttack { pin(pick(enemies)); }",
+      "operation": 2,
+      "attack": 4,
+      "health": 5,
+      "traits": [
+        "blitz",
+        "smoke"
+      ],
+      "keywords": {
+        "mc_echo": 1
+      }
+    }
+  },
+  {
+    "name": "回音碎片匠",
+    "text": "敌方使用指令后，抽 1 张牌。",
+    "art": "mc-x14/13",
+    "rule": {
+      "id": "mc.echo.14",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on enemyOrder { draw(me,1); }",
+      "operation": 2,
+      "attack": 4,
+      "health": 7,
+      "keywords": {
+        "mc_echo": 1
+      }
+    }
+  },
+  {
+    "name": "深板岩卫士",
+    "text": "守护、重甲 2。友方总部受伤后，随机压制一个敌军。",
+    "art": "mc-x14/14",
+    "rule": {
+      "id": "mc.echo.15",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on hqHurt { pin(pick(enemies)); }",
+      "operation": 1,
+      "attack": 5,
+      "health": 9,
+      "armor": 2,
+      "traits": [
+        "guard",
+        "armor"
+      ]
+    }
+  },
+  {
+    "name": "黑夜俯冲队",
+    "text": "闪击、奋战。进入前线时，随机对一个敌军造成 3 伤害。",
+    "art": "mc-x14/15",
+    "rule": {
+      "id": "mc.echo.16",
+      "faction": "overworld",
+      "kind": "fighter",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on enterFront { damage(pick(enemies),3); }",
+      "operation": 1,
+      "attack": 6,
+      "health": 5,
+      "traits": [
+        "blitz",
+        "doubleStrike"
+      ]
+    }
+  },
+  {
+    "name": "无声塔楼",
+    "text": "重甲 1。部署，压制所有敌军。回合开始，获得情报 2。",
+    "art": "mc-x15/0",
+    "rule": {
+      "id": "mc.echo.17",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 9,
+      "rarity": "elite",
+      "script": "on deploy { for u in enemies { pin(u); } }\non turnStart { intel(me,2); }",
+      "operation": 4,
+      "attack": 7,
+      "health": 8,
+      "armor": 1,
+      "traits": [
+        "armor"
+      ],
+      "keywords": {
+        "mc_echo": 1
+      }
+    }
+  },
+  {
+    "name": "羊毛毡",
+    "text": "一个友军获得烟幕，并获得 +2 防御。",
+    "art": "mc-x15/1",
+    "rule": {
+      "id": "mc.echo.18",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { grant(target,\"smoke\"); buff(target,0,2); }"
+    }
+  },
+  {
+    "name": "潜行步法",
+    "text": "一个友军获得隐蔽，并获得 +1/+1。",
+    "art": "mc-x15/2",
+    "rule": {
+      "id": "mc.echo.19",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { grant(target,\"covert\"); buff(target,1,1); }"
+    }
+  },
+  {
+    "name": "余震记录",
+    "text": "获得情报 3，抽 1 张牌。",
+    "art": "mc-x15/3",
+    "rule": {
+      "id": "mc.echo.20",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { intel(me,3); draw(me,1); }"
+    }
+  },
+  {
+    "name": "振动校准",
+    "text": "一个友军 +1/+2，并获得回响，抽 1 张牌。",
+    "art": "mc-x15/4",
+    "rule": {
+      "id": "mc.echo.21",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { buff(target,1,2); grant(target,\"mc_echo\"); draw(me,1); }"
+    }
+  },
+  {
+    "name": "窄巷回音",
+    "text": "对一个敌军造成 4 伤害，获得情报 3。",
+    "art": "mc-x15/5",
+    "rule": {
+      "id": "mc.echo.22",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target enemy;\non deploy { damage(target,4); intel(me,3); }"
+    }
+  },
+  {
+    "name": "暗夜索敌",
+    "text": "对所有敌军造成 2 伤害。若有至少两个回响友军，再压制所有敌军。",
+    "art": "mc-x15/6",
+    "rule": {
+      "id": "mc.echo.23",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { blast(enemies,2); if count(allies,\"mc_echo\")>=2 { for u in enemies { pin(u); } } }"
+    }
+  },
+  {
+    "name": "幽匿蔓延",
+    "text": "所有友军获得回响，所有友军 +1/+1。",
+    "art": "mc-x15/7",
+    "rule": {
+      "id": "mc.echo.24",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { for u in allies { grant(u,\"mc_echo\"); } for u in allies { buff(u,1,1); } }"
+    }
+  },
+  {
+    "name": "远古密室",
+    "text": "召唤「静音矿工」，召唤「遗音收集者」。",
+    "art": "mc-x15/8",
+    "rule": {
+      "id": "mc.echo.25",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { summon(me,\"mc.echo.03\"); summon(me,\"mc.echo.08\"); }"
+    }
+  },
+  {
+    "name": "监测盲区",
+    "text": "抑制所有敌军，总部 +3 防御。",
+    "art": "mc-x15/9",
+    "rule": {
+      "id": "mc.echo.26",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { for u in enemies { suppress(u); } heal(hq,3); }"
+    }
+  },
+  {
+    "name": "声波束",
+    "text": "对一个敌方目标造成 7 伤害，对所有敌军造成 2 伤害。",
+    "art": "mc-x15/10",
+    "rule": {
+      "id": "mc.echo.27",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "special",
+      "script": "target enemyAll;\non deploy { damage(target,7); blast(enemies,2); }"
+    }
+  },
+  {
+    "name": "古城震荡",
+    "text": "压制所有敌军，对所有敌军造成 5 伤害。",
+    "art": "mc-x15/11",
+    "rule": {
+      "id": "mc.echo.28",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 8,
+      "rarity": "elite",
+      "script": "on deploy { for u in enemies { pin(u); } blast(enemies,5); }"
+    }
+  },
+  {
+    "name": "止步标线",
+    "text": "敌军进入前线时，压制该单位，随机抑制一个敌军。",
+    "art": "mc-x15/12",
+    "rule": {
+      "id": "mc.echo.29",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on enemyMarch { pin(source); suppress(pick(enemies)); }"
+    }
+  },
+  {
+    "name": "传感器鸣响",
+    "text": "敌方打出指令时，对敌方总部造成 4 伤害，抽 1 张牌。",
+    "art": "mc-x15/13",
+    "rule": {
+      "id": "mc.echo.30",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enemyPlay when playedKind==\"order\" { damage(enemyHQ,4); draw(me,1); }"
+    }
+  },
+  {
+    "name": "尖啸警报",
+    "text": "敌军攻击时，取消该行动，召唤「暗岩护卫」。",
+    "art": "mc-x15/14",
+    "rule": {
+      "id": "mc.echo.31",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on enemyAttack { cancel(); summon(me,\"mc.echo.06\"); }"
+    }
+  },
+  {
+    "name": "幽匿声学开发",
+    "text": "开发，选择「羊毛隔音层」或「远古共鸣器」加入手牌。",
+    "art": "mc-x15/15",
+    "rule": {
+      "id": "mc.echo.32",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "羊毛隔音层"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.echo.33"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "远古共鸣器"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.echo.34"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "羊毛隔音层",
+    "text": "所有友军 +3 防御，总部 +5 防御。",
+    "art": "mc-x16/0",
+    "rule": {
+      "id": "mc.echo.33",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { for u in allies { buff(u,0,3); } heal(hq,5); }"
+    }
+  },
+  {
+    "name": "远古共鸣器",
+    "text": "回合开始，对所有敌军造成 2 伤害。敌方使用指令后，随机对一个敌军造成 3 伤害。",
+    "art": "mc-x16/1",
+    "rule": {
+      "id": "mc.echo.34",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 6,
+      "rarity": "standard",
+      "token": true,
+      "script": "on turnStart { blast(enemies,2); }\non enemyOrder { damage(pick(enemies),3); }",
+      "operation": 3,
+      "attack": 4,
+      "health": 7,
+      "keywords": {
+        "mc_echo": 1
+      }
+    }
+  },
+  {
+    "name": "铜门学徒",
+    "text": "",
+    "art": "mc-x16/2",
+    "rule": {
+      "id": "mc.vault.01",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "operation": 0,
+      "attack": 2,
+      "health": 2,
+      "keywords": {
+        "mc_vault": 1
+      }
+    }
+  },
+  {
+    "name": "风道侦察队",
+    "text": "冲击。进入前线时，获得情报 1。",
+    "art": "mc-x16/3",
+    "rule": {
+      "id": "mc.vault.02",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on enterFront { intel(me,1); }",
+      "operation": 0,
+      "attack": 2,
+      "health": 2,
+      "traits": [
+        "shock"
+      ]
+    }
+  },
+  {
+    "name": "铜灯守卫",
+    "text": "守护。",
+    "art": "mc-x16/4",
+    "rule": {
+      "id": "mc.vault.03",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "operation": 0,
+      "attack": 3,
+      "health": 4,
+      "traits": [
+        "guard"
+      ],
+      "keywords": {
+        "mc_vault": 1
+      }
+    }
+  },
+  {
+    "name": "试炼弩手",
+    "text": "闪击。部署，随机对一个敌军造成 1 伤害。",
+    "art": "mc-x16/5",
+    "rule": {
+      "id": "mc.vault.04",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { damage(pick(enemies),1); }",
+      "operation": 1,
+      "attack": 2,
+      "health": 3,
+      "keywords": {
+        "mc_vault": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "擂台靶车",
+    "text": "重甲 1。受伤后，获得 1 指挥点。",
+    "art": "mc-x16/6",
+    "rule": {
+      "id": "mc.vault.05",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on hurt { credits(me,1); }",
+      "operation": 1,
+      "attack": 2,
+      "health": 6,
+      "armor": 1,
+      "traits": [
+        "armor"
+      ]
+    }
+  },
+  {
+    "name": "风弹投手",
+    "text": "闪击、冲击。",
+    "art": "mc-x16/7",
+    "rule": {
+      "id": "mc.vault.06",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "operation": 0,
+      "attack": 4,
+      "health": 4,
+      "traits": [
+        "blitz",
+        "shock"
+      ],
+      "keywords": {
+        "mc_vault": 1
+      }
+    }
+  },
+  {
+    "name": "旋风哨",
+    "text": "闪击。部署，随机压制一个敌军。",
+    "art": "mc-x16/8",
+    "rule": {
+      "id": "mc.vault.07",
+      "faction": "overworld",
+      "kind": "fighter",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { pin(pick(enemies)); }",
+      "operation": 0,
+      "attack": 3,
+      "health": 3,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "凝灰岩监工",
+    "text": "其他友军部署时，总部 +1 防御。",
+    "art": "mc-x16/9",
+    "rule": {
+      "id": "mc.vault.08",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on allyDeploy { heal(hq,1); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 6,
+      "keywords": {
+        "mc_vault": 1
+      }
+    }
+  },
+  {
+    "name": "密室看守",
+    "text": "伏击。击毁单位时，总部 +4 防御。",
+    "art": "mc-x16/10",
+    "rule": {
+      "id": "mc.vault.09",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on kill { heal(hq,4); }",
+      "operation": 0,
+      "attack": 4,
+      "health": 4,
+      "traits": [
+        "ambush"
+      ]
+    }
+  },
+  {
+    "name": "机关长矛阵",
+    "text": "闪击、伏击。进入前线时，总部 +2 防御。",
+    "art": "mc-x16/11",
+    "rule": {
+      "id": "mc.vault.10",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on enterFront { heal(hq,2); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 4,
+      "traits": [
+        "blitz",
+        "ambush"
+      ],
+      "keywords": {
+        "mc_vault": 1
+      }
+    }
+  },
+  {
+    "name": "铜格刺客",
+    "text": "隐蔽。",
+    "art": "mc-x16/12",
+    "rule": {
+      "id": "mc.vault.11",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "operation": 1,
+      "attack": 5,
+      "health": 4,
+      "traits": [
+        "covert"
+      ],
+      "keywords": {
+        "mc_vault": 1
+      }
+    }
+  },
+  {
+    "name": "试炼后勤队",
+    "text": "守护。部署，获得「一阵风」。",
+    "art": "mc-x16/13",
+    "rule": {
+      "id": "mc.vault.12",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { create(me,\"mc.vault.18\"); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 6,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "风跃骑手",
+    "text": "闪击、冲击。攻击后，自身行动费减 1。",
+    "art": "mc-x16/14",
+    "rule": {
+      "id": "mc.vault.13",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on afterAttack { setOperation(self,self.operation-1); }",
+      "operation": 1,
+      "attack": 5,
+      "health": 6,
+      "traits": [
+        "blitz",
+        "shock"
+      ]
+    }
+  },
+  {
+    "name": "铁链斗士",
+    "text": "重甲 1。击毁单位时，重置自身行动。",
+    "art": "mc-x16/15",
+    "rule": {
+      "id": "mc.vault.14",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on kill { ready(self); }",
+      "operation": 1,
+      "attack": 5,
+      "health": 7,
+      "armor": 1,
+      "traits": [
+        "armor"
+      ],
+      "keywords": {
+        "mc_vault": 1
+      }
+    }
+  },
+  {
+    "name": "沉重铜甲车",
+    "text": "闪击、守护。部署，对前线敌军造成 2 伤害。",
+    "art": "mc-x17/0",
+    "rule": {
+      "id": "mc.vault.15",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on deploy { for u in enemies { if u.front { damage(u,2); } } }",
+      "operation": 2,
+      "attack": 5,
+      "health": 7,
+      "traits": [
+        "blitz",
+        "guard"
+      ],
+      "keywords": {
+        "mc_vault": 1
+      }
+    }
+  },
+  {
+    "name": "云梯轰炸艇",
+    "text": "部署，对支援线敌军造成 4 伤害。",
+    "art": "mc-x17/1",
+    "rule": {
+      "id": "mc.vault.16",
+      "faction": "overworld",
+      "kind": "bomber",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on deploy { for u in enemies { if !u.front { damage(u,4); } } }",
+      "operation": 2,
+      "attack": 7,
+      "health": 5,
+      "keywords": {
+        "mc_vault": 1
+      }
+    }
+  },
+  {
+    "name": "不祥挑战者",
+    "text": "闪击、重甲 2。部署，随机对一个敌军造成 4 伤害。",
+    "art": "mc-x17/2",
+    "rule": {
+      "id": "mc.vault.17",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 9,
+      "rarity": "elite",
+      "script": "on deploy { damage(pick(enemies),4); }",
+      "operation": 2,
+      "attack": 8,
+      "health": 8,
+      "armor": 2,
+      "traits": [
+        "blitz",
+        "armor"
+      ],
+      "keywords": {
+        "mc_vault": 1
+      }
+    }
+  },
+  {
+    "name": "一阵风",
+    "text": "使一个敌军撤退，获得 1 指挥点。",
+    "art": "mc-x17/3",
+    "rule": {
+      "id": "mc.vault.18",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "target enemy;\non deploy { retreat(target); credits(me,1); }"
+    }
+  },
+  {
+    "name": "挖掘通路",
+    "text": "一个友军 +1/+1，并获得闪击。",
+    "art": "mc-x17/4",
+    "rule": {
+      "id": "mc.vault.19",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { buff(target,1,1); grant(target,\"blitz\"); }"
+    }
+  },
+  {
+    "name": "铜门开锁",
+    "text": "抽 1 张牌，获得 2 指挥点。",
+    "art": "mc-x17/5",
+    "rule": {
+      "id": "mc.vault.20",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { draw(me,1); credits(me,2); }"
+    }
+  },
+  {
+    "name": "场地挑战",
+    "text": "一个友军 +2 攻击，并获得试炼。",
+    "art": "mc-x17/6",
+    "rule": {
+      "id": "mc.vault.21",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { buff(target,2,0); grant(target,\"mc_vault\"); }"
+    }
+  },
+  {
+    "name": "风爆压顶",
+    "text": "对一个敌军造成 5 伤害，使其撤退。",
+    "art": "mc-x17/7",
+    "rule": {
+      "id": "mc.vault.22",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target enemy;\non deploy { damage(target,5); retreat(target); }"
+    }
+  },
+  {
+    "name": "应急补给箱",
+    "text": "总部 +4 防御，抽 2 张牌。",
+    "art": "mc-x17/8",
+    "rule": {
+      "id": "mc.vault.23",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { heal(hq,4); draw(me,2); }"
+    }
+  },
+  {
+    "name": "风弹连射",
+    "text": "随机对一个敌军造成 3 伤害，随机对一个敌军造成 3 伤害，随机对一个敌军造成 3 伤害。",
+    "art": "mc-x17/9",
+    "rule": {
+      "id": "mc.vault.24",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { damage(pick(enemies),3); damage(pick(enemies),3); damage(pick(enemies),3); }"
+    }
+  },
+  {
+    "name": "试炼之兆",
+    "text": "所有友军获得试炼，所有友军 +2 攻击。",
+    "art": "mc-x17/10",
+    "rule": {
+      "id": "mc.vault.25",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { for u in allies { grant(u,\"mc_vault\"); } for u in allies { buff(u,2,0); } }"
+    }
+  },
+  {
+    "name": "毒箭密廊",
+    "text": "对前线敌军造成 5 伤害，对支援线敌军造成 2 伤害。",
+    "art": "mc-x17/11",
+    "rule": {
+      "id": "mc.vault.26",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { for u in enemies { if u.front { damage(u,5); } } for u in enemies { if !u.front { damage(u,2); } } }"
+    }
+  },
+  {
+    "name": "宝库精选",
+    "text": "抽两张牌。所有试炼友军 +3/+3。",
+    "art": "mc-x17/12",
+    "rule": {
+      "id": "mc.vault.27",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on deploy { draw(me,2); for u in allies { if has(u,\"mc_vault\") { buff(u,3,3); } } }"
+    }
+  },
+  {
+    "name": "重锤落地",
+    "text": "消灭一个敌军，对所有敌军造成 4 伤害。",
+    "art": "mc-x17/13",
+    "rule": {
+      "id": "mc.vault.28",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 8,
+      "rarity": "elite",
+      "script": "target enemy;\non deploy { destroy(target); blast(enemies,4); }"
+    }
+  },
+  {
+    "name": "压板飞箭",
+    "text": "敌军攻击时，对攻击者造成 3 伤害。",
+    "art": "mc-x17/14",
+    "rule": {
+      "id": "mc.vault.29",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on enemyAttack { damage(source,3); }"
+    }
+  },
+  {
+    "name": "刷怪笼启动",
+    "text": "敌军进入前线时，召唤「铜门学徒」，召唤「试炼弩手」。",
+    "art": "mc-x17/15",
+    "rule": {
+      "id": "mc.vault.30",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enemyMarch { summon(me,\"mc.vault.01\"); summon(me,\"mc.vault.04\"); }"
+    }
+  },
+  {
+    "name": "不祥预感",
+    "text": "敌方打出单位时，取消该行动，随机对一个敌军造成 4 伤害。",
+    "art": "mc-x18/0",
+    "rule": {
+      "id": "mc.vault.31",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on enemyPlay when playedKind!=\"order\" { cancel(); damage(pick(enemies),4); }"
+    }
+  },
+  {
+    "name": "试炼密钥开发",
+    "text": "开发，选择「铜门宝库」或「不祥密钥开发」加入手牌。",
+    "art": "mc-x18/1",
+    "rule": {
+      "id": "mc.vault.32",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "铜门宝库"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.vault.33"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "不祥密钥开发"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.vault.34"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "铜门宝库",
+    "text": "抽 2 张牌，召唤「铜门学徒」。",
+    "art": "mc-x18/2",
+    "rule": {
+      "id": "mc.vault.33",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { draw(me,2); summon(me,\"mc.vault.01\"); }"
+    }
+  },
+  {
+    "name": "不祥密钥开发",
+    "text": "开发，选择「重锤突击队」或「暴风宝库」加入手牌。",
+    "art": "mc-x18/3",
+    "rule": {
+      "id": "mc.vault.34",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "standard",
+      "token": true,
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "重锤突击队"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.vault.35"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "暴风宝库"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.vault.36"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "重锤突击队",
+    "text": "闪击、冲击。部署，对所有敌军造成 3 伤害。",
+    "art": "mc-x18/4",
+    "rule": {
+      "id": "mc.vault.35",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 6,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { blast(enemies,3); }",
+      "operation": 1,
+      "attack": 8,
+      "health": 3,
+      "traits": [
+        "blitz",
+        "shock"
+      ],
+      "keywords": {
+        "mc_vault": 1
+      }
+    }
+  },
+  {
+    "name": "暴风宝库",
+    "text": "所有友军 +3/+2，抽 3 张牌。",
+    "art": "mc-x18/5",
+    "rule": {
+      "id": "mc.vault.36",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { for u in allies { buff(u,3,2); } draw(me,3); }"
+    }
+  },
+  {
+    "name": "玻璃瓶学徒",
+    "text": "亡计，总部 +1 防御。",
+    "art": "mc-x18/6",
+    "rule": {
+      "id": "mc.brew.01",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on death { heal(hq,1); }",
+      "operation": 0,
+      "attack": 2,
+      "health": 3,
+      "keywords": {
+        "mc_brew": 1
+      }
+    }
+  },
+  {
+    "name": "菌圃采收员",
+    "text": "伏击。",
+    "art": "mc-x18/7",
+    "rule": {
+      "id": "mc.brew.02",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "operation": 0,
+      "attack": 2,
+      "health": 3,
+      "traits": [
+        "ambush"
+      ]
+    }
+  },
+  {
+    "name": "蒸馏架管理员",
+    "text": "回合结束，总部 +1 防御。",
+    "art": "mc-x18/8",
+    "rule": {
+      "id": "mc.brew.03",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on turnEnd { heal(hq,1); }",
+      "operation": 0,
+      "attack": 2,
+      "health": 5,
+      "keywords": {
+        "mc_brew": 1
+      }
+    }
+  },
+  {
+    "name": "发酵助手",
+    "text": "闪击。亡计，随机对一个敌军造成 1 伤害。",
+    "art": "mc-x18/9",
+    "rule": {
+      "id": "mc.brew.04",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on death { damage(pick(enemies),1); }",
+      "operation": 0,
+      "attack": 3,
+      "health": 3,
+      "keywords": {
+        "mc_brew": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "喷溅药剂车",
+    "text": "闪击。部署，随机对一个敌军造成 2 伤害。",
+    "art": "mc-x18/10",
+    "rule": {
+      "id": "mc.brew.05",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { damage(pick(enemies),2); }",
+      "operation": 0,
+      "attack": 2,
+      "health": 4,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "夜视探矿员",
+    "text": "闪击、隐蔽。部署，获得情报 2。",
+    "art": "mc-x18/11",
+    "rule": {
+      "id": "mc.brew.06",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { intel(me,2); }",
+      "operation": 0,
+      "attack": 4,
+      "health": 4,
+      "traits": [
+        "blitz",
+        "covert"
+      ],
+      "keywords": {
+        "mc_brew": 1
+      }
+    }
+  },
+  {
+    "name": "萤石粉工匠",
+    "text": "己方使用指令后，获得 1 指挥点。",
+    "art": "mc-x18/12",
+    "rule": {
+      "id": "mc.brew.07",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on allyOrder { credits(me,1); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 5,
+      "keywords": {
+        "mc_brew": 1
+      }
+    }
+  },
+  {
+    "name": "粗制药剂师",
+    "text": "守护。部署，总部 +3 防御。",
+    "art": "mc-x18/13",
+    "rule": {
+      "id": "mc.brew.08",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { heal(hq,3); }",
+      "operation": 0,
+      "attack": 3,
+      "health": 6,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "药草行脚商",
+    "text": "部署，获得「糖浆加速」。",
+    "art": "mc-x18/14",
+    "rule": {
+      "id": "mc.brew.09",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { create(me,\"mc.brew.18\"); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 5,
+      "keywords": {
+        "mc_brew": 1
+      }
+    }
+  },
+  {
+    "name": "酿造飞行队",
+    "text": "闪击、冲击。",
+    "art": "mc-x18/15",
+    "rule": {
+      "id": "mc.brew.10",
+      "faction": "overworld",
+      "kind": "fighter",
+      "cost": 4,
+      "rarity": "limited",
+      "operation": 0,
+      "attack": 4,
+      "health": 6,
+      "traits": [
+        "blitz",
+        "shock"
+      ],
+      "keywords": {
+        "mc_brew": 1
+      }
+    }
+  },
+  {
+    "name": "火焰粉投手",
+    "text": "闪击。亡计，对所有敌军造成 2 伤害。",
+    "art": "mc-x19/0",
+    "rule": {
+      "id": "mc.brew.11",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on death { blast(enemies,2); }",
+      "operation": 1,
+      "attack": 5,
+      "health": 4,
+      "keywords": {
+        "mc_brew": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "药瓶回收员",
+    "text": "其他友军阵亡时，总部 +2 防御。",
+    "art": "mc-x19/1",
+    "rule": {
+      "id": "mc.brew.12",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on allyDeath { heal(hq,2); }",
+      "operation": 0,
+      "attack": 3,
+      "health": 6,
+      "keywords": {
+        "mc_brew": 1
+      }
+    }
+  },
+  {
+    "name": "闪烁西瓜农",
+    "text": "守护。回合结束，总部 +3 防御。",
+    "art": "mc-x19/2",
+    "rule": {
+      "id": "mc.brew.13",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on turnEnd { heal(hq,3); }",
+      "operation": 2,
+      "attack": 4,
+      "health": 8,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "抗火铁甲车",
+    "text": "闪击、重甲 2。",
+    "art": "mc-x19/3",
+    "rule": {
+      "id": "mc.brew.14",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 5,
+      "rarity": "special",
+      "operation": 1,
+      "attack": 5,
+      "health": 6,
+      "armor": 2,
+      "traits": [
+        "blitz",
+        "armor"
+      ],
+      "keywords": {
+        "mc_brew": 1
+      }
+    }
+  },
+  {
+    "name": "浓缩调配师",
+    "text": "己方使用指令后，随机对一个敌军造成 2 伤害。",
+    "art": "mc-x19/4",
+    "rule": {
+      "id": "mc.brew.15",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on allyOrder { damage(pick(enemies),2); }",
+      "operation": 2,
+      "attack": 6,
+      "health": 7,
+      "keywords": {
+        "mc_brew": 1
+      }
+    }
+  },
+  {
+    "name": "龙息采样艇",
+    "text": "闪击。部署，对所有敌军造成 2 伤害。敌方使用指令后，总部 +2 防御。",
+    "art": "mc-x19/5",
+    "rule": {
+      "id": "mc.brew.16",
+      "faction": "overworld",
+      "kind": "bomber",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on deploy { blast(enemies,2); }\non enemyOrder { heal(hq,2); }",
+      "operation": 1,
+      "attack": 6,
+      "health": 6,
+      "keywords": {
+        "mc_brew": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "蒸汽药罐",
+    "text": "守护、重甲 1。部署，总部 +6 防御。",
+    "art": "mc-x19/6",
+    "rule": {
+      "id": "mc.brew.17",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 8,
+      "rarity": "elite",
+      "script": "on deploy { heal(hq,6); }",
+      "operation": 3,
+      "attack": 8,
+      "health": 8,
+      "armor": 1,
+      "traits": [
+        "guard",
+        "armor"
+      ],
+      "keywords": {
+        "mc_brew": 1
+      }
+    }
+  },
+  {
+    "name": "糖浆加速",
+    "text": "一个友军获得闪击，其行动费归零。",
+    "art": "mc-x19/7",
+    "rule": {
+      "id": "mc.brew.18",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { grant(target,\"blitz\"); setOperation(target,0); }"
+    }
+  },
+  {
+    "name": "虚弱药液",
+    "text": "一个敌军攻击 -2，抽 1 张牌。",
+    "art": "mc-x19/8",
+    "rule": {
+      "id": "mc.brew.19",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "target enemy;\non deploy { buff(target,-2,-0); draw(me,1); }"
+    }
+  },
+  {
+    "name": "夜视药液",
+    "text": "获得情报 5，抽 1 张牌。",
+    "art": "mc-x19/9",
+    "rule": {
+      "id": "mc.brew.20",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { intel(me,5); draw(me,1); }"
+    }
+  },
+  {
+    "name": "跃升药液",
+    "text": "一个友军 +2/+1，并获得冲击。",
+    "art": "mc-x19/10",
+    "rule": {
+      "id": "mc.brew.21",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { buff(target,2,1); grant(target,\"shock\"); }"
+    }
+  },
+  {
+    "name": "迅捷长饮",
+    "text": "重置一个友军的行动，并获得 +1/+1。",
+    "art": "mc-x19/11",
+    "rule": {
+      "id": "mc.brew.22",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { ready(target); buff(target,1,1); }"
+    }
+  },
+  {
+    "name": "力量药液",
+    "text": "一个友军 +4 攻击，并获得闪击。",
+    "art": "mc-x19/12",
+    "rule": {
+      "id": "mc.brew.23",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { buff(target,4,0); grant(target,\"blitz\"); }"
+    }
+  },
+  {
+    "name": "抗性药剂",
+    "text": "使一个友军获得免疫，并获得 +2 防御。",
+    "art": "mc-x19/13",
+    "rule": {
+      "id": "mc.brew.24",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { immune(target); buff(target,0,2); }"
+    }
+  },
+  {
+    "name": "蛛眼反酿",
+    "text": "抑制一个敌军，使其 -3/-3。",
+    "art": "mc-x19/14",
+    "rule": {
+      "id": "mc.brew.25",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "target enemy;\non deploy { suppress(target); buff(target,-3,-3); }"
+    }
+  },
+  {
+    "name": "喷溅治疗",
+    "text": "完全修复全体友军，所有友军 +2 防御，总部 +4 防御。",
+    "art": "mc-x19/15",
+    "rule": {
+      "id": "mc.brew.26",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { for u in allies { heal(u,max(0,u.maxDefense-u.defense)); } for u in allies { buff(u,0,2); } heal(hq,4); }"
+    }
+  },
+  {
+    "name": "复合配方",
+    "text": "所有酿造友军的攻击提升至至少与自身防御相同，抽 2 张牌。",
+    "art": "mc-x20/0",
+    "rule": {
+      "id": "mc.brew.27",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on deploy { for u in allies { if has(u,\"mc_brew\") { setAttack(u,max(u.attack,u.defense)); } } draw(me,2); }"
+    }
+  },
+  {
+    "name": "云雾药阵",
+    "text": "所有敌军 -3/-3，所有友军 +2/+2。",
+    "art": "mc-x20/1",
+    "rule": {
+      "id": "mc.brew.28",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 8,
+      "rarity": "elite",
+      "script": "on deploy { for u in enemies { buff(u,-3,-3); } for u in allies { buff(u,2,2); } }"
+    }
+  },
+  {
+    "name": "紧急解毒",
+    "text": "总部受伤后，总部 +4 防御。",
+    "art": "mc-x20/2",
+    "rule": {
+      "id": "mc.brew.29",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on hqHurt { heal(hq,4); }"
+    }
+  },
+  {
+    "name": "爆裂瓶",
+    "text": "敌军攻击单位时，对攻击者造成 3 伤害，受击友军 +2 防御。",
+    "art": "mc-x20/3",
+    "rule": {
+      "id": "mc.brew.30",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on enemyAttack when !target.hq { damage(source,3); buff(target,0,2); }"
+    }
+  },
+  {
+    "name": "延迟药效",
+    "text": "敌方打出指令时，取消该行动，所有友军 +2 防御。",
+    "art": "mc-x20/4",
+    "rule": {
+      "id": "mc.brew.31",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enemyPlay when playedKind==\"order\" { cancel(); for u in allies { buff(u,0,2); } }"
+    }
+  },
+  {
+    "name": "炼药配方开发",
+    "text": "开发，选择「延长型再生药水」或「滞留型伤害药水」加入手牌。",
+    "art": "mc-x20/5",
+    "rule": {
+      "id": "mc.brew.32",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "延长型再生药水"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.brew.33"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "滞留型伤害药水"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.brew.34"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "延长型再生药水",
+    "text": "所有友军 +4 防御，所有友军获得酿造。",
+    "art": "mc-x20/6",
+    "rule": {
+      "id": "mc.brew.33",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { for u in allies { buff(u,0,4); } for u in allies { grant(u,\"mc_brew\"); } }"
+    }
+  },
+  {
+    "name": "滞留型伤害药水",
+    "text": "对所有敌军造成 5 伤害，对敌方总部造成 2 伤害。",
+    "art": "mc-x20/7",
+    "rule": {
+      "id": "mc.brew.34",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { blast(enemies,5); damage(enemyHQ,2); }"
+    }
+  },
+  {
+    "name": "皮靴向导",
+    "text": "山地。",
+    "art": "mc-x20/8",
+    "rule": {
+      "id": "mc.frost.01",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "operation": 0,
+      "attack": 2,
+      "health": 3,
+      "traits": [
+        "mountain"
+      ],
+      "keywords": {
+        "mc_frost": 1
+      }
+    }
+  },
+  {
+    "name": "雪杖卫队",
+    "text": "守护。亡计，总部 +1 防御。",
+    "art": "mc-x20/9",
+    "rule": {
+      "id": "mc.frost.02",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on death { heal(hq,1); }",
+      "operation": 0,
+      "attack": 2,
+      "health": 4,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "雪线猎手",
+    "text": "闪击、伏击。部署，随机压制一个敌军。",
+    "art": "mc-x20/10",
+    "rule": {
+      "id": "mc.frost.03",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { pin(pick(enemies)); }",
+      "operation": 0,
+      "attack": 3,
+      "health": 3,
+      "traits": [
+        "blitz",
+        "ambush"
+      ],
+      "keywords": {
+        "mc_frost": 1
+      }
+    }
+  },
+  {
+    "name": "冰面邮差",
+    "text": "闪击。进入前线时，获得情报 1。",
+    "art": "mc-x20/11",
+    "rule": {
+      "id": "mc.frost.04",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on enterFront { intel(me,1); }",
+      "operation": 0,
+      "attack": 3,
+      "health": 4,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "针叶林牧人",
+    "text": "山地。回合结束，总部 +1 防御。",
+    "art": "mc-x20/12",
+    "rule": {
+      "id": "mc.frost.05",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on turnEnd { heal(hq,1); }",
+      "operation": 0,
+      "attack": 3,
+      "health": 4,
+      "traits": [
+        "mountain"
+      ]
+    }
+  },
+  {
+    "name": "粉雪投手",
+    "text": "闪击。攻击后，随机压制一个敌军。",
+    "art": "mc-x20/13",
+    "rule": {
+      "id": "mc.frost.06",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on afterAttack { pin(pick(enemies)); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 4,
+      "keywords": {
+        "mc_frost": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "岩羊骑手",
+    "text": "闪击、山地。进入前线时，随机压制一个敌军。",
+    "art": "mc-x20/14",
+    "rule": {
+      "id": "mc.frost.07",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enterFront { pin(pick(enemies)); }",
+      "operation": 0,
+      "attack": 4,
+      "health": 4,
+      "traits": [
+        "blitz",
+        "mountain"
+      ]
+    }
+  },
+  {
+    "name": "松林哨兵",
+    "text": "伏击、守护。",
+    "art": "mc-x20/15",
+    "rule": {
+      "id": "mc.frost.08",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "operation": 0,
+      "attack": 3,
+      "health": 5,
+      "traits": [
+        "ambush",
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "结霜信使",
+    "text": "部署，抽 1 张牌。",
+    "art": "mc-x21/0",
+    "rule": {
+      "id": "mc.frost.09",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { draw(me,1); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 4,
+      "keywords": {
+        "mc_frost": 1
+      }
+    }
+  },
+  {
+    "name": "雪橇驮队",
+    "text": "闪击、山地。进入前线时，获得 2 指挥点。",
+    "art": "mc-x21/1",
+    "rule": {
+      "id": "mc.frost.10",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on enterFront { credits(me,2); }",
+      "operation": 0,
+      "attack": 4,
+      "health": 7,
+      "traits": [
+        "blitz",
+        "mountain"
+      ],
+      "keywords": {
+        "mc_frost": 1
+      }
+    }
+  },
+  {
+    "name": "雪谷巡弋机",
+    "text": "闪击。部署，随机压制一个敌军。",
+    "art": "mc-x21/2",
+    "rule": {
+      "id": "mc.frost.11",
+      "faction": "overworld",
+      "kind": "fighter",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { pin(pick(enemies)); }",
+      "operation": 0,
+      "attack": 4,
+      "health": 5,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "mc_frost": 1
+      }
+    }
+  },
+  {
+    "name": "冻原观察员",
+    "text": "隐蔽。敌军进入前线时，随机压制一个敌军。",
+    "art": "mc-x21/3",
+    "rule": {
+      "id": "mc.frost.12",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on enemyMarch { pin(pick(enemies)); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 7,
+      "traits": [
+        "covert"
+      ]
+    }
+  },
+  {
+    "name": "深雪火炮",
+    "text": "闪击。部署，随机压制至多 2 个敌军。",
+    "art": "mc-x21/4",
+    "rule": {
+      "id": "mc.frost.13",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { var n=0; for u in shuffle(enemies) { if n>=2 { break; } pin(u); n+=1; } }",
+      "operation": 2,
+      "attack": 5,
+      "health": 5,
+      "keywords": {
+        "mc_frost": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "冰川工兵",
+    "text": "山地、重甲 1。部署，相邻友军 +1/+2。",
+    "art": "mc-x21/5",
+    "rule": {
+      "id": "mc.frost.14",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { for u in neighbors(self) { buff(u,1,2); } }",
+      "operation": 2,
+      "attack": 4,
+      "health": 6,
+      "armor": 1,
+      "traits": [
+        "mountain",
+        "armor"
+      ]
+    }
+  },
+  {
+    "name": "隘口守卫",
+    "text": "守护、山地。友方总部受伤后，随机压制一个敌军。",
+    "art": "mc-x21/6",
+    "rule": {
+      "id": "mc.frost.15",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on hqHurt { pin(pick(enemies)); }",
+      "operation": 1,
+      "attack": 5,
+      "health": 8,
+      "traits": [
+        "guard",
+        "mountain"
+      ],
+      "keywords": {
+        "mc_frost": 1
+      }
+    }
+  },
+  {
+    "name": "冻湖截击队",
+    "text": "闪击、冲击。部署，压制前线敌军。",
+    "art": "mc-x21/7",
+    "rule": {
+      "id": "mc.frost.16",
+      "faction": "overworld",
+      "kind": "fighter",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on deploy { for u in enemies { if u.front { pin(u); } } }",
+      "operation": 1,
+      "attack": 7,
+      "health": 4,
+      "traits": [
+        "blitz",
+        "shock"
+      ]
+    }
+  },
+  {
+    "name": "蓝冰破阵车",
+    "text": "重甲 2。部署，压制所有敌军。",
+    "art": "mc-x21/8",
+    "rule": {
+      "id": "mc.frost.17",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 9,
+      "rarity": "elite",
+      "script": "on deploy { for u in enemies { pin(u); } }",
+      "operation": 3,
+      "attack": 9,
+      "health": 9,
+      "armor": 2,
+      "traits": [
+        "armor"
+      ],
+      "keywords": {
+        "mc_frost": 1
+      }
+    }
+  },
+  {
+    "name": "松针伪装",
+    "text": "一个友军获得烟幕，抽 1 张牌。",
+    "art": "mc-x21/9",
+    "rule": {
+      "id": "mc.frost.18",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { grant(target,\"smoke\"); draw(me,1); }"
+    }
+  },
+  {
+    "name": "挖出雪道",
+    "text": "使一个友军行动费归零，并获得 +1/+2。",
+    "art": "mc-x21/10",
+    "rule": {
+      "id": "mc.frost.19",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { setOperation(target,0); buff(target,1,2); }"
+    }
+  },
+  {
+    "name": "冻足",
+    "text": "压制一个敌军，使其攻击 -2。",
+    "art": "mc-x21/11",
+    "rule": {
+      "id": "mc.frost.20",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target enemy;\non deploy { pin(target); buff(target,-2,-0); }"
+    }
+  },
+  {
+    "name": "雪盲",
+    "text": "随机压制至多 2 个敌军，获得情报 2。",
+    "art": "mc-x21/12",
+    "rule": {
+      "id": "mc.frost.21",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { var n=0; for u in shuffle(enemies) { if n>=2 { break; } pin(u); n+=1; } intel(me,2); }"
+    }
+  },
+  {
+    "name": "棉甲缝补",
+    "text": "一个友军 +4 防御，并获得伏击。",
+    "art": "mc-x21/13",
+    "rule": {
+      "id": "mc.frost.22",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { buff(target,0,4); grant(target,\"ambush\"); }"
+    }
+  },
+  {
+    "name": "冰锥齐射",
+    "text": "对一个敌军造成 3 伤害。若它被压制，改为 7 点。",
+    "art": "mc-x21/14",
+    "rule": {
+      "id": "mc.frost.23",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target enemy;\non deploy { if target.pinned { damage(target,7); } else { damage(target,3); } }"
+    }
+  },
+  {
+    "name": "冰桥奔袭",
+    "text": "所有友军 +2 攻击，友军全体获得闪击。",
+    "art": "mc-x21/15",
+    "rule": {
+      "id": "mc.frost.24",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { for u in allies { buff(u,2,0); } for u in allies { grant(u,\"blitz\"); } }"
+    }
+  },
+  {
+    "name": "封冻山口",
+    "text": "压制所有敌军，抽 2 张牌。",
+    "art": "mc-x22/0",
+    "rule": {
+      "id": "mc.frost.25",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { for u in enemies { pin(u); } draw(me,2); }"
+    }
+  },
+  {
+    "name": "雪崩",
+    "text": "对前线敌军造成 6 伤害，令前线敌军撤退。",
+    "art": "mc-x22/1",
+    "rule": {
+      "id": "mc.frost.26",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { for u in enemies { if u.front { damage(u,6); } } for u in enemies { if u.front { retreat(u); } } }"
+    }
+  },
+  {
+    "name": "冻湖营地",
+    "text": "召唤「针叶林牧人」，召唤「松林哨兵」，总部 +4 防御。",
+    "art": "mc-x22/2",
+    "rule": {
+      "id": "mc.frost.27",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on deploy { summon(me,\"mc.frost.05\"); summon(me,\"mc.frost.08\"); heal(hq,4); }"
+    }
+  },
+  {
+    "name": "长冬",
+    "text": "消灭被压制的敌军，压制其余敌军。",
+    "art": "mc-x22/3",
+    "rule": {
+      "id": "mc.frost.28",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 8,
+      "rarity": "elite",
+      "script": "on deploy { for u in enemies { if u.pinned { destroy(u); } else { pin(u); } } }"
+    }
+  },
+  {
+    "name": "粉雪陷坑",
+    "text": "敌军进入前线时，压制该单位，对该单位造成 2 伤害。",
+    "art": "mc-x22/4",
+    "rule": {
+      "id": "mc.frost.29",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on enemyMarch { pin(source); damage(source,2); }"
+    }
+  },
+  {
+    "name": "悬冰坠落",
+    "text": "敌军攻击时，消灭攻击者。",
+    "art": "mc-x22/5",
+    "rule": {
+      "id": "mc.frost.30",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enemyAttack { destroy(source); }"
+    }
+  },
+  {
+    "name": "雪岭封路",
+    "text": "敌军进入前线时，压制前线敌军，对所有敌军造成 2 伤害。",
+    "art": "mc-x22/6",
+    "rule": {
+      "id": "mc.frost.31",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on enemyMarch { for u in enemies { if u.front { pin(u); } } blast(enemies,2); }"
+    }
+  },
+  {
+    "name": "冰道勘测开发",
+    "text": "开发，选择「蓝冰滑道」或「冰湖围猎」加入手牌。",
+    "art": "mc-x22/7",
+    "rule": {
+      "id": "mc.frost.32",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "蓝冰滑道"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.frost.33"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "冰湖围猎"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.frost.34"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "蓝冰滑道",
+    "text": "所有友军行动费减 1，所有友军 +2/+1。",
+    "art": "mc-x22/8",
+    "rule": {
+      "id": "mc.frost.33",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { for u in allies { setOperation(u,u.operation-1); } for u in allies { buff(u,2,1); } }"
+    }
+  },
+  {
+    "name": "冰湖围猎",
+    "text": "压制所有敌军，对前线敌军造成 3 伤害，对支援线敌军造成 3 伤害。",
+    "art": "mc-x22/9",
+    "rule": {
+      "id": "mc.frost.34",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { for u in enemies { pin(u); } for u in enemies { if u.front { damage(u,3); } } for u in enemies { if !u.front { damage(u,3); } } }"
+    }
+  },
+  {
+    "name": "铺轨工",
+    "text": "闪击。部署，获得情报 1。",
+    "art": "mc-x22/10",
+    "rule": {
+      "id": "mc.rail.01",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on deploy { intel(me,1); }",
+      "operation": 0,
+      "attack": 2,
+      "health": 3,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "道岔员",
+    "text": "烟幕。亡计，获得 2 指挥点。",
+    "art": "mc-x22/11",
+    "rule": {
+      "id": "mc.rail.02",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on death { credits(me,2); }",
+      "operation": 0,
+      "attack": 1,
+      "health": 3,
+      "traits": [
+        "smoke"
+      ]
+    }
+  },
+  {
+    "name": "箱装矿车",
+    "text": "闪击。亡计，抽 1 张牌。",
+    "art": "mc-x22/12",
+    "rule": {
+      "id": "mc.rail.03",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on death { draw(me,1); }",
+      "operation": 0,
+      "attack": 2,
+      "health": 4,
+      "keywords": {
+        "mc_rail": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "平板矿车",
+    "text": "闪击。",
+    "art": "mc-x22/13",
+    "rule": {
+      "id": "mc.rail.04",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 2,
+      "rarity": "standard",
+      "operation": 0,
+      "attack": 3,
+      "health": 4,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "mc_rail": 1
+      }
+    }
+  },
+  {
+    "name": "隧道护工",
+    "text": "守护。部署，总部 +1 防御。",
+    "art": "mc-x22/14",
+    "rule": {
+      "id": "mc.rail.05",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { heal(hq,1); }",
+      "operation": 0,
+      "attack": 2,
+      "health": 5,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "炉火机车",
+    "text": "闪击。进入前线时，对敌方总部造成 1 伤害。",
+    "art": "mc-x22/15",
+    "rule": {
+      "id": "mc.rail.06",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enterFront { damage(enemyHQ,1); }",
+      "operation": 0,
+      "attack": 4,
+      "health": 4,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "mc_rail": 1
+      }
+    }
+  },
+  {
+    "name": "探测铁轨站",
+    "text": "闪击。敌军进入前线时，随机对一个敌军造成 3 伤害。",
+    "art": "mc-x23/0",
+    "rule": {
+      "id": "mc.rail.07",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enemyMarch { damage(pick(enemies),3); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 5,
+      "keywords": {
+        "mc_rail": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "行李搬运队",
+    "text": "回合结束，自身行动费减 1。",
+    "art": "mc-x23/1",
+    "rule": {
+      "id": "mc.rail.08",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on turnEnd { setOperation(self,self.operation-1); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 5,
+      "keywords": {
+        "mc_rail": 1
+      }
+    }
+  },
+  {
+    "name": "高架巡检员",
+    "text": "伏击。其他友军进入前线时，总部 +2 防御。",
+    "art": "mc-x23/2",
+    "rule": {
+      "id": "mc.rail.09",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on allyMarch { heal(hq,2); }",
+      "operation": 0,
+      "attack": 3,
+      "health": 4,
+      "traits": [
+        "ambush"
+      ]
+    }
+  },
+  {
+    "name": "隧道盾构车",
+    "text": "重甲 1。",
+    "art": "mc-x23/3",
+    "rule": {
+      "id": "mc.rail.10",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "limited",
+      "operation": 1,
+      "attack": 4,
+      "health": 7,
+      "armor": 1,
+      "traits": [
+        "armor"
+      ],
+      "keywords": {
+        "mc_rail": 1
+      }
+    }
+  },
+  {
+    "name": "沿线补给站",
+    "text": "守护。其他友军进入前线时，抽 1 张牌。",
+    "art": "mc-x23/4",
+    "rule": {
+      "id": "mc.rail.11",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on allyMarch { draw(me,1); }",
+      "operation": 0,
+      "attack": 3,
+      "health": 6,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "云轨快递",
+    "text": "闪击。进入前线时，获得情报 2。",
+    "art": "mc-x23/5",
+    "rule": {
+      "id": "mc.rail.12",
+      "faction": "overworld",
+      "kind": "fighter",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on enterFront { intel(me,2); }",
+      "operation": 0,
+      "attack": 5,
+      "health": 4,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "mc_rail": 1
+      }
+    }
+  },
+  {
+    "name": "烈性炸药车",
+    "text": "闪击。亡计，对所有敌军造成 3 伤害。",
+    "art": "mc-x23/6",
+    "rule": {
+      "id": "mc.rail.13",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on death { blast(enemies,3); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 5,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "mc_rail": 1
+      }
+    }
+  },
+  {
+    "name": "装配起重机",
+    "text": "闪击。其他友军部署时，相邻友军 +1 防御。",
+    "art": "mc-x23/7",
+    "rule": {
+      "id": "mc.rail.14",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on allyDeploy { for u in neighbors(self) { buff(u,0,1); } }",
+      "operation": 2,
+      "attack": 4,
+      "health": 6,
+      "keywords": {
+        "mc_rail": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "铁桥护送队",
+    "text": "守护。其他友军进入前线时，所有友军 +1 攻击。",
+    "art": "mc-x23/8",
+    "rule": {
+      "id": "mc.rail.15",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on allyMarch { for u in allies { buff(u,1,0); } }",
+      "operation": 2,
+      "attack": 5,
+      "health": 7,
+      "traits": [
+        "guard"
+      ],
+      "keywords": {
+        "mc_rail": 1
+      }
+    }
+  },
+  {
+    "name": "熔炉快车",
+    "text": "闪击、冲击。部署，获得 2 指挥点。",
+    "art": "mc-x23/9",
+    "rule": {
+      "id": "mc.rail.16",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on deploy { credits(me,2); }",
+      "operation": 1,
+      "attack": 7,
+      "health": 7,
+      "traits": [
+        "blitz",
+        "shock"
+      ],
+      "keywords": {
+        "mc_rail": 1
+      }
+    }
+  },
+  {
+    "name": "贯山装甲列车",
+    "text": "重甲 2。部署，对前线敌军造成 4 伤害。进入前线时，抽 2 张牌。",
+    "art": "mc-x23/10",
+    "rule": {
+      "id": "mc.rail.17",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 9,
+      "rarity": "elite",
+      "script": "on deploy { for u in enemies { if u.front { damage(u,4); } } }\non enterFront { draw(me,2); }",
+      "operation": 3,
+      "attack": 9,
+      "health": 10,
+      "armor": 2,
+      "traits": [
+        "armor"
+      ],
+      "keywords": {
+        "mc_rail": 1
+      }
+    }
+  },
+  {
+    "name": "路牌改向",
+    "text": "使一个敌军撤退，获得情报 2。",
+    "art": "mc-x23/11",
+    "rule": {
+      "id": "mc.rail.18",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "target enemy;\non deploy { retreat(target); intel(me,2); }"
+    }
+  },
+  {
+    "name": "动力坡",
+    "text": "一个友军获得闪击，并获得 +1/+2。",
+    "art": "mc-x23/12",
+    "rule": {
+      "id": "mc.rail.19",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { grant(target,\"blitz\"); buff(target,1,2); }"
+    }
+  },
+  {
+    "name": "拉回车库",
+    "text": "将一个友军撤回手牌，抽 1 张牌，获得 1 指挥点。",
+    "art": "mc-x23/13",
+    "rule": {
+      "id": "mc.rail.20",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { recall(target); draw(me,1); credits(me,1); }"
+    }
+  },
+  {
+    "name": "加挂车厢",
+    "text": "召唤「箱装矿车」，召唤「铺轨工」。",
+    "art": "mc-x23/14",
+    "rule": {
+      "id": "mc.rail.21",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { summon(me,\"mc.rail.03\"); summon(me,\"mc.rail.01\"); }"
+    }
+  },
+  {
+    "name": "铁轨道岔",
+    "text": "使一个友军行动费归零，重置其行动。",
+    "art": "mc-x23/15",
+    "rule": {
+      "id": "mc.rail.22",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { setOperation(target,0); ready(target); }"
+    }
+  },
+  {
+    "name": "加速信号",
+    "text": "一个友军 +3 攻击，并获得到站。",
+    "art": "mc-x24/0",
+    "rule": {
+      "id": "mc.rail.23",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { buff(target,3,0); grant(target,\"mc_rail\"); }"
+    }
+  },
+  {
+    "name": "高架桥",
+    "text": "所有友军行动费减 1，所有友军 +1/+2。",
+    "art": "mc-x24/1",
+    "rule": {
+      "id": "mc.rail.24",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on deploy { for u in allies { setOperation(u,u.operation-1); } for u in allies { buff(u,1,2); } }"
+    }
+  },
+  {
+    "name": "隧道冲击",
+    "text": "对一个敌军造成 6 伤害，获得 1 指挥点。",
+    "art": "mc-x24/2",
+    "rule": {
+      "id": "mc.rail.25",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "target enemy;\non deploy { damage(target,6); credits(me,1); }"
+    }
+  },
+  {
+    "name": "夜行快递",
+    "text": "召唤「平板矿车」，抽 2 张牌。",
+    "art": "mc-x24/3",
+    "rule": {
+      "id": "mc.rail.26",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { summon(me,\"mc.rail.04\"); draw(me,2); }"
+    }
+  },
+  {
+    "name": "装卸站",
+    "text": "抽 2 张牌。每有一名前线友军，额外获得 2 指挥点。",
+    "art": "mc-x24/4",
+    "rule": {
+      "id": "mc.rail.27",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { draw(me,2); for u in allies { if u.front { credits(me,2); } } }"
+    }
+  },
+  {
+    "name": "干线贯通",
+    "text": "召唤「炉火机车」，召唤「隧道盾构车」，所有友军 +1/+1。",
+    "art": "mc-x24/5",
+    "rule": {
+      "id": "mc.rail.28",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 8,
+      "rarity": "elite",
+      "script": "on deploy { summon(me,\"mc.rail.06\"); summon(me,\"mc.rail.10\"); for u in allies { buff(u,1,1); } }"
+    }
+  },
+  {
+    "name": "急刹",
+    "text": "敌军攻击时，取消该行动，获得 1 指挥点。",
+    "art": "mc-x24/6",
+    "rule": {
+      "id": "mc.rail.29",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on enemyAttack { cancel(); credits(me,1); }"
+    }
+  },
+  {
+    "name": "脱轨",
+    "text": "敌军进入前线时，将该单位撤回手牌，对敌方总部造成 2 伤害。",
+    "art": "mc-x24/7",
+    "rule": {
+      "id": "mc.rail.30",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enemyMarch { recall(source); damage(enemyHQ,2); }"
+    }
+  },
+  {
+    "name": "封锁站台",
+    "text": "敌方打出单位时，取消该行动，对前线敌军造成 3 伤害。",
+    "art": "mc-x24/8",
+    "rule": {
+      "id": "mc.rail.31",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on enemyPlay when playedKind!=\"order\" { cancel(); for u in enemies { if u.front { damage(u,3); } } }"
+    }
+  },
+  {
+    "name": "货运枢纽开发",
+    "text": "开发，选择「换乘车票」或「重载列车」加入手牌。",
+    "art": "mc-x24/9",
+    "rule": {
+      "id": "mc.rail.32",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "换乘车票"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.rail.33"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "重载列车"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.rail.34"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "换乘车票",
+    "text": "抽 2 张牌，所有友军行动费减 1。",
+    "art": "mc-x24/10",
+    "rule": {
+      "id": "mc.rail.33",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { draw(me,2); for u in allies { setOperation(u,u.operation-1); } }"
+    }
+  },
+  {
+    "name": "重载列车",
+    "text": "闪击。部署，召唤「箱装矿车」，召唤「平板矿车」。",
+    "art": "mc-x24/11",
+    "rule": {
+      "id": "mc.rail.34",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 6,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { summon(me,\"mc.rail.03\"); summon(me,\"mc.rail.04\"); }",
+      "operation": 1,
+      "attack": 7,
+      "health": 6,
+      "traits": [
+        "blitz"
+      ],
+      "keywords": {
+        "mc_rail": 1
+      }
+    }
+  },
+  {
+    "name": "书架匠",
+    "text": "",
+    "art": "mc-x24/12",
+    "rule": {
+      "id": "mc.rune.01",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "operation": 0,
+      "attack": 1,
+      "health": 3,
+      "keywords": {
+        "mc_rune": 1
+      }
+    }
+  },
+  {
+    "name": "纸页信使",
+    "text": "闪击。部署，总部 +1 防御。",
+    "art": "mc-x24/13",
+    "rule": {
+      "id": "mc.rune.02",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "on deploy { heal(hq,1); }",
+      "operation": 0,
+      "attack": 2,
+      "health": 2,
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "青金石学徒",
+    "text": "闪击。亡计，获得 2 指挥点。",
+    "art": "mc-x24/14",
+    "rule": {
+      "id": "mc.rune.03",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on death { credits(me,2); }",
+      "operation": 0,
+      "attack": 3,
+      "health": 3,
+      "keywords": {
+        "mc_rune": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "书库夜守",
+    "text": "守护。部署，相邻友军 +1 防御。",
+    "art": "mc-x24/15",
+    "rule": {
+      "id": "mc.rune.04",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { for u in neighbors(self) { buff(u,0,1); } }",
+      "operation": 0,
+      "attack": 2,
+      "health": 5,
+      "traits": [
+        "guard"
+      ]
+    }
+  },
+  {
+    "name": "经验瓶贩子",
+    "text": "闪击。部署，总部 +1 防御。",
+    "art": "mc-x25/0",
+    "rule": {
+      "id": "mc.rune.05",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { heal(hq,1); }",
+      "operation": 0,
+      "attack": 4,
+      "health": 3,
+      "keywords": {
+        "mc_rune": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "讲台抄经人",
+    "text": "回合结束，总部 +1 防御。",
+    "art": "mc-x25/1",
+    "rule": {
+      "id": "mc.rune.06",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on turnEnd { heal(hq,1); }",
+      "operation": 1,
+      "attack": 3,
+      "health": 6,
+      "keywords": {
+        "mc_rune": 1
+      }
+    }
+  },
+  {
+    "name": "符文刻工",
+    "text": "闪击。部署，随机另一友军 +1 攻击。",
+    "art": "mc-x25/2",
+    "rule": {
+      "id": "mc.rune.07",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { buff(pick(others),1,0); }",
+      "operation": 0,
+      "attack": 4,
+      "health": 5,
+      "keywords": {
+        "mc_rune": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "书脊修补员",
+    "text": "烟幕。回合结束，相邻友军 +1 防御。",
+    "art": "mc-x25/3",
+    "rule": {
+      "id": "mc.rune.08",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on turnEnd { for u in neighbors(self) { buff(u,0,1); } }",
+      "operation": 1,
+      "attack": 3,
+      "health": 6,
+      "traits": [
+        "smoke"
+      ]
+    }
+  },
+  {
+    "name": "悬浮书页",
+    "text": "闪击。部署，抽 1 张牌。",
+    "art": "mc-x25/4",
+    "rule": {
+      "id": "mc.rune.09",
+      "faction": "overworld",
+      "kind": "fighter",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on deploy { draw(me,1); }",
+      "operation": 0,
+      "attack": 3,
+      "health": 4,
+      "keywords": {
+        "mc_rune": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "铁砧护送队",
+    "text": "守护。",
+    "art": "mc-x25/5",
+    "rule": {
+      "id": "mc.rune.10",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "limited",
+      "operation": 0,
+      "attack": 4,
+      "health": 6,
+      "traits": [
+        "guard"
+      ],
+      "keywords": {
+        "mc_rune": 1
+      }
+    }
+  },
+  {
+    "name": "经验回收车",
+    "text": "重甲 1。其他友军阵亡时，获得 2 指挥点。",
+    "art": "mc-x25/6",
+    "rule": {
+      "id": "mc.rune.11",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on allyDeath { credits(me,2); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 6,
+      "armor": 1,
+      "traits": [
+        "armor"
+      ]
+    }
+  },
+  {
+    "name": "焰矢长弓手",
+    "text": "闪击、冲击。攻击后，随机对一个敌军造成 2 伤害。",
+    "art": "mc-x25/7",
+    "rule": {
+      "id": "mc.rune.12",
+      "faction": "overworld",
+      "kind": "artillery",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on afterAttack { damage(pick(enemies),2); }",
+      "operation": 1,
+      "attack": 4,
+      "health": 4,
+      "traits": [
+        "blitz",
+        "shock"
+      ]
+    }
+  },
+  {
+    "name": "附魔导师",
+    "text": "部署，相邻友军 +2/+2。",
+    "art": "mc-x25/8",
+    "rule": {
+      "id": "mc.rune.13",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { for u in neighbors(self) { buff(u,2,2); } }",
+      "operation": 1,
+      "attack": 4,
+      "health": 6,
+      "keywords": {
+        "mc_rune": 1
+      }
+    }
+  },
+  {
+    "name": "回廊守门人",
+    "text": "伏击。受伤后，总部 +2 防御。",
+    "art": "mc-x25/9",
+    "rule": {
+      "id": "mc.rune.14",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on hurt { heal(hq,2); }",
+      "operation": 2,
+      "attack": 5,
+      "health": 7,
+      "traits": [
+        "ambush"
+      ]
+    }
+  },
+  {
+    "name": "典籍飞船",
+    "text": "闪击。部署，抽 2 张牌。",
+    "art": "mc-x25/10",
+    "rule": {
+      "id": "mc.rune.15",
+      "faction": "overworld",
+      "kind": "bomber",
+      "cost": 6,
+      "rarity": "special",
+      "script": "on deploy { draw(me,2); }",
+      "operation": 1,
+      "attack": 5,
+      "health": 6,
+      "keywords": {
+        "mc_rune": 1
+      },
+      "traits": [
+        "blitz"
+      ]
+    }
+  },
+  {
+    "name": "秘藏守卫",
+    "text": "守护、重甲 2。部署，获得「经验瓶」。",
+    "art": "mc-x25/11",
+    "rule": {
+      "id": "mc.rune.16",
+      "faction": "overworld",
+      "kind": "tank",
+      "cost": 7,
+      "rarity": "elite",
+      "script": "on deploy { create(me,\"mc.rune.20\"); }",
+      "operation": 2,
+      "attack": 6,
+      "health": 9,
+      "armor": 2,
+      "traits": [
+        "guard",
+        "armor"
+      ]
+    }
+  },
+  {
+    "name": "满级铸造师",
+    "text": "部署，所有友军 +2/+2。己方使用指令后，总部 +1 防御。",
+    "art": "mc-x25/12",
+    "rule": {
+      "id": "mc.rune.17",
+      "faction": "overworld",
+      "kind": "infantry",
+      "cost": 9,
+      "rarity": "elite",
+      "script": "on deploy { for u in allies { buff(u,2,2); } }\non allyOrder { heal(hq,1); }",
+      "operation": 3,
+      "attack": 8,
+      "health": 8,
+      "keywords": {
+        "mc_rune": 1
+      }
+    }
+  },
+  {
+    "name": "青金石磨粉",
+    "text": "一个友军 +1/+1，获得情报 1。",
+    "art": "mc-x25/13",
+    "rule": {
+      "id": "mc.rune.18",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 1,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { buff(target,1,1); intel(me,1); }"
+    }
+  },
+  {
+    "name": "书桌摆位",
+    "text": "一名友军获得传习，并获得 +2 防御，抽 1 张牌。",
+    "art": "mc-x25/14",
+    "rule": {
+      "id": "mc.rune.19",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { grant(target,\"mc_rune\"); buff(target,0,2); draw(me,1); }"
+    }
+  },
+  {
+    "name": "经验瓶",
+    "text": "获得 3 指挥点，抽 1 张牌。",
+    "art": "mc-x25/15",
+    "rule": {
+      "id": "mc.rune.20",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on deploy { credits(me,3); draw(me,1); }"
+    }
+  },
+  {
+    "name": "锋利书页",
+    "text": "一个友军 +3 攻击，并获得伏击。",
+    "art": "mc-x26/0",
+    "rule": {
+      "id": "mc.rune.21",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "target ally;\non deploy { buff(target,3,0); grant(target,\"ambush\"); }"
+    }
+  },
+  {
+    "name": "火矢书页",
+    "text": "一个友军 +2/+1，对敌方总部造成 3 伤害。",
+    "art": "mc-x26/1",
+    "rule": {
+      "id": "mc.rune.22",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { buff(target,2,1); damage(enemyHQ,3); }"
+    }
+  },
+  {
+    "name": "耐久书页",
+    "text": "一个友军 +4 防御，并获得重甲 1。",
+    "art": "mc-x26/2",
+    "rule": {
+      "id": "mc.rune.23",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { buff(target,0,4); grant(target,\"armor\"); }"
+    }
+  },
+  {
+    "name": "精准采集",
+    "text": "消灭一个敌军，抽 1 张牌。",
+    "art": "mc-x26/3",
+    "rule": {
+      "id": "mc.rune.24",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "target enemy;\non deploy { destroy(target); draw(me,1); }"
+    }
+  },
+  {
+    "name": "荆棘书页",
+    "text": "一个友军 +1/+4，并获得伏击。",
+    "art": "mc-x26/4",
+    "rule": {
+      "id": "mc.rune.25",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "target ally;\non deploy { buff(target,1,4); grant(target,\"ambush\"); }"
+    }
+  },
+  {
+    "name": "书架围阵",
+    "text": "每个友军每有一个相邻友军，获得 +2/+2。",
+    "art": "mc-x26/5",
+    "rule": {
+      "id": "mc.rune.26",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 5,
+      "rarity": "special",
+      "script": "on deploy { for u in allies { let n=neighbors(u).length*2; buff(u,n,n); } }"
+    }
+  },
+  {
+    "name": "横扫之刃",
+    "text": "使一个敌军及其邻军受到 3 点伤害，对所有敌军造成 2 伤害。",
+    "art": "mc-x26/6",
+    "rule": {
+      "id": "mc.rune.27",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 6,
+      "rarity": "special",
+      "script": "target enemy;\non deploy { blast(neighbors(target),3); damage(target,3); blast(enemies,2); }"
+    }
+  },
+  {
+    "name": "满级附魔",
+    "text": "使一个友军攻击翻倍，使该单位防御翻倍，并获得奋战。",
+    "art": "mc-x26/7",
+    "rule": {
+      "id": "mc.rune.28",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 9,
+      "rarity": "elite",
+      "script": "target ally;\non deploy { setAttack(target,target.attack*2); setDefense(target,target.defense*2); grant(target,\"doubleStrike\"); }"
+    }
+  },
+  {
+    "name": "书页屏障",
+    "text": "敌军攻击单位时，受击友军 +4 防御，对攻击者造成 2 伤害。",
+    "art": "mc-x26/8",
+    "rule": {
+      "id": "mc.rune.29",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 2,
+      "rarity": "standard",
+      "script": "on enemyAttack when !target.hq { buff(target,0,4); damage(source,2); }"
+    }
+  },
+  {
+    "name": "诅咒书",
+    "text": "敌方打出指令时，取消该行动，随机弃掉敌方一张手牌。",
+    "art": "mc-x26/9",
+    "rule": {
+      "id": "mc.rune.30",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 3,
+      "rarity": "limited",
+      "script": "on enemyPlay when playedKind==\"order\" { cancel(); discard(foe); }"
+    }
+  },
+  {
+    "name": "附魔反噬",
+    "text": "敌军攻击时，对攻击者造成 6 伤害，抽 1 张牌。",
+    "art": "mc-x26/10",
+    "rule": {
+      "id": "mc.rune.31",
+      "faction": "overworld",
+      "kind": "counter",
+      "cost": 4,
+      "rarity": "limited",
+      "script": "on enemyAttack { damage(source,6); draw(me,1); }"
+    }
+  },
+  {
+    "name": "符文典藏开发",
+    "text": "开发，选择「横扫附魔书」或「修补附魔书」加入手牌。",
+    "art": "mc-x26/11",
+    "rule": {
+      "id": "mc.rune.32",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 3,
+      "rarity": "special",
+      "abilities": [
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "横扫附魔书"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.rune.33"
+            }
+          ]
+        },
+        {
+          "program": {
+            "trigger": "deploy",
+            "branch": "choice",
+            "skill": "修补附魔书"
+          },
+          "effects": [
+            {
+              "type": "create",
+              "selector": {
+                "target": "self"
+              },
+              "token": "mc.rune.34"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "横扫附魔书",
+    "text": "一个友军 +4/+2，并获得奋战。",
+    "art": "mc-x26/12",
+    "rule": {
+      "id": "mc.rune.33",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "standard",
+      "token": true,
+      "script": "target ally;\non deploy { buff(target,4,2); grant(target,\"doubleStrike\"); }"
+    }
+  },
+  {
+    "name": "修补附魔书",
+    "text": "完全修复全体友军，所有友军 +1/+3，抽 1 张牌。",
+    "art": "mc-x26/13",
+    "rule": {
+      "id": "mc.rune.34",
+      "faction": "overworld",
+      "kind": "order",
+      "cost": 4,
+      "rarity": "standard",
+      "token": true,
+      "script": "on deploy { for u in allies { heal(u,max(0,u.maxDefense-u.defense)); } for u in allies { buff(u,1,3); } draw(me,1); }"
+    }
+  }
+]

@@ -1,5 +1,7 @@
 # SCP · 收容失效 1.0.0
 
+[查看 1.1.0 新牌与预组](expansion/scp.md) · [开发路线总览](EXPANSION.md)
+
 DeepShawn · LSCards 1.18.0 起 · [独立模组](../mods/scp/1.0.0.kpack) · [组牌截图](../mods/scp/screenshots/cards.webp) · [源文件](../sources/scp/1.0.0)
 
 ![战场](../mods/scp/screenshots/battle.webp)

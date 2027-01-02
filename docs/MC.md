@@ -1,5 +1,7 @@
 # MC · 红石纪元 1.0.0
 
+[查看 1.1.0 新牌与预组](expansion/mc.md) · [开发路线总览](EXPANSION.md)
+
 DeepShawn · LSCards 1.18.0 起 · [独立模组](../mods/mc/1.0.0.kpack) · [组牌截图](../mods/mc/screenshots/cards.webp) · [源文件](../sources/mc/1.0.0)
 
 ![战场](../mods/mc/screenshots/battle.webp)

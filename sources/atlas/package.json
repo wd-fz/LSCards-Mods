@@ -1,0 +1,8 @@
+{
+  "name": "lscards-local-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1"
+  }
+}

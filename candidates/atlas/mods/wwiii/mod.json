@@ -1,0 +1,18 @@
+{
+  "id": "wwiii",
+  "title": "WWIII",
+  "author": "DeepShawn",
+  "summary": "现代战争架空设定。16 个国家、4,000 张可组牌、16 套预组和 32 条开发路线。",
+  "category": "合集",
+  "license": "AGPL-3.0-only",
+  "screenshots": [
+    "cards.webp"
+  ],
+  "versions": [
+    {
+      "version": "1.0.1",
+      "minClient": "1.20.0",
+      "notes": "油画版。现代战争架空设定。16 个国家、4,000 张可组牌、16 套预组和 32 条开发路线。 此为未签名候选，需使用附带补丁的客户端。"
+    }
+  ]
+}
