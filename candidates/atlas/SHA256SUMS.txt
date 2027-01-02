@@ -1,6 +1,6 @@
 d955aaba8440ea003b9d87bcd8212eeddbcadd251bbafbf723101e8993e0c23a  mods/deepshawn/1.3.1.kpack
-9ccf64053c0d337e457938fdb54e69749554122e2c5df7995b18aacbfddfa89b  mods/mc/1.2.1.kpack
-8208d5c07c995ea0a0374fcc4de7dba2db6a2c2510fa471d3bd81fd075c19206  mods/scp/1.2.1.kpack
+f3be2a11eff73ce0f6f16a02fb91845e5307b315c24fcc9fdd4d6b09367f6360  mods/mc/1.2.1.kpack
+b4d121616ea212c3eb8b012b1dbc0101a9d81dbb0ba35f88ac6f8fb14fbc8f12  mods/scp/1.2.1.kpack
 3577dce985ed43303bc0bbbff10f1c27d0be9f7c7da209d7efff023e346a0777  mods/three/1.0.1.kpack
 5f59136cf5222244a4754ff3085c023cd1e5c077aed85aa9c1ea517b718e0fdc  mods/wwi/1.0.1.kpack
 c44487e4818fae6bcd69d7e770c490bdff1b2646ab45080a89eebd5dc2c83537  mods/wwiii/1.0.1.kpack

@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import '../build_packs.dart' show checkPrintedKeywords;
 import '../check_play.dart' show runStarters;
 
 import 'package:lscards/core/core.dart';
@@ -72,6 +73,8 @@ void main(List<String> args) {
       'Wrong size $key',
     );
     if (key == "scp") verifyNames(mod);
+    verifyReferences(mod);
+    checkPrintedKeywords(mod);
     for (final c in newCards.where((c) => c.resistance > 0)) {
       require(
         full
@@ -112,6 +115,42 @@ void verifyNames(KPack pack) {
   }
   require(teams >= 92 && projects >= 1500, 'Missing units');
   stdout.writeln('$projects numbered anomalies, $teams named teams');
+}
+
+/// Units, orders and generated cards may share a title. Any card whose rules
+/// refer to one of them must say which one the player receives.
+void verifyReferences(KPack pack) {
+  final cards = pack.rules.cards.values;
+  final labels = <String>{};
+  var references = 0;
+  for (final shared in sharedNames(cards, pack.name)) {
+    final name = pack.name(shared.id);
+    final label = cardReference(shared, name);
+    require(labels.add(label), 'Indistinguishable cards: $label');
+    for (final c in cards.where((c) => refersTo(c, shared.id))) {
+      final text = pack.description(c.id);
+      require(
+        text.contains(label) &&
+            !RegExp('${RegExp.escape(name)}(?![0-9（-])').hasMatch(text),
+        'Ambiguous reference to ${shared.id} on ${c.id}: $text',
+      );
+      references++;
+    }
+  }
+  if (pack.id == 'scp') {
+    for (final id in ['scp.c093', 'scp.c094', 'scp.c168']) {
+      require(
+        pack.description(id).contains('SCP-166（4K 衍生步兵）'),
+        'SCP-166 reference on $id',
+      );
+    }
+    require(
+      pack.name('scp.c027') == 'SCP-166' &&
+          pack.lookup('alias.scp.c027') == 'SCP-166 腐质少女',
+      'Lost the number or search alias of SCP-166',
+    );
+  }
+  stdout.writeln('${pack.id}: $references references to shared titles');
 }
 
 void exercise(KPack pack, List<CardDef> cards) {

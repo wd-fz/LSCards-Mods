@@ -16,6 +16,41 @@ void require(bool value, String reason) {
   if (!value) throw StateError(reason);
 }
 
+const kindNames = {
+  CardKind.headquarters: '总部',
+  CardKind.infantry: '步兵',
+  CardKind.tank: '坦克',
+  CardKind.artillery: '炮兵',
+  CardKind.fighter: '战斗机',
+  CardKind.bomber: '轰炸机',
+  CardKind.order: '指令',
+  CardKind.counter: '反制',
+};
+
+/// Tells apart cards that share a title, for example SCP-166（4K 衍生步兵）.
+String cardReference(CardDef c, String name) =>
+    '$name（${c.cost}K ${c.token ? '衍生' : ''}${kindNames[c.kind]}）';
+
+/// Cards whose title also belongs to another card in the same pack.
+List<CardDef> sharedNames(
+  Iterable<CardDef> cards,
+  String Function(String id) name,
+) {
+  final groups = <String, List<CardDef>>{};
+  for (final c in cards) {
+    groups.putIfAbsent(name(c.id), () => []).add(c);
+  }
+  return [
+    for (final group in groups.values)
+      if (group.length > 1) ...group,
+  ];
+}
+
+/// Whether the rules of [c] create, summon or otherwise name card [id].
+bool refersTo(CardDef c, String id) =>
+    c.id != id &&
+    RegExp('"${RegExp.escape(id)}\\\\?"').hasMatch(jsonEncode(c.toJson()));
+
 KPack build(String key, {required bool art}) {
   final p = data(key);
   final profile = ModProfile(
@@ -117,6 +152,18 @@ KPack build(String key, {required bool art}) {
     locales['name.${c.id}'] = row['name'] as String;
     locales['text.${c.id}'] = row['text'] as String;
     locales['alias.${c.id}'] = row['alias'] as String;
+  }
+  // A renamed card may now share its title with another one. Say which card an
+  // effect refers to. The title and its search alias stay the same.
+  for (final shared in sharedNames(cards, (id) => locales['name.$id']!)) {
+    final name = locales['name.${shared.id}']!;
+    final bare = RegExp('${RegExp.escape(name)}(?![0-9（-])');
+    for (final c in cards.where((c) => refersTo(c, shared.id))) {
+      locales.update(
+        'text.${c.id}',
+        (text) => text.replaceAll(bare, cardReference(shared, name)),
+      );
+    }
   }
   const colors = [
     0x405c78,

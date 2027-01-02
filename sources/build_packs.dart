@@ -186,8 +186,26 @@ KPack build(String id, String release, Set<int> seen) {
   return pack;
 }
 
+/// The client prints every entry of [CardDef.keywords] above the card text.
+/// Listing the same keyword in the opening sentence would show it twice.
+void checkPrintedKeywords(KPack pack) {
+  for (final card in pack.rules.cards.values) {
+    final text = pack.lookup('text.${card.id}') ?? '';
+    final opening = text.split(RegExp('[。\n]')).first.split('、');
+    for (final MapEntry(:key, :value) in card.keywords.entries) {
+      final keyword = pack.rules.definitions[key]!;
+      check(
+        !opening.contains(keyword.name) &&
+            !opening.contains(keyword.label(value)),
+        'Keyword ${keyword.name} is printed twice on ${card.id}',
+      );
+    }
+  }
+}
+
 void verify(KPack base, KPack mod, bool expanded) {
   final id = mod.id;
+  checkPrintedKeywords(mod);
   final mixed = base.withMod(mod);
   final original = presets(base, strict: true);
   final decks = presets(mod, strict: true);

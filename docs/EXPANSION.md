@@ -95,7 +95,7 @@ dart --packages=.validator/.dart_tool/package_config.json sources/check_play.dar
 dart --packages=.validator/.dart_tool/package_config.json sources/check_balance.dart
 ```
 
-- 构建检查逐字节重建两包各两个版本，核对手稿、卡名、图集位置、阵营、预组和卡组码。
+- 构建检查逐字节重建两包各两个版本，核对手稿、卡名、图集位置、阵营、预组和卡组码。客户端会在卡面首行自动打印词条，构建时会拒绝正文首句重复列出同一词条的牌。
 - 对战检查覆盖 2240 种合法出牌、31 套预组双端动作回放、[全部手选分支与新反制](../sources/check_projects.dart)、[20 个新词条](../sources/check_keywords.dart)和[原版专项用例](../sources/check_effects.dart)。
 - 同开检查使用已安装依赖的 LSCards 1.19.0 源码。令环境变量 `CLIENT` 指向该目录，运行 `dart --packages="$CLIENT/.dart_tool/package_config.json" sources/check_combined.dart "$CLIENT"`。正反加载顺序均保留 36 套预组，联机规则哈希相同。
 - 客户端另测了 1.18.5 与 1.19.0 的安装、离线重开、退回 1.0.0、再升级和本地双客户端联机。1.19.0 还验证了双包混合联机，以及手动打出「自动化开发」和「914 档位开发」后连续两次点选。截图来自 1.19.0 的组牌和对战界面。

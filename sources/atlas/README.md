@@ -35,7 +35,7 @@
 
 ## 本地重建
 
-从 LSCards-Mods 的仓库根目录运行。原始包来自提交 89c5348 的 mods/scp/1.1.0.kpack、mods/mc/1.1.0.kpack、mods/deepshawn/1.2.0.kpack。使用 Python 3.12、Node.js 24、Flutter 3.50 和应用了 [client.patch](client.patch) 的 LSCards。先按照[试用步骤](../../candidates/atlas/README.md)在独立检出中使用 git apply --index 应用测试补丁并设置 CLIENT。导出脚本根据该检出的 Git 暂存区打包客户端源码。
+从 LSCards-Mods 的仓库根目录运行。原始包为同一检出中的 mods/scp/1.1.0.kpack、mods/mc/1.1.0.kpack、mods/deepshawn/1.2.0.kpack。使用 Python 3.12、Node.js 24、Flutter 3.50 和应用了 [client.patch](client.patch) 的 LSCards。先按照[试用步骤](../../candidates/atlas/README.md)在独立检出中使用 git apply --index 应用测试补丁并设置 CLIENT。导出脚本根据该检出的 Git 暂存区打包客户端源码。
 
 ~~~sh
 (cd "$CLIENT" && flutter pub get)
@@ -70,6 +70,6 @@ trap 'rm -- "$path"' EXIT
 
 ## 维护数据
 
-data/anomalies.tsv 记录项目和来源，teams.txt 记录新增队号，legacy_names.json 映射原卡。creatures.txt 的行号、行内物种顺序和 teams.txt 的行号参与卡牌 ID。发布后请从末尾追加。fronts.txt 描述国家、题材、总部和战区，leads.txt 及 encounters.txt 保存专属单位效果。collection.py 负责规则和预组，subjects.cjs 将卡名和资料映射到画稿。art.cjs 负责取景、环境光和图集打包。每个模组内校验新增名称及规则组合的唯一性，规则校验排除卡牌 ID、阵营、稀有度和流亡字段。
+data/anomalies.tsv 记录项目和来源，teams.txt 记录新增队号，legacy_names.json 映射原卡。creatures.txt 的行号、行内物种顺序和 teams.txt 的行号参与卡牌 ID。发布后请从末尾追加。fronts.txt 描述国家、题材、总部和战区，leads.txt 及 encounters.txt 保存专属单位效果。collection.py 负责规则和预组，subjects.cjs 将卡名和资料映射到画稿。art.cjs 负责取景、环境光和图集打包。原卡改名后若与包内其他牌同名，build.dart 会在引用它的效果中注明费用和类别，例如「SCP-166（4K 衍生步兵）」，卡名和旧名检索不变。每个模组内校验新增名称及规则组合的唯一性，规则校验排除卡牌 ID、阵营、稀有度和流亡字段。
 
 正式客户端原有容量不够。正式发行仍需客户端扩容与官方验证器升级，验证器继续沿用已发布版本。本地文件不应直接写入签名目录。
