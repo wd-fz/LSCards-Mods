@@ -191,7 +191,12 @@ KPack build(String id, String release, Set<int> seen) {
 void checkPrintedKeywords(KPack pack) {
   for (final card in pack.rules.cards.values) {
     final text = pack.lookup('text.${card.id}') ?? '';
-    final opening = text.split(RegExp('[。\n]')).first.split('、');
+    final opening = text
+        .split(RegExp('[。\n]'))
+        .first
+        .split('、')
+        .map((word) => word.trim())
+        .toSet();
     for (final MapEntry(:key, :value) in card.keywords.entries) {
       final keyword = pack.rules.definitions[key]!;
       check(
